@@ -1,0 +1,1661 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latin 5e — Jalon 3 : 2e déclinaison (Masculins, neutres &amp; vocatif)</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style id="control-bar-theme-pack">
+/* --- Habillage Control-Bar (extrait de votre style.css) --- */
+:root {
+    --primary: #8b2626;
+    --primary-dark: #6d1c1c;
+    --primary-light: #f4ece1;
+    --gold: #c69214;
+    --gold-dark: #b08010;
+    --gold-light: #fff8eb;
+    --bg-card: #faf8f5;
+    --bg-page: #f4f1ec;
+    --border: #d1c7b7;
+    --text: #2c2c2c;
+    --text-muted: #5e5850;
+
+    /* Code couleur grammatical officiel */
+    --cas-nom: #8b2626;
+    --cas-nom-bg: #fdf6f6;
+    --cas-acc: #2b5b84;
+    --cas-acc-bg: #f0f7fc;
+    --cas-gen: #2e7d32;
+    --cas-gen-bg: #f1f8f1;
+    --cas-dat: #be185d;
+    --cas-dat-bg: #fdf2f8;
+    --cas-abl: #7e22ce;
+    --cas-abl-bg: #faf5ff;
+    --cas-verbe: #7a5c12;
+    --cas-verbe-bg: #fff8eb;
+    --cas-inv: #5e5850;
+    --cas-inv-bg: #f4ece1;
+
+    /* Feedback */
+    --ok: #2e7d32;
+    --ok-bg: #edf7ed;
+    --err: #b71c1c;
+    --err-bg: #fdecea;
+    --warn: #b26a00;
+    --warn-bg: #fff4e5;
+
+    --radius: 10px;
+    --radius-sm: 6px;
+    --shadow: 0 4px 16px rgba(44, 44, 44, 0.08);
+}
+
+.control-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 8px 12px;
+    margin-bottom: 14px;
+    font-size: 0.84rem;
+}
+
+.segmented-control {
+    display: inline-flex;
+    background: var(--primary-light);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 2px;
+    gap: 2px;
+    flex-wrap: wrap;
+}
+
+.seg-btn {
+    background: transparent;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.14s ease;
+}
+
+.seg-btn.active {
+    background: #ffffff;
+    color: var(--primary);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.streak-badge {
+    background: var(--gold-light);
+    border: 1px solid var(--gold);
+    color: #7a5c12;
+    padding: 3px 10px;
+    border-radius: 16px;
+    font-weight: 700;
+    font-size: 0.8rem;
+}
+    </style>
+</head>
+<body>
+    <div class="app-shell">
+        <!-- EN-TÊTE -->
+        <header class="app-header">
+            <div class="header-top">
+                <div class="header-title">
+                    <a href="index.html" class="btn-home" id="btn-home">← Accueil</a>
+                    <h1>Jalon 3&nbsp;: <em>L’épopée d’Énée</em></h1>
+                    <p>De Troie au Latium — Entraînement grammatical infini &amp; correction immédiate</p>
+                </div>
+                <div class="header-stats">
+                    <button type="button" class="btn-memo" id="btn-toggle-memo" aria-expanded="false" aria-controls="memo-panel">
+                        📖 Mémo Express
+                    </button>
+                    <span class="stat-pill" id="session-count-pill">✅ Réussis&nbsp;: 0</span>
+                    <span class="stat-pill" id="session-streak-pill">🔥 Série&nbsp;: 0</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- MÉMO EXPRESS DÉPLIABLE -->
+        <section class="memo-panel" id="memo-panel" aria-label="Mémo grammatical et vocabulaire">
+                    <!-- Les deux Règles d'Or -->
+                    <div>
+                      <div>
+                        <h3>👑 Règle d'Or du Vocatif</h3>
+                        <ul>
+                          <li>Le Vocatif est <strong>toujours identique au Nominatif</strong>, <strong>SAUF</strong> au singulier des noms masculins en <strong>-us</strong> (2<sup>e</sup> décl.) qui prennent <strong>-e</strong> !</li>
+                          <li>Ex. : dominus → domine !, Troianus → Troiane !</li>
+                          <li>Mais : puer → puer !, vir → vir !, puella → puella !, bellum → bellum !</li>
+                        </ul>
+                      </div>
+                      <div>
+                        <h3>🛡️ Règle d'Or des Neutres</h3>
+                        <ul>
+                          <li><strong>Nominatif = Vocatif = Accusatif</strong> (les 3 premiers cas sont toujours identiques).</li>
+                          <li>Singulier en <strong>-um</strong> (bellum) ; Pluriel toujours en <strong>-a</strong> (bella, dona, templa).</li>
+                          <li><strong>⚠️ Piège :</strong> <strong>-a</strong> sur un neutre est un <strong>pluriel</strong> (ne pas confondre avec le fém. sg. puella !).</li>
+                        </ul>
+                      </div>
+                    </div>
+                    <!-- Tableau & Lexique -->
+                    <div>
+                      <div>
+                        <h3>Tableau complet — 2<sup>e</sup> déclinaison (Masc. &amp; Neutre)</h3>
+                        <table class="memo-table">
+                          <thead>
+                            <tr>
+                              <th>Cas</th>
+                              <th>Masc. sg.</th>
+                              <th>Masc. pl.</th>
+                              <th>Neutre sg.</th>
+                              <th>Neutre pl.</th>
+                            </tr>
+                          </thead>
+                          <tbody id="memo-table-body"></tbody>
+                        </table>
+                      </div>
+                      <div>
+                        <h3>Lexique officiel du Jalon 3</h3>
+                        <div class="lexique-scroll"><div id="memo-lexique" class="lexique-list"></div></div>
+                      </div>
+                    </div>
+                  <div class="memo-note" aria-label="Légende du code couleur grammatical">
+            <strong>Code couleur du décodage&nbsp;:</strong>
+            Nominatif (Sujet/Attr.) • Accusatif (COD/Lieu) • Génitif (CDN) • Datif (COI) • Ablatif / Locatif (CC) • Verbe • Mot outil
+            </div>
+        </section>
+
+        <!-- NAVIGATION PAR 4 ONGLETS -->
+        <nav class="tabs-nav" role="tablist" aria-label="Modes d'entraînement">
+            <button type="button" class="tab-btn active" id="tab-qcm" data-mode="qcm" role="tab" aria-selected="true" aria-controls="panel-qcm">
+                <span>1. QCM Guidé</span>
+            </button>
+            <button type="button" class="tab-btn" id="tab-saisie" data-mode="saisie" role="tab" aria-selected="false" aria-controls="panel-saisie">
+                <span>2. Gymnastique</span>
+            </button>
+            <button type="button" class="tab-btn" id="tab-version" data-mode="version" role="tab" aria-selected="false" aria-controls="panel-version">
+                <span>3. Atelier Version</span>
+            </button>
+            <button type="button" class="tab-btn" id="tab-defi" data-mode="defi" role="tab" aria-selected="false" aria-controls="panel-defi">
+                <span>4. Défi 10 Questions</span>
+            </button>
+        </nav>
+
+        <!-- ZONE PRINCIPALE -->
+        <main class="app-main">
+            <!-- QCM GUIDÉ INFINI • 5 FILTRES -->
+
+            <section id="panel-qcm" class="mode-panel active" role="tabpanel" aria-labelledby="tab-qcm">
+
+                <div>
+                  <div class="control-bar">
+                    <strong>Filtre :</strong>
+                    <div id="qcm-filter-ctrl" class="segmented-control">
+                      <button type="button" data-filter="all" class="seg-btn">Tout</button>
+                      <button type="button" data-filter="masc" class="seg-btn">Masculins (-us/-er)</button>
+                      <button type="button" data-filter="neutre" class="seg-btn">Neutres (-um/-a)</button>
+                      <button type="button" data-filter="voc" class="seg-btn">Vocatif (-e !)</button>
+                      <button type="button" data-filter="traps" class="seg-btn">Pièges (-a / contexte)</button>
+                    </div>
+                  </div>
+                  <span id="qcm-counter">Question n° 1</span>
+                </div>
+                <div id="qcm-container"></div>
+
+            </section>
+
+            <!-- GYMNASTIQUE FORMES • SAISIE LIBRE -->
+
+            <section id="panel-saisie" class="mode-panel" role="tabpanel" aria-labelledby="tab-saisie">
+
+                <div>
+                  <div class="control-bar">
+                    <strong>Filtre :</strong>
+                    <div id="saisie-filter-ctrl" class="segmented-control">
+                      <button type="button" data-filter="all" class="seg-btn">Tout</button>
+                      <button type="button" data-filter="voc" class="seg-btn">Vocatif singulier</button>
+                      <button type="button" data-filter="neutre_pl" class="seg-btn">Pluriel neutre</button>
+                      <button type="button" data-filter="full" class="seg-btn">Déclinaison complète</button>
+                    </div>
+                  </div>
+                  <span id="saisie-counter">Exercice n° 1</span>
+                </div>
+                <div id="saisie-container"></div>
+
+            </section>
+
+            <!-- ATELIER VERSION LATIN → FRANÇAIS -->
+
+            <section id="panel-version" class="mode-panel" role="tabpanel" aria-labelledby="tab-version">
+
+                <div>
+                  <div>
+                    <strong>Niveau :</strong>
+                    <div id="version-level-ctrl" class="control-bar">
+                      <div class="segmented-control"><button type="button" data-level="1" class="seg-btn">Niveau 1 : Masc. &amp; Neutres</button>
+                      <button type="button" data-level="2" class="seg-btn">Niveau 2 : + Lieu (in), Datif ou Vocatif</button></div>
+                    </div>
+                  </div>
+                  <span id="version-counter">Phrase n° 1</span>
+                </div>
+                <div id="version-container"></div>
+
+            </section>
+
+            <!-- DÉFI 10 QUESTIONS BILAN ALÉATOIRE -->
+
+            <section id="panel-defi" class="mode-panel" role="tabpanel" aria-labelledby="tab-defi">
+
+                <div class="control-bar"><strong>Défi 10 Questions :</strong> 4 QCM • 3 Formes • 3 Versions <span id="defi-progress-label" class="streak-badge">Question 1 / 10</span></div>
+                <div>
+                  <div id="defi-progress-fill"></div>
+                </div>
+                <div id="defi-container"></div>
+
+            </section>
+        </main>
+    </div>
+
+    <script>
+        /* =====================================================================
+           ARCHITECTURE MODULAIRE : DONNÉES PÉDAGOGIQUES DU JALON 3
+           Structure homogène avec les Jalons 1 et 2 pour fusion future (Option B).
+           ===================================================================== */
+        const JALON_DATA = {
+            id: "jalon3",
+            titre: "Jalon 3 : 2e Déclinaison — Masculins, Neutres & Vocatif",
+
+            /* Tableaux de désinences de la 2e déclinaison */
+            cases: [
+                { id: "nom", label: "Nominatif", shortFn: "Sujet" },
+                { id: "voc", label: "Vocatif", shortFn: "Apostrophe" },
+                { id: "acc", label: "Accusatif", shortFn: "C.O.D." },
+                { id: "gen", label: "Génitif", shortFn: "C.D.N." },
+                { id: "dat", label: "Datif", shortFn: "C.O.I." },
+                { id: "abl", label: "Ablatif", shortFn: "C.C." }
+            ],
+
+            endings: {
+                m_us: {
+                    sg: { nom: "us", voc: "e", acc: "um", gen: "i", dat: "o", abl: "o" },
+                    pl: { nom: "i", voc: "i", acc: "os", gen: "orum", dat: "is", abl: "is" }
+                },
+                m_er: {
+                    sg: { nom: "", voc: "", acc: "um", gen: "i", dat: "o", abl: "o" },
+                    pl: { nom: "i", voc: "i", acc: "os", gen: "orum", dat: "is", abl: "is" }
+                },
+                n_um: {
+                    sg: { nom: "um", voc: "um", acc: "um", gen: "i", dat: "o", abl: "o" },
+                    pl: { nom: "a", voc: "a", acc: "a", gen: "orum", dat: "is", abl: "is" }
+                },
+                f_a: {
+                    sg: { nom: "a", voc: "a", acc: "am", gen: "ae", dat: "ae", abl: "a" },
+                    pl: { nom: "ae", voc: "ae", acc: "as", gen: "arum", dat: "is", abl: "is" }
+                }
+            },
+
+            /* Lexique officiel du Jalon 3 */
+            nouns: [
+                /* Masculins 2e déclinaison */
+                {
+                    lemma: "dominus", genSg: "domini", stem: "domin", decl: "m_us", gender: "m.",
+                    sgFr: "le maître", plFr: "les maîtres", vocFr: ["maître", "o maître", "seigneur"],
+                    sgAlts: ["le maître", "un maître", "le maitre", "un maitre"],
+                    plAlts: ["les maîtres", "des maîtres", "les maitres", "des maitres"],
+                    deSg: ["du maître", "d'un maître", "du maitre"],
+                    dePl: ["des maîtres", "des maitres"],
+                    aSg: ["au maître", "au maitre"], aPl: ["aux maîtres", "aux maitres"],
+                    tags: ["agent", "person", "seen", "loved", "vocable", "recipient", "owner"]
+                },
+                {
+                    lemma: "equus", genSg: "equi", stem: "equ", decl: "m_us", gender: "m.",
+                    sgFr: "le cheval", plFr: "les chevaux", vocFr: ["cheval", "o cheval"],
+                    sgAlts: ["le cheval", "un cheval"],
+                    plAlts: ["les chevaux", "des chevaux"],
+                    deSg: ["du cheval", "d'un cheval"],
+                    dePl: ["des chevaux"],
+                    aSg: ["au cheval"], aPl: ["aux chevaux"],
+                    tags: ["animal", "led", "seen", "loved"]
+                },
+                {
+                    lemma: "vir", genSg: "viri", stem: "vir", decl: "m_er", gender: "m.",
+                    sgFr: "l'homme", plFr: "les hommes", vocFr: ["homme", "o homme"],
+                    sgAlts: ["l'homme", "un homme"],
+                    plAlts: ["les hommes", "des hommes"],
+                    deSg: ["de l'homme", "d'un homme"],
+                    dePl: ["des hommes"],
+                    aSg: ["à l'homme", "a l'homme"], aPl: ["aux hommes"],
+                    tags: ["agent", "person", "seen", "loved", "vocable", "recipient", "owner"]
+                },
+                {
+                    lemma: "puer", genSg: "pueri", stem: "puer", decl: "m_er", gender: "m.",
+                    sgFr: "l'enfant", plFr: "les enfants", vocFr: ["enfant", "o enfant", "garçon", "garcon"],
+                    sgAlts: ["l'enfant", "un enfant", "le garçon", "un garçon", "le garcon", "un garcon"],
+                    plAlts: ["les enfants", "des enfants", "les garçons", "des garçons", "les garcons", "des garcons"],
+                    deSg: ["de l'enfant", "d'un enfant", "du garçon", "du garcon"],
+                    dePl: ["des enfants", "des garçons", "des garcons"],
+                    aSg: ["à l'enfant", "a l'enfant", "au garçon", "au garcon"],
+                    aPl: ["aux enfants", "aux garçons", "aux garcons"],
+                    tags: ["agent", "person", "seen", "loved", "vocable", "recipient"]
+                },
+                {
+                    lemma: "deus", genSg: "dei", stem: "de", decl: "m_us", gender: "m.",
+                    sgFr: "le dieu", plFr: "les dieux", vocFr: ["dieu", "o dieu"],
+                    sgAlts: ["le dieu", "un dieu"],
+                    plAlts: ["les dieux", "des dieux"],
+                    deSg: ["du dieu", "d'un dieu"],
+                    dePl: ["des dieux"],
+                    aSg: ["au dieu"], aPl: ["aux dieux"],
+                    tags: ["agent", "divine", "seen", "loved", "owner", "recipient"]
+                },
+                {
+                    lemma: "Troianus", genSg: "Troiani", stem: "Troian", decl: "m_us", gender: "m.",
+                    sgFr: "le Troyen", plFr: "les Troyens", vocFr: ["troyen", "o troyen"],
+                    sgAlts: ["le troyen", "un troyen"],
+                    plAlts: ["les troyens", "des troyens"],
+                    deSg: ["du troyen", "d'un troyen"],
+                    dePl: ["des troyens"],
+                    aSg: ["au troyen"], aPl: ["aux troyens"],
+                    tags: ["agent", "person", "seen", "loved", "vocable", "recipient", "owner"]
+                },
+
+                /* Neutres 2e déclinaison */
+                {
+                    lemma: "bellum", genSg: "belli", stem: "bell", decl: "n_um", gender: "n.",
+                    sgFr: "la guerre", plFr: "les guerres",
+                    sgAlts: ["la guerre", "une guerre"],
+                    plAlts: ["les guerres", "des guerres"],
+                    deSg: ["de la guerre"], dePl: ["des guerres"],
+                    tags: ["neutre", "feared", "heard"]
+                },
+                {
+                    lemma: "donum", genSg: "doni", stem: "don", decl: "n_um", gender: "n.",
+                    sgFr: "le cadeau", plFr: "les cadeaux",
+                    sgAlts: ["le cadeau", "un cadeau", "le présent", "un présent", "le present", "un present"],
+                    plAlts: ["les cadeaux", "des cadeaux", "les présents", "des présents", "les presents", "des presents"],
+                    deSg: ["du cadeau", "du présent"], dePl: ["des cadeaux", "des présents"],
+                    tags: ["neutre", "given", "seen", "loved", "owned_by_god"]
+                },
+                {
+                    lemma: "fatum", genSg: "fati", stem: "fat", decl: "n_um", gender: "n.",
+                    sgFr: "le destin", plFr: "les destins",
+                    sgAlts: ["le destin", "un destin"],
+                    plAlts: ["les destins", "des destins"],
+                    deSg: ["du destin"], dePl: ["des destins"],
+                    tags: ["neutre", "feared", "heard", "owned_by_god"]
+                },
+                {
+                    lemma: "regnum", genSg: "regni", stem: "regn", decl: "n_um", gender: "n.",
+                    sgFr: "le royaume", plFr: "les royaumes",
+                    sgAlts: ["le royaume", "un royaume"],
+                    plAlts: ["les royaumes", "des royaumes"],
+                    deSg: ["du royaume"], dePl: ["des royaumes"],
+                    inSg: ["dans le royaume"], inPl: ["dans les royaumes"],
+                    tags: ["neutre", "seen", "loved", "location", "owned_by_person"]
+                },
+                {
+                    lemma: "oppidum", genSg: "oppidi", stem: "oppid", decl: "n_um", gender: "n.",
+                    sgFr: "la ville fortifiée", plFr: "les villes fortifiées",
+                    sgAlts: ["la ville fortifiée", "une ville fortifiée", "la ville fortifiee", "une ville fortifiee", "la ville", "une ville", "la cité", "une cité", "la cite", "une cite"],
+                    plAlts: ["les villes fortifiées", "des villes fortifiées", "les villes fortifiees", "des villes fortifiees", "les villes", "des villes", "les cités", "des cités", "les cites", "des cites"],
+                    deSg: ["de la ville fortifiée", "de la ville", "de la cité"],
+                    dePl: ["des villes fortifiées", "des villes", "des cités"],
+                    inSg: ["dans la ville fortifiée", "dans la ville fortifiee", "dans la ville", "dans la cité", "dans la cite"],
+                    inPl: ["dans les villes fortifiées", "dans les villes fortifiees", "dans les villes", "dans les cités", "dans les cites"],
+                    tags: ["neutre", "built", "seen", "loved", "location"]
+                },
+                {
+                    lemma: "templum", genSg: "templi", stem: "templ", decl: "n_um", gender: "n.",
+                    sgFr: "le temple", plFr: "les temples",
+                    sgAlts: ["le temple", "un temple"],
+                    plAlts: ["les temples", "des temples"],
+                    deSg: ["du temple"], dePl: ["des temples"],
+                    inSg: ["dans le temple"], inPl: ["dans les temples"],
+                    tags: ["neutre", "built", "seen", "loved", "location", "owned_by_god"]
+                },
+
+                /* Rappels 1re déclinaison (pour contraste -a fém. sg. vs -a neutre pl. et datif incolis) */
+                {
+                    lemma: "puella", genSg: "puellae", stem: "puell", decl: "f_a", gender: "f.",
+                    sgFr: "la jeune fille", plFr: "les jeunes filles",
+                    sgAlts: ["la jeune fille", "une jeune fille", "la fille", "une fille"],
+                    plAlts: ["les jeunes filles", "des jeunes filles", "les filles", "des filles"],
+                    deSg: ["de la jeune fille"], dePl: ["des jeunes filles"],
+                    aSg: ["à la jeune fille"], aPl: ["aux jeunes filles", "aux filles"],
+                    tags: ["rappel1", "agent", "person", "seen", "loved", "recipient"]
+                },
+                {
+                    lemma: "incola", genSg: "incolae", stem: "incol", decl: "f_a", gender: "m./f.",
+                    sgFr: "l'habitant", plFr: "les habitants",
+                    sgAlts: ["l'habitant", "un habitant"],
+                    plAlts: ["les habitants", "des habitants"],
+                    deSg: ["de l'habitant"], dePl: ["des habitants"],
+                    aSg: ["à l'habitant"], aPl: ["aux habitants"],
+                    tags: ["rappel1", "agent", "person", "recipient"]
+                }
+            ],
+
+            /* Noms propres du Jalon 3 */
+            proper: {
+                Aeneas: { nom: "Aeneas", voc: "Aenea", fr: "Énée", alts: ["énée", "enee"] },
+                Latium: { nom: "Latium", abl: "Latio", fr: "le Latium", inAlts: ["dans le latium", "au latium"] }
+            },
+
+            /* Verbes officiels du Jalon 3 */
+            verbs: {
+                ducere: {
+                    inf: "ducere", sg: "ducit", pl: "ducunt",
+                    sgFr: "mène", plFr: "mènent",
+                    sgAlts: ["mène", "mene", "conduit"], plAlts: ["mènent", "menent", "conduisent"],
+                    subjTags: ["person"], codTags: ["led"]
+                },
+                audire: {
+                    inf: "audire", sg: "audit", pl: "audiunt",
+                    sgFr: "entend", plFr: "entendent",
+                    sgAlts: ["entend", "écoute", "ecoute"], plAlts: ["entendent", "écoutent", "ecoutent"],
+                    subjTags: ["person"], codTags: ["heard"]
+                },
+                aedificare: {
+                    inf: "aedificare", sg: "aedificat", pl: "aedificant",
+                    sgFr: "bâtit", plFr: "bâtissent",
+                    sgAlts: ["bâtit", "batit", "construit"], plAlts: ["bâtissent", "batissent", "construisent"],
+                    subjTags: ["person"], codTags: ["built"]
+                },
+                amare: {
+                    inf: "amare", sg: "amat", pl: "amant",
+                    sgFr: "aime", plFr: "aiment",
+                    sgAlts: ["aime", "adore"], plAlts: ["aiment", "adorent"],
+                    subjTags: ["agent"], codTags: ["loved"]
+                },
+                dare: {
+                    inf: "dare", sg: "dat", pl: "dant",
+                    sgFr: "donne", plFr: "donnent",
+                    sgAlts: ["donne", "offre"], plAlts: ["donnent", "offrent"],
+                    subjTags: ["agent"], codTags: ["given"]
+                },
+                videre: {
+                    inf: "videre", sg: "videt", pl: "vident",
+                    sgFr: "voit", plFr: "voient",
+                    sgAlts: ["voit", "regarde"], plAlts: ["voient", "regardent"],
+                    subjTags: ["agent"], codTags: ["seen"]
+                },
+                timere: {
+                    inf: "timere", sg: "timet", pl: "timent",
+                    sgFr: "craint", plFr: "craignent",
+                    sgAlts: ["craint", "redoute", "a peur de"], plAlts: ["craignent", "redoutent", "ont peur de"],
+                    subjTags: ["person"], codTags: ["feared"]
+                }
+            }
+        };
+
+        /* =====================================================================
+           UTILITAIRES
+           ===================================================================== */
+        function randInt(max) { return Math.floor(Math.random() * max); }
+        function pick(arr) { return arr[randInt(arr.length)]; }
+        function shuffle(arr) {
+            const copy = arr.slice();
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = randInt(i + 1);
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+        function capitalize(str) { return str ? str.charAt(0).toUpperCase() + str.slice(1) : ""; }
+        function hasAnyTag(noun, tags) { return tags.some(t => noun.tags.includes(t)); }
+
+        function normalizeFr(str) {
+            return String(str || "")
+                .toLowerCase()
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .replace(/[’`]/g, "'")
+                .replace(/[.,!?;:«»"()]/g, " ")
+                .replace(/\s+/g, " ")
+                .trim();
+        }
+
+        function normalizeLatin(str) {
+            return String(str || "")
+                .toLowerCase()
+                .replace(/[!,.\s]+/g, "")
+                .trim();
+        }
+
+        /* =====================================================================
+           MOTEUR PROCÉDURAL GÉNÉRIQUE — JALON 3
+           File anti-répétition sur les 12 derniers tirages par mode.
+           ===================================================================== */
+        class ProceduralEngine {
+            constructor(data, historySize = 12) {
+                this.data = data;
+                this.historySize = historySize;
+                this.history = { qcm: [], saisie: [], version: [] };
+            }
+
+            remember(bucket, key) {
+                const list = this.history[bucket];
+                list.push(key);
+                if (list.length > this.historySize) list.shift();
+            }
+
+            generateUnique(bucket, fn, maxTries = 30) {
+                let candidate = null;
+                for (let i = 0; i < maxTries; i++) {
+                    candidate = fn();
+                    if (!this.history[bucket].includes(candidate.uid)) {
+                        this.remember(bucket, candidate.uid);
+                        return candidate;
+                    }
+                }
+                this.remember(bucket, candidate.uid);
+                return candidate;
+            }
+
+            decline(noun, caseId, num) {
+                const end = this.data.endings[noun.decl][num][caseId];
+                return noun.stem + end;
+            }
+
+            get2ndDeclNouns() {
+                return this.data.nouns.filter(n => n.decl !== "f_a");
+            }
+
+            /* -----------------------------------------------------------------
+               MODE 1 : QCM GUIDÉ (INFINI — 5 FILTRES)
+               ----------------------------------------------------------------- */
+            nextQcm(filter = "all") {
+                return this.generateUnique("qcm", () => {
+                    let types = ["masc_form", "neutre_pl", "voc_rule", "trap_a", "neutre_role"];
+                    if (filter === "masc") types = ["masc_form"];
+                    if (filter === "neutre") types = ["neutre_pl", "neutre_role"];
+                    if (filter === "voc") types = ["voc_rule"];
+                    if (filter === "traps") types = ["trap_a", "neutre_role"];
+
+                    const type = pick(types);
+
+                    /* A. Identifier cas & nombre d'un masculin 2e décl. (-us/-er) */
+                    if (type === "masc_form") {
+                        const noun = pick(this.data.nouns.filter(n => n.decl === "m_us" || n.decl === "m_er"));
+                        const unambiguous = [
+                            { id: "nom", num: "sg", label: "Nominatif singulier" },
+                            { id: "acc", num: "sg", label: "Accusatif singulier" },
+                            { id: "acc", num: "pl", label: "Accusatif pluriel" },
+                            { id: "gen", num: "pl", label: "Génitif pluriel" }
+                        ];
+                        if (noun.decl === "m_us") {
+                            unambiguous.push({ id: "voc", num: "sg", label: "Vocatif singulier" });
+                        }
+                        const target = pick(unambiguous);
+                        const form = this.decline(noun, target.id, target.num);
+                        const allLabels = [
+                            "Nominatif singulier", "Vocatif singulier", "Accusatif singulier",
+                            "Accusatif pluriel", "Génitif pluriel", "Datif / Ablatif pluriel"
+                        ];
+                        const distractors = shuffle(allLabels.filter(l => l !== target.label)).slice(0, 3);
+                        const options = shuffle([target.label, ...distractors]);
+
+                        return {
+                            uid: `qcm:masc:${form}`,
+                            tag: "Masculins 2e décl. (-us / -er)",
+                            question: `À quel cas et à quel nombre correspond la forme <span class="latin">${form}</span> (${noun.lemma}, ${noun.genSg})&nbsp;?`,
+                            options,
+                            answer: options.indexOf(target.label),
+                            explanation: `<span class="latin">${form}</span> est le <strong>${target.label}</strong> de <span class="latin">${noun.lemma}, ${noun.genSg}</span> (${noun.sgFr}).`
+                        };
+                    }
+
+                    /* B. Pluriel neutre en -a */
+                    if (type === "neutre_pl") {
+                        const noun = pick(this.data.nouns.filter(n => n.decl === "n_um"));
+                        const correct = noun.stem + "a";
+                        const options = shuffle([
+                            correct,
+                            noun.stem + "i",
+                            noun.stem + "os",
+                            noun.stem + "ae"
+                        ]);
+                        return {
+                            uid: `qcm:npl:${noun.lemma}`,
+                            tag: "Neutres (-um / -a)",
+                            question: `Quel est le <strong>Nominatif / Accusatif pluriel</strong> du nom neutre <span class="latin">${noun.lemma}, ${noun.genSg}</span> (${noun.sgFr})&nbsp;?`,
+                            options,
+                            answer: options.indexOf(correct),
+                            explanation: `Règle d'Or des Neutres&nbsp;: au pluriel, les 3 premiers cas (Nom., Voc., Acc.) se terminent toujours par <strong>-a</strong>&nbsp;➜ <span class="latin">${correct}</span> (${noun.plFr}).`
+                        };
+                    }
+
+                    /* C. Règle d'Or du Vocatif */
+                    if (type === "voc_rule") {
+                        const noun = pick(this.data.nouns.filter(n => n.lemma !== "incola"));
+                        const correct = this.decline(noun, "voc", "sg") + " !";
+                        let wrongPool = [];
+                        if (noun.decl === "m_us") {
+                            wrongPool = [noun.lemma + " !", noun.stem + "i !", noun.stem + "o !"];
+                        } else if (noun.decl === "m_er") {
+                            wrongPool = [noun.stem + "e !", noun.stem + "i !", noun.stem + "us !"];
+                        } else if (noun.decl === "n_um") {
+                            wrongPool = [noun.stem + "e !", noun.stem + "a !", noun.stem + "o !"];
+                        } else {
+                            wrongPool = [noun.stem + "e !", noun.stem + "ae !", noun.stem + "am !"];
+                        }
+                        const options = shuffle([correct, ...wrongPool]);
+                        const ruleExp = noun.decl === "m_us"
+                            ? `Nom masculin en <strong>-us</strong> de 2<sup>e</sup> déclinaison&nbsp;: son Vocatif singulier prend <strong>-e</strong> (<span class="latin">${correct}</span>).`
+                            : `Ce nom ne se termine pas en <strong>-us</strong>&nbsp;: son Vocatif singulier reste identique au Nominatif (<span class="latin">${correct}</span>).`;
+
+                        return {
+                            uid: `qcm:voc:${noun.lemma}`,
+                            tag: "Règle d'Or du Vocatif",
+                            question: `Comment interpelle-t-on (Vocatif singulier) le nom <span class="latin">${noun.lemma}, ${noun.genSg}</span>&nbsp;?`,
+                            options,
+                            answer: options.indexOf(correct),
+                            explanation: ruleExp
+                        };
+                    }
+
+                    /* D. Piège -a : Neutre pluriel (2e décl.) vs Féminin singulier (1re décl.) */
+                    if (type === "trap_a") {
+                        const isNeutre = Math.random() < 0.65;
+                        const noun = isNeutre
+                            ? pick(this.data.nouns.filter(n => n.decl === "n_um"))
+                            : this.data.nouns.find(n => n.lemma === "puella");
+                        const form = isNeutre ? noun.stem + "a" : noun.lemma;
+                        const correct = isNeutre
+                            ? "Neutre pluriel (2e déclinaison)"
+                            : "Féminin singulier (1re déclinaison)";
+                        const options = shuffle([
+                            "Neutre pluriel (2e déclinaison)",
+                            "Féminin singulier (1re déclinaison)",
+                            "Masculin pluriel (2e déclinaison)",
+                            "Neutre singulier (2e déclinaison)"
+                        ]);
+                        return {
+                            uid: `qcm:trapa:${form}`,
+                            tag: "Piège de -A • 1re vs 2e décl.",
+                            question: `Attention à la terminaison <strong>-a</strong>&nbsp;: qu'est-ce que la forme <span class="latin">${form}</span> (de <span class="latin">${noun.lemma}, ${noun.genSg}</span>)&nbsp;?`,
+                            options,
+                            answer: options.indexOf(correct),
+                            explanation: isNeutre
+                                ? `<span class="latin">${noun.lemma}</span> est un <strong>neutre</strong> de 2<sup>e</sup> déclinaison&nbsp;: la terminaison <strong>-a</strong> marque donc le <strong>pluriel</strong> (<em>${noun.plFr}</em>)&nbsp;!`
+                                : `<span class="latin">puella, -ae</span> est un <strong>féminin</strong> de 1<sup>re</sup> déclinaison&nbsp;: <strong>-a</strong> est le Nominatif <strong>singulier</strong> (<em>la jeune fille</em>).`
+                        };
+                    }
+
+                    /* E. Fonction d'un nom neutre en contexte (Sujet vs COD) */
+                    const subj = pick(this.data.nouns.filter(n => n.decl === "m_us" || n.decl === "m_er").filter(n => n.tags.includes("person")));
+                    const subjNum = pick(["sg", "pl"]);
+                    const neutre = pick(this.data.nouns.filter(n => n.tags.includes("built") || n.lemma === "donum"));
+                    const neutreNum = pick(["sg", "pl"]);
+                    const verb = neutre.tags.includes("built") ? this.data.verbs.aedificare : this.data.verbs.videre;
+
+                    const sLat = this.decline(subj, "nom", subjNum);
+                    const nLat = this.decline(neutre, "acc", neutreNum);
+                    const vLat = subjNum === "sg" ? verb.sg : verb.pl;
+
+                    const phrase = `${capitalize(sLat)} <span class="u-word">${nLat}</span> ${vLat}.`;
+                    const correct = `C.O.D. (Accusatif ${neutreNum === "sg" ? "singulier" : "pluriel"} neutre)`;
+                    const options = shuffle([
+                        correct,
+                        `Sujet (Nominatif ${neutreNum === "sg" ? "singulier" : "pluriel"} neutre)`,
+                        "Complément du Nom (Génitif)",
+                        "Complément d'Objet Indirect (Datif)"
+                    ]);
+
+                    return {
+                        uid: `qcm:nrole:${sLat}:${nLat}:${vLat}`,
+                        tag: "Neutre en contexte • Sujet ou COD ?",
+                        question: `Dans la phrase <span class="latin">${phrase}</span>, quelle est la fonction du nom neutre souligné&nbsp;?`,
+                        options,
+                        answer: options.indexOf(correct),
+                        explanation: `Le sujet est déjà <span class="latin">${capitalize(sLat)}</span> (accordé avec <span class="latin">${vLat}</span>). Le nom neutre <span class="latin">${nLat}</span> est donc <strong>C.O.D. (Accusatif ${neutreNum === "sg" ? "singulier" : "pluriel"})</strong>.`
+                    };
+                });
+            }
+
+            /* -----------------------------------------------------------------
+               MODE 2 : GYMNASTIQUE DES FORMES (SAISIE LIBRE, INFINI)
+               ----------------------------------------------------------------- */
+            nextSaisie(filter = "all") {
+                return this.generateUnique("saisie", () => {
+                    let mode = filter;
+                    if (filter === "all") mode = pick(["voc", "neutre_pl", "full"]);
+
+                    if (mode === "voc") {
+                        const noun = pick(this.data.nouns.filter(n => n.lemma !== "incola"));
+                        const expected = this.decline(noun, "voc", "sg");
+                        const hint = noun.decl === "m_us"
+                            ? `Radical <em>${noun.stem}-</em>. Les masculins en <strong>-us</strong> prennent <strong>-e</strong> au Vocatif singulier.`
+                            : `Ce nom ne se termine pas en <strong>-us</strong>&nbsp;: son Vocatif singulier est identique au Nominatif.`;
+                        return {
+                            uid: `sai:voc:${noun.lemma}`,
+                            tag: "Vocatif singulier",
+                            prompt: `Mets <span class="latin">${noun.lemma}, ${noun.genSg}</span> (${noun.sgFr}) au <strong>Vocatif singulier</strong>&nbsp;:`,
+                            expected: expected + " !",
+                            accepted: [expected, expected + "!"],
+                            hint,
+                            explanation: `Le Vocatif singulier de <span class="latin">${noun.lemma}</span> est <span class="latin">${expected}&nbsp;!</span>.`
+                        };
+                    }
+
+                    if (mode === "neutre_pl") {
+                        const noun = pick(this.data.nouns.filter(n => n.decl === "n_um"));
+                        const expected = noun.stem + "a";
+                        return {
+                            uid: `sai:npl:${noun.lemma}`,
+                            tag: "Pluriel neutre (-a)",
+                            prompt: `Mets le nom neutre <span class="latin">${noun.lemma}, ${noun.genSg}</span> (${noun.sgFr}) au <strong>Nominatif / Accusatif pluriel</strong>&nbsp;:`,
+                            expected,
+                            accepted: [expected],
+                            hint: `Radical <em>${noun.stem}-</em> + terminaison du pluriel neutre (<strong>-a</strong>).`,
+                            explanation: `Au pluriel neutre, <span class="latin">${noun.lemma}</span> devient <span class="latin">${expected}</span> (${noun.plFr}).`
+                        };
+                    }
+
+                    /* Déclinaison complète (2e déclinaison) */
+                    const noun = pick(this.get2ndDeclNouns());
+                    const cas = pick(this.data.cases);
+                    const num = pick(["sg", "pl"]);
+                    const expected = this.decline(noun, cas.id, num);
+                    const end = this.data.endings[noun.decl][num][cas.id];
+
+                    return {
+                        uid: `sai:full:${noun.lemma}:${cas.id}:${num}`,
+                        tag: `2e déclinaison • ${cas.label} ${num === "sg" ? "sg." : "pl."}`,
+                        prompt: `Mets <span class="latin">${noun.lemma}, ${noun.genSg}</span> (${noun.sgFr}, ${noun.gender}) au <strong>${cas.label} ${num === "sg" ? "singulier" : "pluriel"}</strong>&nbsp;:`,
+                        expected,
+                        accepted: [expected],
+                        hint: `Radical <em>${noun.stem}-</em> (${noun.gender === "n." ? "neutre" : "masculin"}). Terminaison attendue&nbsp;: <strong>${end ? "-" + end : "(identique au Nominatif)"}</strong>.`,
+                        explanation: `<span class="latin">${noun.lemma}</span> au ${cas.label} ${num === "sg" ? "singulier" : "pluriel"} donne <span class="latin">${expected}</span>.`
+                    };
+                });
+            }
+
+            /* -----------------------------------------------------------------
+               MODE 3 : ATELIER VERSION (NIVEAU 1 & NIVEAU 2)
+               ----------------------------------------------------------------- */
+            nextVersion(level = 1) {
+                return this.generateUnique("version", () => {
+                    return Number(level) === 2 ? this.generateLevel2Sentence() : this.generateLevel1Sentence();
+                });
+            }
+
+            /* Niveau 1 : Masculins & Neutres (S + COD [+ CDN] + V) */
+            generateLevel1Sentence() {
+                const verbKey = pick(["ducere", "audire", "aedificare", "videre", "timere", "amare"]);
+                const verb = this.data.verbs[verbKey];
+
+                const validSubjs = this.data.nouns.filter(n => n.decl !== "f_a" && hasAnyTag(n, verb.subjTags));
+                const subj = pick(validSubjs);
+                const subjNum = pick(["sg", "pl"]);
+
+                const validCods = this.data.nouns.filter(n => n.lemma !== subj.lemma && n.decl !== "f_a" && hasAnyTag(n, verb.codTags));
+                const cod = pick(validCods);
+                const codNum = pick(["sg", "pl"]);
+
+                /* Génitif optionnel (ex. dona deorum, regnum Troianorum) */
+                let owner = null;
+                let ownerNum = "pl";
+                if (cod.tags.includes("owned_by_god") && subj.lemma !== "deus" && Math.random() < 0.55) {
+                    owner = this.data.nouns.find(n => n.lemma === "deus");
+                    ownerNum = pick(["sg", "pl"]);
+                }
+
+                const sLat = this.decline(subj, "nom", subjNum);
+                const cLat = this.decline(cod, "acc", codNum);
+                const oLat = owner ? this.decline(owner, "gen", ownerNum) : null;
+                const vLat = subjNum === "sg" ? verb.sg : verb.pl;
+
+                const invertedOrder = !owner && Math.random() < 0.3;
+                const tokens = [];
+                if (!invertedOrder) {
+                    tokens.push({ word: sLat, role: `Nominatif ${subjNum === "sg" ? "sg." : "pl."} (Sujet)`, type: "nom" });
+                    tokens.push({ word: cLat, role: `Accusatif ${codNum === "sg" ? "sg." : "pl."} ${cod.gender === "n." ? "n. " : ""}(C.O.D.)`, type: "acc" });
+                    if (owner) tokens.push({ word: oLat, role: `Génitif ${ownerNum === "sg" ? "sg." : "pl."} (C.D.N.)`, type: "gen" });
+                    tokens.push({ word: vLat, role: `Verbe (3e ${subjNum === "sg" ? "sg." : "pl."})`, type: "verbe" });
+                } else {
+                    tokens.push({ word: cLat, role: `Accusatif ${codNum === "sg" ? "sg." : "pl."} ${cod.gender === "n." ? "n. " : ""}(C.O.D.)`, type: "acc" });
+                    tokens.push({ word: sLat, role: `Nominatif ${subjNum === "sg" ? "sg." : "pl."} (Sujet)`, type: "nom" });
+                    tokens.push({ word: vLat, role: `Verbe (3e ${subjNum === "sg" ? "sg." : "pl."})`, type: "verbe" });
+                }
+
+                tokens[0].display = capitalize(tokens[0].word);
+                for (let i = 1; i < tokens.length; i++) tokens[i].display = tokens[i].word;
+                const latin = tokens.map(t => t.display).join(" ") + ".";
+
+                const sAlts = subjNum === "sg" ? subj.sgAlts : subj.plAlts;
+                const cAlts = codNum === "sg" ? cod.sgAlts : cod.plAlts;
+                const vAlts = subjNum === "sg" ? verb.sgAlts : verb.plAlts;
+                const oAlts = owner ? (ownerNum === "sg" ? owner.deSg : owner.dePl) : [""];
+
+                const refFr = capitalize(
+                    `${subjNum === "sg" ? subj.sgFr : subj.plFr} ${subjNum === "sg" ? verb.sgFr : verb.plFr} ${codNum === "sg" ? cod.sgFr : cod.plFr}${owner ? " " + oAlts[0] : ""}.`
+                );
+
+                const validSet = new Set();
+                for (const s of sAlts) for (const v of vAlts) for (const c of cAlts) for (const o of oAlts) {
+                    validSet.add(normalizeFr(o ? `${s} ${v} ${c} ${o}` : `${s} ${v} ${c}`));
+                }
+
+                /* Détecteurs d'erreurs ciblés */
+                const invSet = new Set();
+                for (const c of cAlts) for (const v of vAlts) for (const s of sAlts) {
+                    invSet.add(normalizeFr(`${c} ${v} ${s}`));
+                }
+
+                const neutreSgTrapSet = new Set();
+                if (cod.gender === "n." && codNum === "pl") {
+                    for (const s of sAlts) for (const v of vAlts) for (const cSg of cod.sgAlts) for (const o of oAlts) {
+                        neutreSgTrapSet.add(normalizeFr(o ? `${s} ${v} ${cSg} ${o}` : `${s} ${v} ${cSg}`));
+                    }
+                }
+
+                const vocab = [
+                    { mot: `${subj.lemma}, ${subj.genSg}`, sens: subj.sgFr },
+                    { mot: `${cod.lemma}, ${cod.genSg} (${cod.gender})`, sens: cod.sgFr },
+                    { mot: verb.inf, sens: verb.sgFr }
+                ];
+                if (owner) vocab.push({ mot: `${owner.lemma}, ${owner.genSg}`, sens: owner.sgFr });
+
+                return {
+                    uid: `v1:${latin}`,
+                    level: 1,
+                    latin,
+                    reference: refFr,
+                    invertedOrder,
+                    tokens,
+                    validSet,
+                    invSet,
+                    neutreSgTrapSet,
+                    needsPrep: null,
+                    needsVoc: false,
+                    vocab: shuffle(vocab)
+                };
+            }
+
+            /* Niveau 2 : + Lieu (in + Abl.), Datif (-is/-o) ou Vocatif (-e !) */
+            generateLevel2Sentence() {
+                const pattern = pick(["in_place", "datif_donum", "vocatif_sentence"]);
+                const tokens = [];
+                const validSet = new Set();
+                const neutreSgTrapSet = new Set();
+                const vocab = [];
+                let refFr = "";
+                let needsPrep = null;
+                let needsVoc = false;
+
+                if (pattern === "in_place") {
+                    const subj = pick(this.data.nouns.filter(n => n.decl !== "f_a" && n.tags.includes("person")));
+                    const subjNum = pick(["sg", "pl"]);
+                    const loc = pick(this.data.nouns.filter(n => n.lemma === "oppidum" || n.lemma === "regnum"));
+                    const cod = this.data.nouns.find(n => n.lemma === "templum");
+                    const codNum = pick(["sg", "pl"]);
+                    const verb = pick([this.data.verbs.aedificare, this.data.verbs.videre]);
+
+                    const sLat = this.decline(subj, "nom", subjNum);
+                    const locLat = this.decline(loc, "abl", "sg");
+                    const cLat = this.decline(cod, "acc", codNum);
+                    const vLat = subjNum === "sg" ? verb.sg : verb.pl;
+
+                    tokens.push({ word: sLat, role: `Nominatif ${subjNum === "sg" ? "sg." : "pl."} (Sujet)`, type: "nom" });
+                    tokens.push({ word: "in", role: "Préposition (+ Abl.)", type: "cc" });
+                    tokens.push({ word: locLat, role: "Ablatif sg. (C.C. Lieu)", type: "cc" });
+                    tokens.push({ word: cLat, role: `Accusatif ${codNum === "sg" ? "sg." : "pl."} n. (C.O.D.)`, type: "acc" });
+                    tokens.push({ word: vLat, role: `Verbe (3e ${subjNum === "sg" ? "sg." : "pl."})`, type: "verbe" });
+
+                    const sAlts = subjNum === "sg" ? subj.sgAlts : subj.plAlts;
+                    const vAlts = subjNum === "sg" ? verb.sgAlts : verb.plAlts;
+                    const cAlts = codNum === "sg" ? cod.sgAlts : cod.plAlts;
+                    const lAlts = loc.inSg;
+
+                    refFr = capitalize(`${subjNum === "sg" ? subj.sgFr : subj.plFr} ${subjNum === "sg" ? verb.sgFr : verb.plFr} ${codNum === "sg" ? cod.sgFr : cod.plFr} ${lAlts[0]}.`);
+                    for (const s of sAlts) for (const v of vAlts) for (const c of cAlts) for (const l of lAlts) {
+                        validSet.add(normalizeFr(`${s} ${v} ${c} ${l}`));
+                        validSet.add(normalizeFr(`${l} ${s} ${v} ${c}`));
+                    }
+                    if (codNum === "pl") {
+                        for (const s of sAlts) for (const v of vAlts) for (const cSg of cod.sgAlts) for (const l of lAlts) {
+                            neutreSgTrapSet.add(normalizeFr(`${s} ${v} ${cSg} ${l}`));
+                        }
+                    }
+                    needsPrep = "dans";
+
+                    vocab.push({ mot: `${subj.lemma}, ${subj.genSg}`, sens: subj.sgFr });
+                    vocab.push({ mot: "in (+ Abl.)", sens: "dans" });
+                    vocab.push({ mot: `${loc.lemma}, ${loc.genSg} (n.)`, sens: loc.sgFr });
+                    vocab.push({ mot: `${cod.lemma}, ${cod.genSg} (n.)`, sens: cod.sgFr });
+                    vocab.push({ mot: verb.inf, sens: verb.sgFr });
+
+                } else if (pattern === "datif_donum") {
+                    const useAeneas = Math.random() < 0.45;
+                    const subj = useAeneas ? null : pick(this.data.nouns.filter(n => n.decl !== "f_a" && n.tags.includes("person")));
+                    const subjNum = useAeneas ? "sg" : pick(["sg", "pl"]);
+                    const rec = pick(this.data.nouns.filter(n => (!subj || n.lemma !== subj.lemma) && n.tags.includes("recipient")));
+                    const recNum = pick(["sg", "pl"]);
+                    const cod = this.data.nouns.find(n => n.lemma === "donum");
+                    const codNum = pick(["sg", "pl"]);
+                    const verb = this.data.verbs.dare;
+
+                    const sLat = useAeneas ? "Aeneas" : this.decline(subj, "nom", subjNum);
+                    const rLat = this.decline(rec, "dat", recNum);
+                    const cLat = this.decline(cod, "acc", codNum);
+                    const vLat = subjNum === "sg" ? verb.sg : verb.pl;
+
+                    tokens.push({ word: sLat, role: `Nominatif ${subjNum === "sg" ? "sg." : "pl."} (Sujet)`, type: "nom" });
+                    tokens.push({ word: rLat, role: `Datif ${recNum === "sg" ? "sg." : "pl."} (C.O.I.)`, type: "cc" });
+                    tokens.push({ word: cLat, role: `Accusatif ${codNum === "sg" ? "sg." : "pl."} n. (C.O.D.)`, type: "acc" });
+                    tokens.push({ word: vLat, role: `Verbe (3e ${subjNum === "sg" ? "sg." : "pl."})`, type: "verbe" });
+
+                    const sAlts = useAeneas ? this.data.proper.Aeneas.alts : (subjNum === "sg" ? subj.sgAlts : subj.plAlts);
+                    const vAlts = subjNum === "sg" ? verb.sgAlts : verb.plAlts;
+                    const cAlts = codNum === "sg" ? cod.sgAlts : cod.plAlts;
+                    const rAlts = recNum === "sg" ? rec.aSg : rec.aPl;
+
+                    refFr = capitalize(`${useAeneas ? "Énée" : (subjNum === "sg" ? subj.sgFr : subj.plFr)} ${subjNum === "sg" ? verb.sgFr : verb.plFr} ${codNum === "sg" ? cod.sgFr : cod.plFr} ${rAlts[0]}.`);
+                    for (const s of sAlts) for (const v of vAlts) for (const c of cAlts) for (const r of rAlts) {
+                        validSet.add(normalizeFr(`${s} ${v} ${c} ${r}`));
+                    }
+                    if (codNum === "pl") {
+                        for (const s of sAlts) for (const v of vAlts) for (const cSg of cod.sgAlts) for (const r of rAlts) {
+                            neutreSgTrapSet.add(normalizeFr(`${s} ${v} ${cSg} ${r}`));
+                        }
+                    }
+
+                    vocab.push({ mot: useAeneas ? "Aeneas" : `${subj.lemma}, ${subj.genSg}`, sens: useAeneas ? "Énée" : subj.sgFr });
+                    vocab.push({ mot: `${rec.lemma}, ${rec.genSg}`, sens: rec.sgFr });
+                    vocab.push({ mot: "donum, -i (n.)", sens: "le cadeau" });
+                    vocab.push({ mot: "dare", sens: "donner" });
+
+                } else {
+                    /* Phrase avec Vocatif singulier (-e ! ou -er !) */
+                    const vocNoun = pick(this.data.nouns.filter(n => n.tags.includes("vocable")));
+                    const vocLat = this.decline(vocNoun, "voc", "sg");
+                    const subj = pick(this.data.nouns.filter(n => n.lemma !== vocNoun.lemma && n.decl !== "f_a" && n.tags.includes("person")));
+                    const cod = pick(this.data.nouns.filter(n => n.lemma === "bellum" || n.lemma === "fatum" || n.lemma === "templum"));
+                    const codNum = pick(["sg", "pl"]);
+                    const verb = cod.lemma === "templum" ? this.data.verbs.videre : this.data.verbs.timere;
+
+                    const sLat = this.decline(subj, "nom", "pl");
+                    const cLat = this.decline(cod, "acc", codNum);
+                    const vLat = verb.pl;
+
+                    tokens.push({ word: vocLat + ",", role: "Vocatif sg. (Apostrophe)", type: "voc" });
+                    tokens.push({ word: sLat, role: "Nominatif pl. (Sujet)", type: "nom" });
+                    tokens.push({ word: cLat, role: `Accusatif ${codNum === "sg" ? "sg." : "pl."} n. (C.O.D.)`, type: "acc" });
+                    tokens.push({ word: vLat, role: "Verbe (3e pl.)", type: "verbe" });
+
+                    const vAlts = verb.plAlts;
+                    const cAlts = codNum === "sg" ? cod.sgAlts : cod.plAlts;
+                    const vocAlts = vocNoun.vocFr;
+
+                    refFr = `${capitalize(vocAlts[0])}, ${subj.plFr} ${verb.plFr} ${codNum === "sg" ? cod.sgFr : cod.plFr} !`;
+                    for (const voc of vocAlts) for (const s of subj.plAlts) for (const v of vAlts) for (const c of cAlts) {
+                        validSet.add(normalizeFr(`${voc} ${s} ${v} ${c}`));
+                    }
+                    needsVoc = true;
+
+                    vocab.push({ mot: `${vocNoun.lemma}, ${vocNoun.genSg}`, sens: vocNoun.sgFr });
+                    vocab.push({ mot: `${subj.lemma}, ${subj.genSg}`, sens: subj.sgFr });
+                    vocab.push({ mot: `${cod.lemma}, ${cod.genSg} (n.)`, sens: cod.sgFr });
+                    vocab.push({ mot: verb.inf, sens: verb.sgFr });
+                }
+
+                tokens[0].display = capitalize(tokens[0].word);
+                for (let i = 1; i < tokens.length; i++) tokens[i].display = tokens[i].word;
+                const endPunct = needsVoc ? " !" : ".";
+                const latin = tokens.map(t => t.display).join(" ") + endPunct;
+
+                return {
+                    uid: `v2:${latin}`,
+                    level: 2,
+                    latin,
+                    reference: refFr,
+                    invertedOrder: false,
+                    tokens,
+                    validSet,
+                    invSet: new Set(),
+                    neutreSgTrapSet,
+                    needsPrep,
+                    needsVoc,
+                    vocab: shuffle(vocab)
+                };
+            }
+
+            /* Validateur français intelligent + diagnostics ciblés */
+            evaluateVersion(sentenceObj, raw) {
+                const norm = normalizeFr(raw);
+                if (sentenceObj.validSet.has(norm)) return { status: "ok" };
+                if (sentenceObj.neutreSgTrapSet.has(norm)) return { status: "neutre_pl" };
+                if (sentenceObj.invSet.has(norm)) return { status: "inversion" };
+                if (sentenceObj.needsPrep && !norm.includes(sentenceObj.needsPrep)) {
+                    return { status: "prep", prep: sentenceObj.needsPrep };
+                }
+                if (sentenceObj.needsVoc) {
+                    return { status: "voc_err" };
+                }
+                return { status: "err" };
+            }
+        }
+
+        /* =====================================================================
+           ÉTAT GLOBAL & INITIALISATION
+           ===================================================================== */
+        const engine = new ProceduralEngine(JALON_DATA, 12);
+        const sessionStats = { success: 0, streak: 0 };
+        let activeTab = "qcm";
+
+        function recordResult(isOk) {
+            if (isOk) {
+                sessionStats.success++;
+                sessionStats.streak++;
+            } else {
+                sessionStats.streak = 0;
+            }
+            document.getElementById("session-count-pill").innerHTML = `✅ Réussis&nbsp;: ${sessionStats.success}`;
+            document.getElementById("session-streak-pill").innerHTML = `🔥 Série&nbsp;: ${sessionStats.streak}`;
+        }
+
+        function renderDecodageHTML(tokens) {
+            const pills = tokens.map(t => `
+                <span class="gram-pill ${t.type}">
+                    <span class="gp-word">${t.display}</span>
+                    <span class="gp-role">${t.role}</span>
+                </span>
+            `).join("");
+            return `
+                <div class="decodage-wrap">
+                    <div class="decodage-label">Décodage grammatical mot par mot&nbsp;:</div>
+                    <div class="decodage-pills">${pills}</div>
+                </div>
+            `;
+        }
+
+        function initMemo() {
+            const rows = [
+                { cas: "Nominatif", msg: "domin<strong>us</strong> / puer", mpl: "domin<strong>i</strong>", nsg: "bell<strong>um</strong>", npl: "bell<strong>a</strong>", nHL: true },
+                { cas: "Vocatif", msg: "domin<strong>e</strong> / puer", mpl: "domin<strong>i</strong>", nsg: "bell<strong>um</strong>", npl: "bell<strong>a</strong>", vocHL: true, nHL: true },
+                { cas: "Accusatif", msg: "domin<strong>um</strong>", mpl: "domin<strong>os</strong>", nsg: "bell<strong>um</strong>", npl: "bell<strong>a</strong>", nHL: true },
+                { cas: "Génitif", msg: "domin<strong>i</strong>", mpl: "domin<strong>orum</strong>", nsg: "bell<strong>i</strong>", npl: "bell<strong>orum</strong>" },
+                { cas: "Datif", msg: "domin<strong>o</strong>", mpl: "domin<strong>is</strong>", nsg: "bell<strong>o</strong>", npl: "bell<strong>is</strong>" },
+                { cas: "Ablatif", msg: "domin<strong>o</strong>", mpl: "domin<strong>is</strong>", nsg: "bell<strong>o</strong>", npl: "bell<strong>is</strong>" }
+            ];
+
+            document.getElementById("memo-table-body").innerHTML = rows.map(r => `
+                <tr>
+                    <td><strong>${r.cas}</strong></td>
+                    <td class="latin ${r.vocHL ? "cell-voc" : ""}">${r.msg}</td>
+                    <td class="latin">${r.mpl}</td>
+                    <td class="latin ${r.nHL ? "cell-neutre" : ""}">${r.nsg}</td>
+                    <td class="latin ${r.nHL ? "cell-neutre" : ""}">${r.npl}</td>
+                </tr>
+            `).join("");
+
+            const mascs = JALON_DATA.nouns.filter(n => n.decl === "m_us" || n.decl === "m_er");
+            const neutres = JALON_DATA.nouns.filter(n => n.decl === "n_um");
+            const verbs = Object.values(JALON_DATA.verbs);
+
+            document.getElementById("memo-lexique").innerHTML = `
+                <div>
+                    <div class="lex-cat-title">Masculins (2<sup>e</sup> décl.)</div>
+                    <div class="lex-pills">
+                        ${mascs.map(n => `<span class="lex-pill"><span class="latin">${n.lemma}, ${n.genSg}</span>&nbsp;: ${n.sgFr}</span>`).join("")}
+                    </div>
+                </div>
+                <div>
+                    <div class="lex-cat-title" style="color:var(--cas-neutre);">Neutres (2<sup>e</sup> décl. — pl. -a)</div>
+                    <div class="lex-pills">
+                        ${neutres.map(n => `<span class="lex-pill neutre"><span class="latin">${n.lemma}, ${n.genSg}</span>&nbsp;: ${n.sgFr}</span>`).join("")}
+                    </div>
+                </div>
+                <div>
+                    <div class="lex-cat-title">Verbes (-t / -nt) &amp; Rappels</div>
+                    <div class="lex-pills">
+                        ${verbs.map(v => `<span class="lex-pill"><span class="latin">${v.sg}/${v.pl}</span>&nbsp;: ${v.sgFr}</span>`).join("")}
+                        <span class="lex-pill"><span class="latin">Aeneas</span>&nbsp;: Énée</span>
+                        <span class="lex-pill"><span class="latin">in (+ Abl.)</span>&nbsp;: dans</span>
+                    </div>
+                </div>
+            `;
+
+            const btn = document.getElementById("btn-toggle-memo");
+            const panel = document.getElementById("memo-panel");
+            btn.addEventListener("click", () => {
+                const isOpen = panel.classList.toggle("open");
+                btn.setAttribute("aria-expanded", String(isOpen));
+            });
+        }
+
+        function initTabs() {
+            const btns = document.querySelectorAll(".tab-btn");
+            const panels = document.querySelectorAll(".mode-panel");
+            btns.forEach(btn => {
+                btn.addEventListener("click", () => {
+                    activeTab = btn.dataset.mode;
+                    btns.forEach(b => {
+                        b.classList.toggle("active", b === btn);
+                        b.setAttribute("aria-selected", String(b === btn));
+                    });
+                    panels.forEach(p => p.classList.toggle("active", p.id === "panel-" + activeTab));
+                });
+            });
+        }
+
+        /* =====================================================================
+           MODE 1 : QCM GUIDÉ (INFINI)
+           ===================================================================== */
+        let qcmFilter = "all";
+        let qcmCount = 0;
+        let qcmAnswered = false;
+
+        function initQcmControls() {
+            const btns = document.querySelectorAll("#qcm-filter-ctrl .seg-btn");
+            btns.forEach(btn => {
+                btn.addEventListener("click", () => {
+                    qcmFilter = btn.dataset.filter;
+                    btns.forEach(b => b.classList.toggle("active", b === btn));
+                    renderNextQcm();
+                });
+            });
+        }
+
+        function renderNextQcm() {
+            qcmCount++;
+            qcmAnswered = false;
+            document.getElementById("qcm-counter").innerHTML = `Question n°&nbsp;${qcmCount}`;
+            const item = engine.nextQcm(qcmFilter);
+            const container = document.getElementById("qcm-container");
+
+            container.innerHTML = `
+                <div class="question-card">
+                    <span class="question-tag">${item.tag}</span>
+                    <div class="question-prompt">${item.question}</div>
+                    <div class="options-grid">
+                        ${item.options.map((opt, i) => `<button type="button" class="option-btn" data-idx="${i}">${opt}</button>`).join("")}
+                    </div>
+                    <div class="feedback-box" id="qcm-feedback"></div>
+                    <div class="next-row">
+                        <span class="kbd-hint" id="qcm-kbd" style="display:none;">Appuie sur <strong>Entrée</strong> pour continuer</span>
+                        <button type="button" class="btn btn-primary" id="qcm-next" style="display:none;">Question suivante ➜</button>
+                    </div>
+                </div>
+            `;
+
+            const btns = container.querySelectorAll(".option-btn");
+            const fb = document.getElementById("qcm-feedback");
+            const nextBtn = document.getElementById("qcm-next");
+            const kbd = document.getElementById("qcm-kbd");
+
+            btns.forEach((btn, i) => {
+                btn.addEventListener("click", () => {
+                    if (qcmAnswered) return;
+                    qcmAnswered = true;
+                    const isOk = i === item.answer;
+                    btns.forEach((b, j) => {
+                        b.disabled = true;
+                        if (j === item.answer) b.classList.add("correct");
+                    });
+                    if (!isOk) btn.classList.add("wrong");
+
+                    recordResult(isOk);
+                    fb.className = `feedback-box visible ${isOk ? "ok" : "err"}`;
+                    fb.innerHTML = `
+                        <div class="feedback-title">${isOk ? "✅ Optime&nbsp;! Bonne réponse." : "❌ Pas tout à fait..."}</div>
+                        <div>${item.explanation}</div>
+                    `;
+                    nextBtn.style.display = "inline-block";
+                    kbd.style.display = "inline";
+                });
+            });
+
+            nextBtn.addEventListener("click", renderNextQcm);
+        }
+
+        /* =====================================================================
+           MODE 2 : GYMNASTIQUE DES FORMES (SAISIE LIBRE, INFINI)
+           ===================================================================== */
+        let saisieFilter = "all";
+        let saisieCount = 0;
+        let saisieAnswered = false;
+
+        function initSaisieControls() {
+            const btns = document.querySelectorAll("#saisie-filter-ctrl .seg-btn");
+            btns.forEach(btn => {
+                btn.addEventListener("click", () => {
+                    saisieFilter = btn.dataset.filter;
+                    btns.forEach(b => b.classList.toggle("active", b === btn));
+                    renderNextSaisie();
+                });
+            });
+        }
+
+        function renderNextSaisie() {
+            saisieCount++;
+            saisieAnswered = false;
+            document.getElementById("saisie-counter").innerHTML = `Exercice n°&nbsp;${saisieCount}`;
+            const item = engine.nextSaisie(saisieFilter);
+            const container = document.getElementById("saisie-container");
+
+            container.innerHTML = `
+                <div class="question-card">
+                    <span class="question-tag">${item.tag}</span>
+                    <div class="question-prompt">${item.prompt}</div>
+                    <div class="input-row">
+                        <input type="text" class="text-input" id="saisie-input" placeholder="Tape la forme latine ici..." autocomplete="off" spellcheck="false">
+                        <button type="button" class="btn btn-primary" id="saisie-check">Vérifier</button>
+                    </div>
+                    <div class="helper-row">
+                        <button type="button" class="btn btn-gold" id="saisie-hint-btn">💡 Indice</button>
+                    </div>
+                    <div class="hint-box" id="saisie-hint-box">${item.hint}</div>
+                    <div class="feedback-box" id="saisie-feedback"></div>
+                    <div class="next-row">
+                        <span class="kbd-hint" id="saisie-kbd" style="display:none;">Appuie sur <strong>Entrée</strong> pour l'exercice suivant</span>
+                        <button type="button" class="btn btn-primary" id="saisie-next" style="display:none;">Exercice suivant ➜</button>
+                    </div>
+                </div>
+            `;
+
+            const input = document.getElementById("saisie-input");
+            const checkBtn = document.getElementById("saisie-check");
+            const hintBtn = document.getElementById("saisie-hint-btn");
+            const hintBox = document.getElementById("saisie-hint-box");
+            const fb = document.getElementById("saisie-feedback");
+            const nextBtn = document.getElementById("saisie-next");
+            const kbd = document.getElementById("saisie-kbd");
+
+            hintBtn.addEventListener("click", () => {
+                hintBox.classList.add("visible");
+                hintBtn.disabled = true;
+                input.focus();
+            });
+
+            checkBtn.addEventListener("click", () => {
+                if (saisieAnswered) return;
+                const val = normalizeLatin(input.value);
+                if (!val) { input.focus(); return; }
+
+                saisieAnswered = true;
+                const isOk = item.accepted.some(ans => normalizeLatin(ans) === val);
+                input.disabled = true;
+                checkBtn.disabled = true;
+                hintBtn.disabled = true;
+
+                recordResult(isOk);
+                fb.className = `feedback-box visible ${isOk ? "ok" : "err"}`;
+                fb.innerHTML = `
+                    <div class="feedback-title">${isOk ? `✅ Bravo&nbsp;! C'est exact (<span class="latin">${item.expected}</span>).` : `❌ La forme attendue était&nbsp;: <span class="latin">${item.expected}</span>.`}</div>
+                    <div>${item.explanation}</div>
+                `;
+                nextBtn.style.display = "inline-block";
+                kbd.style.display = "inline";
+            });
+
+            nextBtn.addEventListener("click", renderNextSaisie);
+            if (activeTab === "saisie") input.focus();
+        }
+
+        /* =====================================================================
+           MODE 3 : ATELIER VERSION — SAISIE LIBRE (INFINI)
+           ===================================================================== */
+        let versionLevel = 1;
+        let versionCount = 0;
+        let versionAnswered = false;
+
+        function initVersionControls() {
+            const btns = document.querySelectorAll("#version-level-ctrl .seg-btn");
+            btns.forEach(btn => {
+                btn.addEventListener("click", () => {
+                    versionLevel = Number(btn.dataset.level);
+                    btns.forEach(b => b.classList.toggle("active", b === btn));
+                    renderNextVersion();
+                });
+            });
+        }
+
+        function renderNextVersion() {
+            versionCount++;
+            versionAnswered = false;
+            document.getElementById("version-counter").innerHTML = `Phrase n°&nbsp;${versionCount}`;
+            const item = engine.nextVersion(versionLevel);
+            const container = document.getElementById("version-container");
+            const vocabHTML = item.vocab.map(v => `<span class="latin">${v.mot}</span>&nbsp;: ${v.sens}`).join(" &nbsp;•&nbsp; ");
+
+            container.innerHTML = `
+                <div class="question-card">
+                    <span class="question-tag">Version Niveau ${item.level}${item.invertedOrder ? " • ⚠️ Piège d'ordre des mots" : ""}</span>
+                    <div class="question-prompt">Traduis cette phrase latine en français&nbsp;:</div>
+                    <div class="latin-display">${item.latin}</div>
+                    <div class="input-row">
+                        <input type="text" class="text-input" id="version-input" placeholder="Écris ta traduction française ici..." autocomplete="off">
+                        <button type="button" class="btn btn-primary" id="version-check">Vérifier</button>
+                    </div>
+                    <div class="helper-row">
+                        <button type="button" class="btn btn-gold" id="version-vocab-btn">🔍 Aide vocabulaire</button>
+                    </div>
+                    <div class="hint-box" id="version-vocab-box"><strong>Vocabulaire (dans le désordre)&nbsp;:</strong> ${vocabHTML}</div>
+                    <div class="feedback-box" id="version-feedback"></div>
+                    <div class="next-row">
+                        <span class="kbd-hint" id="version-kbd" style="display:none;">Appuie sur <strong>Entrée</strong> pour la phrase suivante</span>
+                        <button type="button" class="btn btn-primary" id="version-next" style="display:none;">Phrase suivante ➜</button>
+                    </div>
+                </div>
+            `;
+
+            const input = document.getElementById("version-input");
+            const checkBtn = document.getElementById("version-check");
+            const vocabBtn = document.getElementById("version-vocab-btn");
+            const vocabBox = document.getElementById("version-vocab-box");
+            const fb = document.getElementById("version-feedback");
+            const nextBtn = document.getElementById("version-next");
+            const kbd = document.getElementById("version-kbd");
+
+            vocabBtn.addEventListener("click", () => {
+                vocabBox.classList.add("visible");
+                vocabBtn.disabled = true;
+                input.focus();
+            });
+
+            checkBtn.addEventListener("click", () => {
+                if (versionAnswered) return;
+                if (!normalizeFr(input.value)) { input.focus(); return; }
+
+                versionAnswered = true;
+                const res = engine.evaluateVersion(item, input.value);
+                input.disabled = true;
+                checkBtn.disabled = true;
+                vocabBtn.disabled = true;
+
+                recordResult(res.status === "ok");
+                const decodageHTML = renderDecodageHTML(item.tokens);
+
+                if (res.status === "ok") {
+                    fb.className = "feedback-box visible ok";
+                    fb.innerHTML = `
+                        <div class="feedback-title">✅ Optime&nbsp;! Traduction correcte.</div>
+                        <div><strong>Traduction modèle&nbsp;:</strong> ${item.reference}</div>
+                        ${decodageHTML}
+                    `;
+                } else if (res.status === "neutre_pl") {
+                    fb.className = "feedback-box visible warn";
+                    fb.innerHTML = `
+                        <div class="feedback-title">⚠️ Piège du neutre pluriel en -A&nbsp;!</div>
+                        <div>Attention&nbsp;: sur un nom neutre de 2<sup>e</sup> déclinaison, la terminaison <strong>-a</strong> indique toujours le <strong>pluriel</strong> (ex.&nbsp;: <span class="latin">templa</span> = les temples, <span class="latin">dona</span> = les cadeaux).</div>
+                        <div style="margin-top:4px;"><strong>Traduction modèle&nbsp;:</strong> ${item.reference}</div>
+                        ${decodageHTML}
+                    `;
+                } else if (res.status === "inversion") {
+                    fb.className = "feedback-box visible warn";
+                    fb.innerHTML = `
+                        <div class="feedback-title">⚠️ Attention&nbsp;: tu as inversé le Sujet et le C.O.D.&nbsp;!</div>
+                        <div>Observe bien les terminaisons latines (Nominatif = Sujet, Accusatif = C.O.D.) et l'accord du verbe.</div>
+                        <div style="margin-top:4px;"><strong>Traduction modèle&nbsp;:</strong> ${item.reference}</div>
+                        ${decodageHTML}
+                    `;
+                } else if (res.status === "prep") {
+                    fb.className = "feedback-box visible warn";
+                    fb.innerHTML = `
+                        <div class="feedback-title">⚠️ Oubli de la préposition «&nbsp;${res.prep}&nbsp;»&nbsp;!</div>
+                        <div>Pense à traduire <span class="latin">in</span> (+ Ablatif) par <strong>dans</strong>.</div>
+                        <div style="margin-top:4px;"><strong>Traduction modèle&nbsp;:</strong> ${item.reference}</div>
+                        ${decodageHTML}
+                    `;
+                } else if (res.status === "voc_err") {
+                    fb.className = "feedback-box visible warn";
+                    fb.innerHTML = `
+                        <div class="feedback-title">⚠️ Pense au Vocatif en début de phrase&nbsp;!</div>
+                        <div>Le premier mot est au <strong>Vocatif</strong> (apostrophe)&nbsp;: il sert à interpeller quelqu'un (ex.&nbsp;: <em>Maître, ...</em>).</div>
+                        <div style="margin-top:4px;"><strong>Traduction modèle&nbsp;:</strong> ${item.reference}</div>
+                        ${decodageHTML}
+                    `;
+                } else {
+                    fb.className = "feedback-box visible err";
+                    fb.innerHTML = `
+                        <div class="feedback-title">❌ Ce n'est pas tout à fait cela.</div>
+                        <div><strong>Traduction modèle&nbsp;:</strong> ${item.reference}</div>
+                        ${decodageHTML}
+                    `;
+                }
+
+                nextBtn.style.display = "inline-block";
+                kbd.style.display = "inline";
+            });
+
+            nextBtn.addEventListener("click", renderNextVersion);
+            if (activeTab === "version") input.focus();
+        }
+
+        /* =====================================================================
+           MODE 4 : DÉFI 10 QUESTIONS
+           ===================================================================== */
+        const defiState = { questions: [], idx: 0, score: 0, errors: [] };
+
+        function startDefi() {
+            const list = [];
+            for (let i = 0; i < 4; i++) list.push({ kind: "qcm", data: engine.nextQcm("all") });
+            for (let i = 0; i < 3; i++) list.push({ kind: "saisie", data: engine.nextSaisie("all") });
+            list.push({ kind: "version", data: engine.nextVersion(1) });
+            list.push({ kind: "version", data: engine.nextVersion(2) });
+            list.push({ kind: "version", data: engine.nextVersion(pick([1, 2])) });
+
+            defiState.questions = shuffle(list);
+            defiState.idx = 0;
+            defiState.score = 0;
+            defiState.errors = [];
+            renderDefiQuestion();
+        }
+
+        function renderDefiQuestion() {
+            const total = defiState.questions.length;
+            const container = document.getElementById("defi-container");
+
+            if (defiState.idx >= total) {
+                renderDefiSummary();
+                return;
+            }
+
+            const num = defiState.idx + 1;
+            document.getElementById("defi-progress-label").textContent = `Question ${num} / ${total}`;
+            document.getElementById("defi-progress-fill").style.width = `${((num - 1) / total) * 100}%`;
+
+            const qObj = defiState.questions[defiState.idx];
+
+            if (qObj.kind === "qcm") {
+                const item = qObj.data;
+                container.innerHTML = `
+                    <div class="question-card">
+                        <span class="question-tag">Défi • QCM (${item.tag})</span>
+                        <div class="question-prompt">${item.question}</div>
+                        <div class="options-grid">
+                            ${item.options.map((opt, i) => `<button type="button" class="option-btn" data-idx="${i}">${opt}</button>`).join("")}
+                        </div>
+                    </div>
+                `;
+                container.querySelectorAll(".option-btn").forEach((btn, i) => {
+                    btn.addEventListener("click", () => {
+                        if (i === item.answer) defiState.score++;
+                        else defiState.errors.push({
+                            question: item.question,
+                            userAnswer: item.options[i],
+                            solution: item.options[item.answer],
+                            explanation: item.explanation
+                        });
+                        defiState.idx++;
+                        renderDefiQuestion();
+                    });
+                });
+            } else if (qObj.kind === "saisie") {
+                const item = qObj.data;
+                container.innerHTML = `
+                    <div class="question-card">
+                        <span class="question-tag">Défi • Gymnastique des formes</span>
+                        <div class="question-prompt">${item.prompt}</div>
+                        <div class="input-row">
+                            <input type="text" class="text-input" id="defi-input" placeholder="Tape la forme latine..." autocomplete="off" spellcheck="false">
+                            <button type="button" class="btn btn-primary" id="defi-submit">Valider ➜</button>
+                        </div>
+                    </div>
+                `;
+                const input = document.getElementById("defi-input");
+                document.getElementById("defi-submit").addEventListener("click", () => {
+                    const raw = input.value.trim();
+                    if (!raw) { input.focus(); return; }
+                    const isOk = item.accepted.some(ans => normalizeLatin(ans) === normalizeLatin(raw));
+                    if (isOk) defiState.score++;
+                    else defiState.errors.push({
+                        question: item.prompt,
+                        userAnswer: raw,
+                        solution: item.expected,
+                        explanation: item.explanation
+                    });
+                    defiState.idx++;
+                    renderDefiQuestion();
+                });
+                if (activeTab === "defi") input.focus();
+            } else {
+                const item = qObj.data;
+                container.innerHTML = `
+                    <div class="question-card">
+                        <span class="question-tag">Défi • Version (Niveau ${item.level})</span>
+                        <div class="question-prompt">Traduis cette phrase en français&nbsp;:</div>
+                        <div class="latin-display">${item.latin}</div>
+                        <div class="input-row">
+                            <input type="text" class="text-input" id="defi-input" placeholder="Écris ta traduction française..." autocomplete="off">
+                            <button type="button" class="btn btn-primary" id="defi-submit">Valider ➜</button>
+                        </div>
+                    </div>
+                `;
+                const input = document.getElementById("defi-input");
+                document.getElementById("defi-submit").addEventListener("click", () => {
+                    const raw = input.value.trim();
+                    if (!raw) { input.focus(); return; }
+                    const res = engine.evaluateVersion(item, raw);
+                    if (res.status === "ok") defiState.score++;
+                    else defiState.errors.push({
+                        question: `Traduis&nbsp;: <span class="latin">${item.latin}</span>`,
+                        userAnswer: raw,
+                        solution: item.reference,
+                        explanation: res.status === "neutre_pl"
+                            ? "Attention au neutre pluriel en -a (toujours pluriel sur un nom neutre)."
+                            : res.status === "inversion"
+                                ? "Attention à ne pas inverser Sujet et C.O.D."
+                                : "Vérifie bien les terminaisons de 2e déclinaison, les neutres et le vocatif."
+                    });
+                    defiState.idx++;
+                    renderDefiQuestion();
+                });
+                if (activeTab === "defi") input.focus();
+            }
+        }
+
+        function renderDefiSummary() {
+            const score = defiState.score;
+            document.getElementById("defi-progress-label").textContent = "Défi terminé !";
+            document.getElementById("defi-progress-fill").style.width = "100%";
+
+            let honor = "Apprenti Troyen";
+            let msg = "Relis les deux Règles d'Or (Vocatif & Neutres) puis relance un défi&nbsp;!";
+            if (score >= 9) {
+                honor = "Optime ! Maître de la 2e Déclinaison 🏆";
+                msg = "Bravo&nbsp;! Masculins, neutres en -a et vocatifs en -e n'ont plus aucun secret pour toi.";
+            } else if (score >= 7) {
+                honor = "Bene ! Décodeur Confirmé ⭐";
+                msg = "Très bon résultat, encore un petit effort pour atteindre le sans-faute.";
+            }
+
+            const errorsHTML = defiState.errors.length === 0
+                ? `<div class="feedback-box visible ok" style="text-align:center; margin-top:14px;"><strong>Aucune erreur&nbsp;!</strong> Sans-faute absolu sur ce défi.</div>`
+                : `
+                    <div class="errors-list">
+                        <h3 class="serif" style="color:var(--primary); font-size:1.02rem;">Récapitulatif des erreurs (${defiState.errors.length})&nbsp;:</h3>
+                        ${defiState.errors.map(err => `
+                            <div class="error-recap-card">
+                                <div class="er-q">${err.question}</div>
+                                <div class="er-user">Ta réponse&nbsp;: ${err.userAnswer}</div>
+                                <div class="er-sol">Bonne réponse&nbsp;: ${err.solution}</div>
+                                <div class="er-exp">💡 ${err.explanation}</div>
+                            </div>
+                        `).join("")}
+                    </div>
+                `;
+
+            document.getElementById("defi-container").innerHTML = `
+                <div class="question-card defi-summary">
+                    <div class="score-circle">
+                        <span class="score-num">${score}</span>
+                        <span class="score-den">sur 10</span>
+                    </div>
+                    <div class="honor-title">${honor}</div>
+                    <p style="color:var(--text-muted); max-width:520px; margin:0 auto 14px auto;">${msg}</p>
+                    <button type="button" class="btn btn-primary" id="defi-restart">🔄 Relancer un nouveau défi</button>
+                    ${errorsHTML}
+                </div>
+            `;
+
+            document.getElementById("defi-restart").addEventListener("click", startDefi);
+        }
+
+        /* =====================================================================
+           NAVIGATION GLOBALE AU CLAVIER (TOUCHE ENTRÉE)
+           ===================================================================== */
+        document.addEventListener("keydown", e => {
+            if (e.key !== "Enter") return;
+
+            if (activeTab === "qcm") {
+                const nextBtn = document.getElementById("qcm-next");
+                if (nextBtn && nextBtn.style.display !== "none") {
+                    e.preventDefault();
+                    nextBtn.click();
+                }
+            } else if (activeTab === "saisie") {
+                const nextBtn = document.getElementById("saisie-next");
+                const checkBtn = document.getElementById("saisie-check");
+                if (nextBtn && nextBtn.style.display !== "none") {
+                    e.preventDefault();
+                    nextBtn.click();
+                } else if (checkBtn && !checkBtn.disabled) {
+                    e.preventDefault();
+                    checkBtn.click();
+                }
+            } else if (activeTab === "version") {
+                const nextBtn = document.getElementById("version-next");
+                const checkBtn = document.getElementById("version-check");
+                if (nextBtn && nextBtn.style.display !== "none") {
+                    e.preventDefault();
+                    nextBtn.click();
+                } else if (checkBtn && !checkBtn.disabled) {
+                    e.preventDefault();
+                    checkBtn.click();
+                }
+            } else if (activeTab === "defi") {
+                const submitBtn = document.getElementById("defi-submit");
+                if (submitBtn) {
+                    e.preventDefault();
+                    submitBtn.click();
+                }
+            }
+        });
+
+        /* =====================================================================
+           LANCEMENT
+           ===================================================================== */
+        window.addEventListener("DOMContentLoaded", () => {
+            initMemo();
+            initTabs();
+            initQcmControls();
+            initSaisieControls();
+            initVersionControls();
+            renderNextQcm();
+            renderNextSaisie();
+            renderNextVersion();
+            startDefi();
+        });
+    </script>
+</body>
+</html>

@@ -95,7 +95,7 @@
             background: var(--warn-bg);
             border: 1.5px solid var(--warn);
             border-radius: var(--radius-sm);
-            color: var(--gold-dark);
+            color: #6b4000;
             font-size: 0.84rem;
             font-weight: 600;
         }
@@ -139,7 +139,7 @@
             background: var(--primary-light);
             border-style: dashed;
             border-color: var(--border);
-            opacity: 0.8;
+            opacity: 0.82;
         }
 
         .jalon-card.locked .jalon-num {
@@ -148,42 +148,6 @@
 
         .jalon-card.locked .jalon-title {
             color: var(--text-muted);
-        }
-
-        /* Rappel de la palette violette du Jalon 9 (Amor & Amicitia) */
-        .jalon-card.theme-special:not(.locked) {
-            background: #f5f3ff;
-            border-color: #ddd6fe;
-        }
-
-        .jalon-card.theme-special:not(.locked):hover {
-            border-color: #7c3aed;
-            box-shadow: 0 4px 16px rgba(76, 29, 149, 0.12);
-        }
-
-        .jalon-card.theme-special:not(.locked) .jalon-num {
-            background: #7c3aed;
-            color: #ffffff;
-        }
-
-        .jalon-card.theme-special:not(.locked) .jalon-title {
-            color: #4c1d95;
-        }
-
-        .jalon-card.theme-special:not(.locked) .gram-label {
-            color: #6d28d9;
-        }
-
-        .jalon-card.theme-special:not(.locked) .btn-open {
-            background: #7c3aed;
-        }
-
-        .jalon-card.theme-special:not(.locked) .btn-open:hover {
-            background: #4c1d95;
-        }
-
-        .jalon-card.theme-special.done {
-            border-color: var(--ok);
         }
 
         .jalon-head {
@@ -231,7 +195,7 @@
         .jalon-status.recent {
             border-color: var(--gold);
             background: var(--gold-light);
-            color: var(--gold);
+            color: var(--cas-verbe);
         }
 
         .jalon-status.locked {
@@ -256,7 +220,7 @@
 
         .gram-label {
             font-weight: 700;
-            color: var(--gold);
+            color: var(--cas-verbe);
         }
 
         .jalon-card.locked .gram-label {
@@ -281,7 +245,7 @@
             gap: 8px;
             flex-wrap: wrap;
             padding-top: 10px;
-            border-top: 1px solid rgba(15, 23, 42, 0.08);
+            border-top: 1px solid var(--border);
         }
 
         .btn-open {
@@ -294,7 +258,7 @@
         }
 
         .btn-locked {
-            background: #e2e8f0;
+            background: var(--primary-light);
             color: var(--text-muted);
             border: 1px solid var(--border);
             padding: 8px 14px;
@@ -520,7 +484,7 @@
         const SEUIL_REUSSITE = 8;
         const TOTAL_DEFI = 10;
         const CODE_ENSEIGNANT = "MAGISTER";
-        const STORAGE_KEY = "livret_latin_4e_progression_v1";
+        const STORAGE_KEY = "livret_latin_5e_progression_v1";
 
         /* =====================================================================
            CONFIGURATION DES 10 JALONS (THÈME & NOTIONS DE GRAMMAIRE)
@@ -529,72 +493,62 @@
             {
                 id: 1,
                 fichier: "jalon1.html",
-                titre: "Ad romanam scholam",
-                grammaire: "Révisions de 5e",
-                themeSpecial: false
+                titre: "Les origines de Rome et du latin",
+                grammaire: "Les cas & 1re déclinaison (sg.)"
             },
             {
                 id: 2,
                 fichier: "jalon2.html",
-                titre: "Civis romanus sum",
-                grammaire: "La 3e déclinaison",
-                themeSpecial: false
+                titre: "Les jumeaux du Latium",
+                grammaire: "1re déclinaison (pluriel & bilan)"
             },
             {
                 id: 3,
                 fichier: "jalon3.html",
-                titre: "Les héros de la République",
-                grammaire: "Le parfait",
-                themeSpecial: false
+                titre: "L’épopée d’Énée",
+                grammaire: "2e déclinaison (masc., neutre & vocatif)"
             },
             {
                 id: 4,
                 fichier: "jalon4.html",
-                titre: "Alter non ego",
-                grammaire: "hic, haec, hoc & impératif",
-                themeSpecial: false
+                titre: "Les héros de la Rome naissante",
+                grammaire: "Adjectifs (1re classe) & présent"
             },
             {
                 id: 5,
                 fichier: "jalon5.html",
-                titre: "Des institutions en crise",
-                grammaire: "is, ea, id & Participe Parfait Passif",
-                themeSpecial: false
+                titre: "L’école romaine",
+                grammaire: "L’imparfait de l’indicatif"
             },
             {
                 id: 6,
                 fichier: "jalon6.html",
-                titre: "Discours & fêtes à Rome",
-                grammaire: "ille, iste & futur",
-                themeSpecial: false
+                titre: "La domus et les dieux du foyer",
+                grammaire: "Le génitif & le datif"
             },
             {
                 id: 7,
                 fichier: "jalon7.html",
-                titre: "L’armée & la conquête de l’Italie",
-                grammaire: "Adjectifs 2e classe & participe présent",
-                themeSpecial: false
+                titre: "Sanctuaires et géographie sacrée",
+                grammaire: "L’ablatif & l’expression du lieu"
             },
             {
                 id: 8,
                 fichier: "jalon8.html",
-                titre: "Roma contra Carthaginem",
-                grammaire: "Subordonnées de temps & de cause",
-                themeSpecial: false
+                titre: "Le théâtre romain",
+                grammaire: "Pronoms personnels & réfléchi"
             },
             {
                 id: 9,
                 fichier: "jalon9.html",
-                titre: "Amor & Amicitia",
-                grammaire: "Comparatifs, superlatifs & idem",
-                themeSpecial: true
+                titre: "Le Forum romain",
+                grammaire: "Les démonstratifs (hic, ille, iste)"
             },
             {
                 id: 10,
                 fichier: "jalon10.html",
-                titre: "Jules César et la fin de la République",
-                grammaire: "ipse & réseau des pronoms",
-                themeSpecial: false
+                titre: "Les jeux du Cirque et l’Arène",
+                grammaire: "Le pronom relatif (qui, quae, quod)"
             }
         ];
 
@@ -605,10 +559,10 @@
            GESTION DE LA PROGRESSION (LOCALSTORAGE + PARAMÈTRES URL)
            Format enregistré sous STORAGE_KEY :
            {
-               passed: [1, 2],          // jalons dont le défi final est réussi
+               passed: [1, 2],             // jalons dont le défi final est réussi
                scores: { "1": 9, "2": 8 }, // meilleur score au défi final
-               lastOpened: 3,           // dernier jalon consulté
-               lastUnlocked: 3          // dernier jalon nouvellement débloqué
+               lastOpened: 3,              // dernier jalon consulté
+               lastUnlocked: 3             // dernier jalon nouvellement débloqué
            }
            ===================================================================== */
         function loadProgress() {
@@ -886,7 +840,6 @@
 
                 const cardClasses = [
                     "jalon-card",
-                    jalon.themeSpecial ? "theme-special" : "",
                     passed ? "done" : "",
                     !unlocked ? "locked" : ""
                 ].filter(Boolean).join(" ");

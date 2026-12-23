@@ -1,0 +1,1607 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latin 5e — Jalon 6 : Le génitif &amp; le datif</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style id="control-bar-theme-pack">
+/* --- Habillage Control-Bar (extrait de votre style.css) --- */
+:root {
+    --primary: #8b2626;
+    --primary-dark: #6d1c1c;
+    --primary-light: #f4ece1;
+    --gold: #c69214;
+    --gold-dark: #b08010;
+    --gold-light: #fff8eb;
+    --bg-card: #faf8f5;
+    --bg-page: #f4f1ec;
+    --border: #d1c7b7;
+    --text: #2c2c2c;
+    --text-muted: #5e5850;
+
+    /* Code couleur grammatical officiel */
+    --cas-nom: #8b2626;
+    --cas-nom-bg: #fdf6f6;
+    --cas-acc: #2b5b84;
+    --cas-acc-bg: #f0f7fc;
+    --cas-gen: #2e7d32;
+    --cas-gen-bg: #f1f8f1;
+    --cas-dat: #be185d;
+    --cas-dat-bg: #fdf2f8;
+    --cas-abl: #7e22ce;
+    --cas-abl-bg: #faf5ff;
+    --cas-verbe: #7a5c12;
+    --cas-verbe-bg: #fff8eb;
+    --cas-inv: #5e5850;
+    --cas-inv-bg: #f4ece1;
+
+    /* Feedback */
+    --ok: #2e7d32;
+    --ok-bg: #edf7ed;
+    --err: #b71c1c;
+    --err-bg: #fdecea;
+    --warn: #b26a00;
+    --warn-bg: #fff4e5;
+
+    --radius: 10px;
+    --radius-sm: 6px;
+    --shadow: 0 4px 16px rgba(44, 44, 44, 0.08);
+}
+
+.control-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 8px 12px;
+    margin-bottom: 14px;
+    font-size: 0.84rem;
+}
+
+.segmented-control {
+    display: inline-flex;
+    background: var(--primary-light);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 2px;
+    gap: 2px;
+    flex-wrap: wrap;
+}
+
+.seg-btn {
+    background: transparent;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.14s ease;
+}
+
+.seg-btn.active {
+    background: #ffffff;
+    color: var(--primary);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.streak-badge {
+    background: var(--gold-light);
+    border: 1px solid var(--gold);
+    color: #7a5c12;
+    padding: 3px 10px;
+    border-radius: 16px;
+    font-weight: 700;
+    font-size: 0.8rem;
+}
+    </style>
+</head>
+<body>
+    <div class="app-shell">
+        <!-- EN-TÊTE -->
+        <header class="app-header">
+            <div class="header-top">
+                <div class="header-title">
+                    <a href="index.html" class="btn-home" id="btn-home">← Accueil</a>
+                    <h1>Jalon 6&nbsp;: <em>La domus et les dieux du foyer</em></h1>
+                    <p>Atelier de grammaire interactif • Latin 5e</p>
+                </div>
+                <div class="header-stats">
+                    <button type="button" class="btn-memo" id="btn-toggle-memo" aria-expanded="false" aria-controls="memo-panel">
+                        📖 Mémo Express
+                    </button>
+                    <span class="stat-pill" id="session-count-pill">✅ Réussis&nbsp;: 0</span>
+                    <span class="stat-pill" id="session-streak-pill">🔥 Série&nbsp;: 0</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- MÉMO EXPRESS DÉPLIABLE -->
+        <section class="memo-panel" id="memo-panel" aria-label="Mémo grammatical et vocabulaire">
+                    <!-- 1. Deux cartes côte à côte : Génitif & Datif -->
+                    <div>
+                      <div>
+                        <h3>GÉNITIF — Complément du Nom (CDN)</h3>
+                        <p>Indique le <strong>possesseur / l'appartenance</strong> (« de qui ? / de quoi ? »).</p>
+                        <p>Ex. : rosa domini ➜ la rose <strong>du maître</strong>.</p>
+                      </div>
+                      <div>
+                        <h3>DATIF — Complément d'Attribution (COI)</h3>
+                        <p>Indique le <strong>destinataire</strong> (« à qui ? / pour qui ? »).</p>
+                        <p>Ex. : rosam puellae dat ➜ il donne une rose <strong>à la jeune fille</strong>.</p>
+                      </div>
+                    </div>
+                    <!-- 2. Encadré alerte or : Piège de la terminaison -AE -->
+                    <div>
+                      <h3>⚠️ Le piège de la terminaison -AE (1<sup>re</sup> déclinaison)</h3>
+                      <ul>
+                        <li><strong>1. Nominatif pluriel</strong> (Sujet) : puellae cantant (<em>les jeunes filles chantent</em>)</li>
+                        <li><strong>2. Génitif singulier</strong> (CDN) : rosa puellae (<em>la rose de la jeune fille</em>)</li>
+                        <li><strong>3. Datif singulier</strong> (COI) : donum puellae dat (<em>il donne un don à la jeune fille</em>)</li>
+                      </ul>
+                    </div>
+                    <!-- 3. Tableau des désinences & 4. Lexique officiel -->
+                    <div>
+                      <div>
+                        <h3>Désinences du Génitif &amp; du Datif</h3>
+                        <table class="memo-table">
+                          <thead>
+                            <tr>
+                              <th>Déclinaison</th>
+                              <th>Gén. sg.</th>
+                              <th>Gén. pl.</th>
+                              <th>Dat. sg.</th>
+                              <th>Dat. pl.</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr>
+                              <td><strong>1<sup>re</sup> fém.</strong> (rosa)</td>
+                              <td>-ae <br><small>rosae</small></td>
+                              <td>-arum <br><small>rosarum</small></td>
+                              <td>-ae <br><small>rosae</small></td>
+                              <td>-is <br><small>rosis</small></td>
+                            </tr>
+                            <tr>
+                              <td><strong>2<sup>e</sup> masc.</strong> (dominus)</td>
+                              <td>-i <br><small>domini</small></td>
+                              <td>-orum <br><small>dominorum</small></td>
+                              <td>-o <br><small>domino</small></td>
+                              <td>-is <br><small>dominis</small></td>
+                            </tr>
+                            <tr>
+                              <td><strong>2<sup>e</sup> neutre</strong> (donum)</td>
+                              <td>-i <br><small>doni</small></td>
+                              <td>-orum <br><small>donorum</small></td>
+                              <td>-o <br><small>dono</small></td>
+                              <td>-is <br><small>donis</small></td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                      <div>
+                        <h3>Lexique officiel du Jalon 6 (La Domus)</h3>
+                        <div class="lexique-scroll"><div id="memo-lexique" class="lexique-list"></div></div>
+                      </div>
+                    </div>
+                  <div class="memo-note" aria-label="Légende du code couleur grammatical">
+            <strong>Code couleur du décodage&nbsp;:</strong>
+            Nominatif (Sujet/Attr.) • Accusatif (COD/Lieu) • Génitif (CDN) • Datif (COI) • Ablatif / Locatif (CC) • Verbe • Mot outil
+            </div>
+        </section>
+
+        <!-- NAVIGATION PAR 4 ONGLETS -->
+        <nav class="tabs-nav" role="tablist" aria-label="Modes d'entraînement">
+            <button type="button" class="tab-btn active" id="tab-qcm" data-mode="qcm" role="tab" aria-selected="true" aria-controls="panel-qcm">
+                <span>1. QCM Guidé</span>
+            </button>
+            <button type="button" class="tab-btn" id="tab-saisie" data-mode="saisie" role="tab" aria-selected="false" aria-controls="panel-saisie">
+                <span>2. Gymnastique</span>
+            </button>
+            <button type="button" class="tab-btn" id="tab-version" data-mode="version" role="tab" aria-selected="false" aria-controls="panel-version">
+                <span>3. Atelier Version</span>
+            </button>
+            <button type="button" class="tab-btn" id="tab-defi" data-mode="defi" role="tab" aria-selected="false" aria-controls="panel-defi">
+                <span>4. Défi 10 Questions</span>
+            </button>
+        </nav>
+
+        <!-- ZONE PRINCIPALE -->
+        <main class="app-main">
+            <!-- QCM GUIDÉ INFINI • 5 FILTRES -->
+
+            <section id="panel-qcm" class="mode-panel active" role="tabpanel" aria-labelledby="tab-qcm">
+
+                <div>
+                  <div class="control-bar">
+                    <strong>Filtre :</strong>
+                    <div id="qcm-filter-ctrl" class="segmented-control">
+                      <button type="button" data-filter="all" class="seg-btn">Tout</button>
+                      <button type="button" data-filter="trap_ae" class="seg-btn">Piège de -AE</button>
+                      <button type="button" data-filter="gen" class="seg-btn">Génitif (CDN)</button>
+                      <button type="button" data-filter="dat" class="seg-btn">Datif (COI)</button>
+                      <button type="button" data-filter="endings" class="seg-btn">Désinences</button>
+                    </div>
+                  </div>
+                  <span id="qcm-counter">Question n° 1</span>
+                </div>
+                <div id="qcm-container"></div>
+
+            </section>
+
+            <!-- GYMNASTIQUE FORMES • SAISIE LIBRE -->
+
+            <section id="panel-saisie" class="mode-panel" role="tabpanel" aria-labelledby="tab-saisie">
+
+                <div>
+                  <div class="control-bar">
+                    <strong>Sous-mode :</strong>
+                    <div id="saisie-filter-ctrl" class="segmented-control">
+                      <button type="button" data-filter="all" class="seg-btn">Tout</button>
+                      <button type="button" data-filter="gendat" class="seg-btn">Génitif &amp; Datif</button>
+                      <button type="button" data-filter="num" class="seg-btn">Singulier ↔ Pluriel</button>
+                    </div>
+                  </div>
+                  <span id="saisie-counter">Exercice n° 1</span>
+                </div>
+                <div id="saisie-container"></div>
+
+            </section>
+
+            <!-- ATELIER VERSION QUI DONNE QUOI À QUI ? -->
+
+            <section id="panel-version" class="mode-panel" role="tabpanel" aria-labelledby="tab-version">
+
+                <div>
+                  <div>
+                    <strong>Niveau :</strong>
+                    <div id="version-level-ctrl" class="control-bar">
+                      <div class="segmented-control"><button type="button" data-level="1" class="seg-btn">Niveau 1 (1 complément : CDN ou COI)</button>
+                      <button type="button" data-level="2" class="seg-btn">Niveau 2 (Phrases complètes : CDN + COI / in ara)</button></div>
+                    </div>
+                  </div>
+                  <span id="version-counter">Phrase n° 1</span>
+                </div>
+                <div id="version-container"></div>
+
+            </section>
+
+            <!-- DÉFI 10 QUESTIONS MIXTE • NOTÉ /10 -->
+
+            <section id="panel-defi" class="mode-panel" role="tabpanel" aria-labelledby="tab-defi">
+
+                <div class="control-bar"><strong>Défi 10 Questions :</strong> 4 QCM (dont piège -AE) • 3 Formes • 3 Versions <span id="defi-progress-label" class="streak-badge">Question 1 / 10</span></div>
+                <div>
+                  <div id="defi-progress-fill"></div>
+                </div>
+                <div id="defi-container"></div>
+
+            </section>
+        </main>
+    </div>
+
+    <script>
+        /* =====================================================================
+           ARCHITECTURE MODULAIRE : DONNÉES PÉDAGOGIQUES DU JALON 6
+           Isolées dans JALON_DATA pour fusion ultérieure avec les Jalons 1 à 5.
+           ===================================================================== */
+        const JALON_DATA = {
+            id: "jalon6",
+            titre: "Jalon 6 : La Domus, le Génitif & le Datif",
+
+            endings: {
+                f1: {
+                    label: "1re déclinaison (fém.)",
+                    sg: { nom: "a", acc: "am", gen: "ae", dat: "ae", abl: "a" },
+                    pl: { nom: "ae", acc: "as", gen: "arum", dat: "is", abl: "is" }
+                },
+                m2_us: {
+                    label: "2e déclinaison (masc.)",
+                    sg: { nom: "us", acc: "um", gen: "i", dat: "o", abl: "o" },
+                    pl: { nom: "i", acc: "os", gen: "orum", dat: "is", abl: "is" }
+                },
+                m2_er: {
+                    label: "2e déclinaison (masc. en -er)",
+                    sg: { nom: "", acc: "um", gen: "i", dat: "o", abl: "o" },
+                    pl: { nom: "i", acc: "os", gen: "orum", dat: "is", abl: "is" }
+                },
+                n2: {
+                    label: "2e déclinaison (neutre)",
+                    sg: { nom: "um", acc: "um", gen: "i", dat: "o", abl: "o" },
+                    pl: { nom: "a", acc: "a", gen: "orum", dat: "is", abl: "is" }
+                }
+            },
+
+            /* Lexique nominal déclinable (1re & 2e déclinaisons) */
+            nouns: {
+                puella: {
+                    cite: "puella, -ae", gender: "f.", decl: "f1", stem: "puell",
+                    sgFr: "la jeune fille", plFr: "les jeunes filles",
+                    sgAlts: ["la jeune fille", "une jeune fille", "la fille", "une fille"],
+                    plAlts: ["les jeunes filles", "des jeunes filles", "les filles", "des filles"],
+                    genSgAlts: ["de la jeune fille", "d'une jeune fille", "de la fille", "d'une fille"],
+                    genPlAlts: ["des jeunes filles", "des filles"],
+                    datSgAlts: ["à la jeune fille", "a la jeune fille", "à une jeune fille", "a une jeune fille", "pour la jeune fille", "à la fille", "a la fille", "pour la fille"],
+                    datPlAlts: ["aux jeunes filles", "pour les jeunes filles", "aux filles", "pour les filles"],
+                    roles: ["agent", "owner", "recipient"]
+                },
+                domina: {
+                    cite: "domina, -ae", gender: "f.", decl: "f1", stem: "domin",
+                    sgFr: "la maîtresse", plFr: "les maîtresses",
+                    sgAlts: ["la maîtresse", "la maitresse", "une maîtresse", "une maitresse", "la maîtresse de maison", "la maitresse de maison"],
+                    plAlts: ["les maîtresses", "les maitresses", "des maîtresses"],
+                    genSgAlts: ["de la maîtresse", "de la maitresse", "d'une maîtresse", "de la maîtresse de maison"],
+                    genPlAlts: ["des maîtresses", "des maitresses"],
+                    datSgAlts: ["à la maîtresse", "a la maitresse", "pour la maîtresse", "pour la maitresse"],
+                    datPlAlts: ["aux maîtresses", "aux maitresses", "pour les maîtresses"],
+                    roles: ["agent", "owner", "recipient"]
+                },
+                dea: {
+                    cite: "dea, -ae", gender: "f.", decl: "f1", stem: "de",
+                    sgFr: "la déesse", plFr: "les déesses",
+                    sgAlts: ["la déesse", "la deesse", "une déesse", "une deesse"],
+                    plAlts: ["les déesses", "les deesses", "des déesses", "des deesses"],
+                    genSgAlts: ["de la déesse", "de la deesse", "d'une déesse"],
+                    genPlAlts: ["des déesses", "des deesses"],
+                    datSgAlts: ["à la déesse", "a la deesse", "à une déesse", "pour la déesse", "pour la deesse"],
+                    datPlAlts: ["aux déesses", "aux deesses", "pour les déesses", "pour les deesses"],
+                    roles: ["owner", "recipient", "divine"]
+                },
+                rosa: {
+                    cite: "rosa, -ae", gender: "f.", decl: "f1", stem: "ros",
+                    sgFr: "la rose", plFr: "les roses",
+                    sgAlts: ["la rose", "une rose", "la fleur", "une fleur"],
+                    plAlts: ["les roses", "des roses", "les fleurs", "des fleurs"],
+                    genSgAlts: ["de la rose", "d'une rose", "de la fleur"],
+                    genPlAlts: ["des roses", "des fleurs"],
+                    datSgAlts: ["à la rose", "a la rose", "pour la rose"],
+                    datPlAlts: ["aux roses", "pour les roses"],
+                    roles: ["object", "gift"]
+                },
+                ara: {
+                    cite: "ara, -ae", gender: "f.", decl: "f1", stem: "ar",
+                    sgFr: "l'autel", plFr: "les autels",
+                    sgAlts: ["l'autel", "un autel"],
+                    plAlts: ["les autels", "des autels"],
+                    genSgAlts: ["de l'autel", "d'un autel"],
+                    genPlAlts: ["des autels"],
+                    datSgAlts: ["à l'autel", "a l'autel", "pour l'autel"],
+                    datPlAlts: ["aux autels", "pour les autels"],
+                    roles: ["place"]
+                },
+                dominus: {
+                    cite: "dominus, -i", gender: "m.", decl: "m2_us", stem: "domin",
+                    sgFr: "le maître", plFr: "les maîtres",
+                    sgAlts: ["le maître", "le maitre", "un maître", "un maitre", "le maître de maison", "le maitre de maison"],
+                    plAlts: ["les maîtres", "les maitres", "des maîtres", "les maîtres de maison"],
+                    genSgAlts: ["du maître", "du maitre", "d'un maître", "d'un maitre", "du maître de maison", "du maitre de maison"],
+                    genPlAlts: ["des maîtres", "des maitres", "des maîtres de maison"],
+                    datSgAlts: ["au maître", "au maitre", "à un maître", "a un maitre", "pour le maître", "pour le maitre", "au maître de maison"],
+                    datPlAlts: ["aux maîtres", "aux maitres", "pour les maîtres", "pour les maitres"],
+                    roles: ["agent", "owner", "recipient"]
+                },
+                servus: {
+                    cite: "servus, -i", gender: "m.", decl: "m2_us", stem: "serv",
+                    sgFr: "l'esclave", plFr: "les esclaves",
+                    sgAlts: ["l'esclave", "un esclave", "le serviteur", "un serviteur"],
+                    plAlts: ["les esclaves", "des esclaves", "les serviteurs", "des serviteurs"],
+                    genSgAlts: ["de l'esclave", "d'un esclave", "du serviteur", "d'un serviteur"],
+                    genPlAlts: ["des esclaves", "des serviteurs"],
+                    datSgAlts: ["à l'esclave", "a l'esclave", "à un esclave", "pour l'esclave", "au serviteur", "pour le serviteur"],
+                    datPlAlts: ["aux esclaves", "pour les esclaves", "aux serviteurs", "pour les serviteurs"],
+                    roles: ["agent", "owner", "recipient"]
+                },
+                puer: {
+                    cite: "puer, pueri", gender: "m.", decl: "m2_er", stem: "puer",
+                    sgFr: "l'enfant", plFr: "les enfants",
+                    sgAlts: ["l'enfant", "un enfant", "le garçon", "le garcon", "un garçon", "un garcon"],
+                    plAlts: ["les enfants", "des enfants", "les garçons", "les garcons", "des garçons", "des garcons"],
+                    genSgAlts: ["de l'enfant", "d'un enfant", "du garçon", "du garcon", "d'un garçon"],
+                    genPlAlts: ["des enfants", "des garçons", "des garcons"],
+                    datSgAlts: ["à l'enfant", "a l'enfant", "pour l'enfant", "au garçon", "au garcon", "pour le garçon"],
+                    datPlAlts: ["aux enfants", "pour les enfants", "aux garçons", "aux garcons", "pour les garçons"],
+                    roles: ["agent", "owner", "recipient"]
+                },
+                deus: {
+                    cite: "deus, -i", gender: "m.", decl: "m2_us", stem: "de",
+                    sgFr: "le dieu", plFr: "les dieux",
+                    sgAlts: ["le dieu", "un dieu"],
+                    plAlts: ["les dieux", "des dieux"],
+                    genSgAlts: ["du dieu", "d'un dieu"],
+                    genPlAlts: ["des dieux"],
+                    datSgAlts: ["au dieu", "à un dieu", "a un dieu", "pour le dieu"],
+                    datPlAlts: ["aux dieux", "pour les dieux"],
+                    roles: ["owner", "recipient", "divine"]
+                },
+                cibus: {
+                    cite: "cibus, -i", gender: "m.", decl: "m2_us", stem: "cib",
+                    sgFr: "la nourriture", plFr: "les repas",
+                    sgAlts: ["la nourriture", "le repas", "un repas", "de la nourriture"],
+                    plAlts: ["les repas", "des repas", "les nourritures"],
+                    genSgAlts: ["de la nourriture", "du repas", "d'un repas"],
+                    genPlAlts: ["des repas"],
+                    datSgAlts: ["à la nourriture", "au repas"],
+                    datPlAlts: ["aux repas"],
+                    roles: ["object", "food"]
+                },
+                donum: {
+                    cite: "donum, -i", gender: "n.", decl: "n2", stem: "don",
+                    sgFr: "le don", plFr: "les dons",
+                    sgAlts: ["le don", "un don", "l'offrande", "une offrande", "le cadeau", "un cadeau"],
+                    plAlts: ["les dons", "des dons", "les offrandes", "des offrandes", "les cadeaux", "des cadeaux"],
+                    genSgAlts: ["du don", "d'un don", "de l'offrande", "du cadeau"],
+                    genPlAlts: ["des dons", "des offrandes", "des cadeaux"],
+                    datSgAlts: ["au don", "à l'offrande", "pour le don"],
+                    datPlAlts: ["aux dons", "aux offrandes"],
+                    roles: ["object", "gift"]
+                }
+            },
+
+            /* Lexique complémentaire pour le Mémo & les sujets */
+            extraLexique: [
+                { mot: "domus", sens: "la maison, la demeure" },
+                { mot: "pater", sens: "le père" },
+                { mot: "mater", sens: "la mère" }
+            ],
+
+            verbs: {
+                dare: { cite: "do, das, dare", sg: "dat", pl: "dant", frSg: ["donne", "offre"], frPl: ["donnent", "offrent"], frInf: "donner" },
+                portare: { cite: "porto, as, are", sg: "portat", pl: "portant", frSg: ["porte", "apporte"], frPl: ["portent", "apportent"], frInf: "porter" },
+                ponere: { cite: "pono, is, ere", sg: "ponit", pl: "ponunt", frSg: ["pose", "place", "dépose", "depose"], frPl: ["posent", "placent", "déposent", "deposent"], frInf: "poser, placer" },
+                cantare: { cite: "canto, as, are", sg: "cantat", pl: "cantant", frSg: ["chante"], frPl: ["chantent"], frInf: "chanter" }
+            }
+        };
+
+        /* =====================================================================
+           UTILITAIRES
+           ===================================================================== */
+        function randInt(max) { return Math.floor(Math.random() * max); }
+        function pick(arr) { return arr[randInt(arr.length)]; }
+        function shuffle(arr) {
+            const copy = arr.slice();
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = randInt(i + 1);
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+        function capitalize(str) { return str ? str.charAt(0).toUpperCase() + str.slice(1) : ""; }
+
+        function normalizeFr(str) {
+            return String(str || "")
+                .toLowerCase()
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .replace(/[’`]/g, "'")
+                .replace(/[.,!?;:«»"()]/g, " ")
+                .replace(/\s+/g, " ")
+                .trim();
+        }
+
+        function normalizeLatin(str) {
+            return String(str || "")
+                .toLowerCase()
+                .replace(/[.,!?;:\s-]+/g, "")
+                .trim();
+        }
+
+        /* =====================================================================
+           MOTEUR PROCÉDURAL INFINI — JALON 6
+           Historique anti-répétition sur les 12 derniers tirages par mode.
+           ===================================================================== */
+        class ProceduralEngine {
+            constructor(data, historySize = 12) {
+                this.data = data;
+                this.historySize = historySize;
+                this.history = { qcm: [], saisie: [], version: [] };
+            }
+
+            remember(bucket, key) {
+                const list = this.history[bucket];
+                list.push(key);
+                if (list.length > this.historySize) list.shift();
+            }
+
+            generateUnique(bucket, fn, maxTries = 30) {
+                let candidate = null;
+                for (let i = 0; i < maxTries; i++) {
+                    candidate = fn();
+                    if (!this.history[bucket].includes(candidate.uid)) {
+                        this.remember(bucket, candidate.uid);
+                        return candidate;
+                    }
+                }
+                this.remember(bucket, candidate.uid);
+                return candidate;
+            }
+
+            decline(nounKey, cas, num) {
+                const n = this.data.nouns[nounKey];
+                return n.stem + this.data.endings[n.decl][num][cas];
+            }
+
+            /* -----------------------------------------------------------------
+               MODE 1 : QCM GUIDÉ (INFINI — 5 FILTRES)
+               ----------------------------------------------------------------- */
+            nextQcm(filter = "all") {
+                return this.generateUnique("qcm", () => {
+                    let types = ["trap_ae", "gen_id", "dat_id", "fr_to_lat", "endings"];
+                    if (filter === "trap_ae") types = ["trap_ae"];
+                    if (filter === "gen") types = ["gen_id", "fr_to_lat_gen"];
+                    if (filter === "dat") types = ["dat_id", "fr_to_lat_dat"];
+                    if (filter === "endings") types = ["endings"];
+
+                    const type = pick(types);
+
+                    /* A. Piège de -AE en contexte */
+                    if (type === "trap_ae") {
+                        const scenarios = [
+                            {
+                                sentence: `Rosa <span class="u-word">puellae</span> pulchra est.`,
+                                correct: "Génitif singulier (CDN : « de la jeune fille »)",
+                                exp: "Le verbe <span class=\"latin\">est</span> est au singulier et a déjà un sujet (<span class=\"latin\">Rosa</span>). <span class=\"latin\">puellae</span> complète le nom <em>rosa</em> ➜ <strong>Génitif singulier</strong> (la rose de la jeune fille)."
+                            },
+                            {
+                                sentence: `Pater <span class="u-word">puellae</span> donum dat.`,
+                                correct: "Datif singulier (COI : « à la jeune fille »)",
+                                exp: "Avec le verbe <span class=\"latin\">dat</span> (donne), <span class=\"latin\">Pater</span> est Sujet, <span class=\"latin\">donum</span> est COD, et <span class=\"latin\">puellae</span> est le destinataire ➜ <strong>Datif singulier</strong> (à la jeune fille)."
+                            },
+                            {
+                                sentence: `<span class="u-word">Puellae</span> rosas portant.`,
+                                correct: "Nominatif pluriel (Sujet : « les jeunes filles »)",
+                                exp: "Le verbe <span class=\"latin\">portant</span> est au pluriel et <span class=\"latin\">rosas</span> est à l'Accusatif (COD). <span class=\"latin\">Puellae</span> fait l'action ➜ <strong>Nominatif pluriel</strong> (Sujet)."
+                            },
+                            {
+                                sentence: `<span class="u-word">Deae</span> dona amant.`,
+                                correct: "Nominatif pluriel (Sujet : « les déesses »)",
+                                exp: "Le verbe <span class=\"latin\">amant</span> est au pluriel. <span class=\"latin\">Deae</span> est donc le Sujet ➜ <strong>Nominatif pluriel</strong> (les déesses aiment les dons)."
+                            },
+                            {
+                                sentence: `Domina rosam <span class="u-word">deae</span> dat.`,
+                                correct: "Datif singulier (COI : « à la déesse »)",
+                                exp: "<span class=\"latin\">Domina</span> (Sujet) donne <span class=\"latin\">rosam</span> (COD) à qui ? À la déesse ➜ <strong>Datif singulier</strong>."
+                            },
+                            {
+                                sentence: `Donum <span class="u-word">dominae</span> pulchrum est.`,
+                                correct: "Génitif singulier (CDN : « de la maîtresse »)",
+                                exp: "<span class=\"latin\">Donum</span> est Sujet de <span class=\"latin\">est</span>. <span class=\"latin\">dominae</span> précise à qui appartient le don ➜ <strong>Génitif singulier</strong> (CDN)."
+                            },
+                            {
+                                sentence: `<span class="u-word">Puellae</span> in domo cantant.`,
+                                correct: "Nominatif pluriel (Sujet : « les jeunes filles »)",
+                                exp: "Le verbe <span class=\"latin\">cantant</span> est à la 3<sup>e</sup> pers. du pluriel ➜ <span class=\"latin\">Puellae</span> est le <strong>Nominatif pluriel</strong> (Sujet)."
+                            },
+                            {
+                                sentence: `Servus cibum <span class="u-word">dominae</span> portat.`,
+                                correct: "Datif singulier (COI : « à la maîtresse »)",
+                                exp: "L'esclave (<span class=\"latin\">Servus</span>) porte la nourriture (<span class=\"latin\">cibum</span>) à qui ? À la maîtresse ➜ <strong>Datif singulier</strong> (COI)."
+                            }
+                        ];
+                        const sc = pick(scenarios);
+                        const allChoices = [
+                            "Nominatif pluriel (Sujet : « les jeunes filles »)",
+                            "Génitif singulier (CDN : « de la jeune fille »)",
+                            "Datif singulier (COI : « à la jeune fille »)",
+                            "Accusatif pluriel (COD)"
+                        ];
+                        /* Remplace les labels pour correspondre au mot de la phrase */
+                        const options = shuffle([
+                            sc.correct,
+                            ...allChoices.filter(c => !c.startsWith(sc.correct.slice(0, 12))).slice(0, 3)
+                        ]);
+
+                        return {
+                            uid: `qcm:ae:${sc.sentence}`,
+                            tag: "⚠️ Piège de -AE",
+                            question: `Dans la phrase suivante, quel est le cas et la fonction du mot souligné&nbsp;? <div class="latin-display" style="margin-top:8px;">${sc.sentence}</div>`,
+                            options,
+                            answer: options.indexOf(sc.correct),
+                            explanation: sc.exp
+                        };
+                    }
+
+                    /* B. Identification d'une forme au Génitif ou au Datif */
+                    if (type === "gen_id" || type === "dat_id") {
+                        const targetCas = type === "gen_id" ? "gen" : "dat";
+                        const num = pick(["sg", "pl"]);
+                        const keys = Object.keys(this.data.nouns);
+                        const nk = pick(keys.filter(k => !(this.data.nouns[k].decl === "f1" && num === "sg")));
+                        const noun = this.data.nouns[nk];
+                        const form = this.decline(nk, targetCas, num);
+                        const casName = targetCas === "gen" ? "Génitif" : "Datif";
+                        const funcName = targetCas === "gen" ? "CDN" : "COI";
+                        const numName = num === "sg" ? "singulier" : "pluriel";
+                        const frEx = targetCas === "gen"
+                            ? (num === "sg" ? noun.genSgAlts[0] : noun.genPlAlts[0])
+                            : (num === "sg" ? noun.datSgAlts[0] : noun.datPlAlts[0]);
+
+                        const correct = `${casName} ${numName} (${funcName} : « ${frEx} »)`;
+                        const wrongPool = [
+                            `${targetCas === "gen" ? "Datif" : "Génitif"} ${numName}`,
+                            `${casName} ${num === "sg" ? "pluriel" : "singulier"}`,
+                            `Nominatif ${numName} (Sujet)`,
+                            `Accusatif ${numName} (COD)`
+                        ];
+                        const options = shuffle([correct, ...shuffle(wrongPool).slice(0, 3)]);
+
+                        return {
+                            uid: `qcm:id:${nk}:${targetCas}:${num}`,
+                            tag: targetCas === "gen" ? "Génitif (CDN)" : "Datif (COI)",
+                            question: `Analyse la forme soulignée <span class="latin u-word">${form}</span> (de <span class="latin">${noun.cite}</span>, ${noun.gender})&nbsp;:`,
+                            options,
+                            answer: options.indexOf(correct),
+                            explanation: `Dans la ${this.data.endings[noun.decl].label}, la terminaison <strong>-${this.data.endings[noun.decl][num][targetCas]}</strong> marque le <strong>${casName} ${numName}</strong> ➜ <em>${frEx}</em>.`
+                        };
+                    }
+
+                    /* C. Traduire « du maître / aux dieux / des roses / à l'esclave » -> forme latine */
+                    if (type === "fr_to_lat" || type === "fr_to_lat_gen" || type === "fr_to_lat_dat") {
+                        const targetCas = type === "fr_to_lat_gen" ? "gen" : type === "fr_to_lat_dat" ? "dat" : pick(["gen", "dat"]);
+                        const num = pick(["sg", "pl"]);
+                        const nk = pick(Object.keys(this.data.nouns));
+                        const noun = this.data.nouns[nk];
+                        const correct = this.decline(nk, targetCas, num);
+                        const frPrompt = targetCas === "gen"
+                            ? (num === "sg" ? noun.genSgAlts[0] : noun.genPlAlts[0])
+                            : (num === "sg" ? noun.datSgAlts[0] : noun.datPlAlts[0]);
+
+                        const wrongSet = new Set();
+                        for (const c of ["nom", "acc", "gen", "dat"]) {
+                            for (const nb of ["sg", "pl"]) {
+                                const f = this.decline(nk, c, nb);
+                                if (f !== correct) wrongSet.add(f);
+                            }
+                        }
+                        const options = shuffle([correct, ...shuffle(Array.from(wrongSet)).slice(0, 3)]);
+                        const casName = targetCas === "gen" ? "Génitif" : "Datif";
+
+                        return {
+                            uid: `qcm:f2l:${nk}:${targetCas}:${num}`,
+                            tag: targetCas === "gen" ? "Génitif (CDN)" : "Datif (COI)",
+                            question: `Quelle forme de <span class="latin">${noun.cite}</span> traduit «&nbsp;<strong>${frPrompt}</strong>&nbsp;»&nbsp;?`,
+                            options,
+                            answer: options.indexOf(correct),
+                            explanation: `«&nbsp;<strong>${frPrompt}</strong>&nbsp;» correspond au <strong>${casName} ${num === "sg" ? "singulier" : "pluriel"}</strong> ➜ <span class="latin">${correct}</span>.`
+                        };
+                    }
+
+                    /* D. Désinences du Génitif & du Datif */
+                    const declKey = pick(["f1", "m2_us", "n2"]);
+                    const cas = pick(["gen", "dat"]);
+                    const num = pick(["sg", "pl"]);
+                    const correct = "-" + this.data.endings[declKey][num][cas];
+                    const allEndings = ["-ae", "-arum", "-i", "-orum", "-o", "-is", "-am", "-os"].filter(e => e !== correct);
+                    const options = shuffle([correct, ...shuffle(allEndings).slice(0, 3)]);
+                    const casName = cas === "gen" ? "Génitif" : "Datif";
+                    const numName = num === "sg" ? "singulier" : "pluriel";
+
+                    return {
+                        uid: `qcm:end:${declKey}:${cas}:${num}`,
+                        tag: "Désinences",
+                        question: `Quelle est la terminaison du <strong>${casName} ${numName}</strong> à la <strong>${this.data.endings[declKey].label}</strong>&nbsp;?`,
+                        options,
+                        answer: options.indexOf(correct),
+                        explanation: `À la ${this.data.endings[declKey].label}, le <strong>${casName} ${numName}</strong> se termine toujours par <strong>${correct}</strong>.`
+                    };
+                });
+            }
+
+            /* -----------------------------------------------------------------
+               MODE 2 : GYMNASTIQUE DES FORMES (SAISIE LIBRE, INFINI)
+               ----------------------------------------------------------------- */
+            nextSaisie(filter = "all") {
+                return this.generateUnique("saisie", () => {
+                    const sub = filter === "all" ? pick(["gendat", "num"]) : filter;
+                    const nk = pick(Object.keys(this.data.nouns));
+                    const noun = this.data.nouns[nk];
+                    const cas = pick(["gen", "dat"]);
+                    const casName = cas === "gen" ? "Génitif" : "Datif";
+
+                    if (sub === "gendat") {
+                        const num = pick(["sg", "pl"]);
+                        const numName = num === "sg" ? "singulier" : "pluriel";
+                        const expected = this.decline(nk, cas, num);
+                        return {
+                            uid: `sai:gd:${nk}:${cas}:${num}`,
+                            tag: `Génitif & Datif • ${this.data.endings[noun.decl].label}`,
+                            prompt: `Donne le <strong>${casName} ${numName}</strong> de <span class="latin">${noun.cite}</span> (${noun.gender})&nbsp;:`,
+                            expected,
+                            hint: `Radical&nbsp;: <span class="latin">${noun.stem}-</span> • ${this.data.endings[noun.decl].label}.`,
+                            explanation: `Le <strong>${casName} ${numName}</strong> de <span class="latin">${noun.cite}</span> est <span class="latin">${expected}</span> (terminaison <strong>-${this.data.endings[noun.decl][num][cas]}</strong>).`
+                        };
+                    }
+
+                    /* Singulier <-> Pluriel */
+                    const fromNum = pick(["sg", "pl"]);
+                    const toNum = fromNum === "sg" ? "pl" : "sg";
+                    const fromForm = this.decline(nk, cas, fromNum);
+                    const expected = this.decline(nk, cas, toNum);
+                    const fromLbl = fromNum === "sg" ? "sg." : "pl.";
+                    const toLbl = toNum === "sg" ? "singulier" : "pluriel";
+
+                    return {
+                        uid: `sai:num:${nk}:${cas}:${fromNum}`,
+                        tag: "Singulier ↔ Pluriel",
+                        prompt: `Passe <span class="latin">${fromForm}</span> (${casName} ${fromLbl} de <span class="latin">${noun.cite}</span>) au <strong>${toLbl}</strong>&nbsp;:`,
+                        expected,
+                        hint: `Garde le même cas (<strong>${casName}</strong>) sur le radical <span class="latin">${noun.stem}-</span> (${this.data.endings[noun.decl].label}).`,
+                        explanation: `<span class="latin">${fromForm}</span> (${casName} ${fromLbl}) devient <span class="latin">${expected}</span> au <strong>${casName} ${toLbl}</strong>.`
+                    };
+                });
+            }
+
+            /* -----------------------------------------------------------------
+               MODE 3 : ATELIER VERSION — « QUI DONNE QUOI À QUI ? »
+               ----------------------------------------------------------------- */
+            nextVersion(level = 1) {
+                return this.generateUnique("version", () => {
+                    return Number(level) === 2 ? this.generateLevel2Sentence() : this.generateLevel1Sentence();
+                });
+            }
+
+            /* Niveau 1 : 1 complément (Génitif CDN ou Datif COI) */
+            generateLevel1Sentence() {
+                const mode = pick(["gen_est", "dat_action"]);
+                const tokens = [];
+                const validSet = new Set();
+                const wrongCaseSet = new Set();
+                const invSet = new Set();
+                const vocab = [];
+                let refFr = "";
+                let hasTrapAe = false;
+
+                if (mode === "gen_est") {
+                    /* Ex : Rosa puellae pulchra est. / Donum domini pulchrum est. */
+                    const objKey = pick(["rosa", "donum"]);
+                    const obj = this.data.nouns[objKey];
+                    const ownerKey = pick(["puella", "domina", "dominus", "puer", "dea", "deus"]);
+                    const owner = this.data.nouns[ownerKey];
+                    const ownerNum = pick(["sg", "pl"]);
+
+                    const objLat = this.decline(objKey, "nom", "sg");
+                    const ownLat = this.decline(ownerKey, "gen", ownerNum);
+                    const adjLat = objKey === "rosa" ? "pulchra" : "pulchrum";
+                    const adjFrAlts = objKey === "rosa" ? ["belle", "jolie"] : ["beau", "joli"];
+                    if (ownLat.endsWith("ae")) hasTrapAe = true;
+
+                    tokens.push({ word: objLat, role: "Nom. sg. (Sujet)", type: "nom" });
+                    tokens.push({ word: ownLat, role: `Gén. ${ownerNum}. (CDN)`, type: "gen" });
+                    tokens.push({ word: adjLat, role: "Adjectif attribut", type: "nom" });
+                    tokens.push({ word: "est", role: "Verbe (être)", type: "verbe" });
+
+                    const ownGenAlts = ownerNum === "sg" ? owner.genSgAlts : owner.genPlAlts;
+                    const ownDatAlts = ownerNum === "sg" ? owner.datSgAlts : owner.datPlAlts;
+
+                    refFr = capitalize(`${obj.sgFr} ${ownGenAlts[0]} est ${adjFrAlts[0]}.`);
+                    for (const s of obj.sgAlts) for (const g of ownGenAlts) for (const a of adjFrAlts) {
+                        validSet.add(normalizeFr(`${s} ${g} est ${a}`));
+                    }
+                    for (const s of obj.sgAlts) for (const d of ownDatAlts) for (const a of adjFrAlts) {
+                        wrongCaseSet.add(normalizeFr(`${s} ${d} est ${a}`));
+                    }
+
+                    vocab.push(
+                        { mot: obj.cite, sens: obj.sgFr },
+                        { mot: owner.cite, sens: owner.sgFr },
+                        { mot: "pulcher, -chra, -chrum", sens: "beau, belle, joli(e)" }
+                    );
+                } else {
+                    /* Ex : Servus cibum domino portat. / Pater puellae donum dat. */
+                    const usePater = Math.random() < 0.25;
+                    const subjNum = usePater ? "sg" : pick(["sg", "pl"]);
+                    const subjKey = usePater ? null : pick(["servus", "puer", "puella", "domina", "dominus"]);
+                    const subjLat = usePater ? "pater" : this.decline(subjKey, "nom", subjNum);
+                    const subjAlts = usePater ? ["le père", "le pere", "un père", "un pere"] : (subjNum === "sg" ? this.data.nouns[subjKey].sgAlts : this.data.nouns[subjKey].plAlts);
+                    const subjRef = usePater ? "le père" : (subjNum === "sg" ? this.data.nouns[subjKey].sgFr : this.data.nouns[subjKey].plFr);
+
+                    const verbKey = pick(["dare", "portare"]);
+                    const verb = this.data.verbs[verbKey];
+                    const objKey = verbKey === "portare" ? pick(["cibus", "rosa", "donum"]) : pick(["donum", "rosa"]);
+                    const obj = this.data.nouns[objKey];
+                    const objNum = objKey === "cibus" ? "sg" : pick(["sg", "pl"]);
+                    const objLat = this.decline(objKey, "acc", objNum);
+                    const objAlts = objNum === "sg" ? obj.sgAlts : obj.plAlts;
+                    const objRef = objNum === "sg" ? obj.sgFr : obj.plFr;
+
+                    const recCandidates = ["puella", "dominus", "domina", "dea", "deus", "servus"].filter(k => k !== subjKey);
+                    const recKey = pick(recCandidates);
+                    const rec = this.data.nouns[recKey];
+                    const recNum = pick(["sg", "pl"]);
+                    const recLat = this.decline(recKey, "dat", recNum);
+                    const recDatAlts = recNum === "sg" ? rec.datSgAlts : rec.datPlAlts;
+                    const recGenAlts = recNum === "sg" ? rec.genSgAlts : rec.genPlAlts;
+                    if (recLat.endsWith("ae")) hasTrapAe = true;
+
+                    const vLat = subjNum === "sg" ? verb.sg : verb.pl;
+                    const vAlts = subjNum === "sg" ? verb.frSg : verb.frPl;
+
+                    const datFirst = Math.random() < 0.5;
+                    tokens.push({ word: subjLat, role: `Nom. ${subjNum}. (Sujet)`, type: "nom" });
+                    if (datFirst) {
+                        tokens.push({ word: recLat, role: `Dat. ${recNum}. (COI)`, type: "dat" });
+                        tokens.push({ word: objLat, role: `Acc. ${objNum}. (COD)`, type: "acc" });
+                    } else {
+                        tokens.push({ word: objLat, role: `Acc. ${objNum}. (COD)`, type: "acc" });
+                        tokens.push({ word: recLat, role: `Dat. ${recNum}. (COI)`, type: "dat" });
+                    }
+                    tokens.push({ word: vLat, role: `Verbe (${subjNum}.)`, type: "verbe" });
+
+                    refFr = capitalize(`${subjRef} ${vAlts[0]} ${objRef} ${recDatAlts[0]}.`);
+                    for (const s of subjAlts) for (const v of vAlts) for (const o of objAlts) for (const d of recDatAlts) {
+                        validSet.add(normalizeFr(`${s} ${v} ${o} ${d}`));
+                    }
+                    for (const s of subjAlts) for (const v of vAlts) for (const o of objAlts) for (const g of recGenAlts) {
+                        wrongCaseSet.add(normalizeFr(`${s} ${v} ${o} ${g}`));
+                    }
+                    for (const o of objAlts) for (const v of vAlts) for (const s of subjAlts) for (const d of recDatAlts) {
+                        invSet.add(normalizeFr(`${o} ${v} ${s} ${d}`));
+                    }
+
+                    vocab.push(
+                        { mot: usePater ? "pater" : this.data.nouns[subjKey].cite, sens: subjRef },
+                        { mot: obj.cite, sens: obj.sgFr },
+                        { mot: rec.cite, sens: rec.sgFr },
+                        { mot: verb.cite, sens: verb.frInf }
+                    );
+                }
+
+                tokens[0].display = capitalize(tokens[0].word);
+                for (let i = 1; i < tokens.length; i++) tokens[i].display = tokens[i].word;
+                const latin = tokens.map(t => t.display).join(" ") + ".";
+
+                return {
+                    uid: `v1:${latin}`,
+                    level: 1,
+                    latin,
+                    reference: refFr,
+                    tokens,
+                    validSet,
+                    wrongCaseSet,
+                    invSet,
+                    hasTrapAe,
+                    vocab: shuffle(vocab)
+                };
+            }
+
+            /* Niveau 2 : Phrases complètes (Génitif + Datif OU Datif + in ara) */
+            generateLevel2Sentence() {
+                const pattern = pick(["gen_dat", "in_ara"]);
+                const tokens = [];
+                const validSet = new Set();
+                const wrongCaseSet = new Set();
+                const vocab = [];
+                let refFr = "";
+                let hasTrapAe = false;
+
+                if (pattern === "gen_dat") {
+                    /* Ex : Puer puellae rosam domini dat. / Servus cibum domini puellis portat. */
+                    const subjNum = pick(["sg", "pl"]);
+                    const subjKey = pick(["puer", "servus", "puella"]);
+                    const subj = this.data.nouns[subjKey];
+                    const subjLat = this.decline(subjKey, "nom", subjNum);
+                    const subjAlts = subjNum === "sg" ? subj.sgAlts : subj.plAlts;
+                    const subjRef = subjNum === "sg" ? subj.sgFr : subj.plFr;
+
+                    const verbKey = pick(["dare", "portare"]);
+                    const verb = this.data.verbs[verbKey];
+                    const objKey = verbKey === "portare" ? pick(["cibus", "rosa"]) : pick(["rosa", "donum"]);
+                    const obj = this.data.nouns[objKey];
+                    const objLat = this.decline(objKey, "acc", "sg");
+
+                    const ownerKey = pick(["dominus", "domina"].filter(k => k !== subjKey));
+                    const owner = this.data.nouns[ownerKey];
+                    const ownerLat = this.decline(ownerKey, "gen", "sg");
+                    if (ownerLat.endsWith("ae")) hasTrapAe = true;
+
+                    const recKey = pick(["puella", "dea", "deus", "puer"].filter(k => k !== subjKey && k !== ownerKey));
+                    const rec = this.data.nouns[recKey];
+                    const recNum = pick(["sg", "pl"]);
+                    const recLat = this.decline(recKey, "dat", recNum);
+                    const recDatAlts = recNum === "sg" ? rec.datSgAlts : rec.datPlAlts;
+                    if (recLat.endsWith("ae")) hasTrapAe = true;
+
+                    const vLat = subjNum === "sg" ? verb.sg : verb.pl;
+                    const vAlts = subjNum === "sg" ? verb.frSg : verb.frPl;
+
+                    const datBeforeObj = Math.random() < 0.5;
+                    tokens.push({ word: subjLat, role: `Nom. ${subjNum}. (Sujet)`, type: "nom" });
+                    if (datBeforeObj) {
+                        tokens.push({ word: recLat, role: `Dat. ${recNum}. (COI)`, type: "dat" });
+                        tokens.push({ word: objLat, role: "Acc. sg. (COD)", type: "acc" });
+                        tokens.push({ word: ownerLat, role: "Gén. sg. (CDN)", type: "gen" });
+                    } else {
+                        tokens.push({ word: objLat, role: "Acc. sg. (COD)", type: "acc" });
+                        tokens.push({ word: ownerLat, role: "Gén. sg. (CDN)", type: "gen" });
+                        tokens.push({ word: recLat, role: `Dat. ${recNum}. (COI)`, type: "dat" });
+                    }
+                    tokens.push({ word: vLat, role: `Verbe (${subjNum}.)`, type: "verbe" });
+
+                    refFr = capitalize(`${subjRef} ${vAlts[0]} ${obj.sgFr} ${owner.genSgAlts[0]} ${recDatAlts[0]}.`);
+                    for (const s of subjAlts) for (const v of vAlts) for (const o of obj.sgAlts) for (const g of owner.genSgAlts) for (const d of recDatAlts) {
+                        validSet.add(normalizeFr(`${s} ${v} ${o} ${g} ${d}`));
+                    }
+                    for (const s of subjAlts) for (const v of vAlts) for (const o of obj.sgAlts) for (const d of owner.datSgAlts) for (const g of (recNum === "sg" ? rec.genSgAlts : rec.genPlAlts)) {
+                        wrongCaseSet.add(normalizeFr(`${s} ${v} ${o} ${g} ${d}`));
+                    }
+
+                    vocab.push(
+                        { mot: subj.cite, sens: subj.sgFr },
+                        { mot: obj.cite, sens: obj.sgFr },
+                        { mot: owner.cite, sens: owner.sgFr },
+                        { mot: rec.cite, sens: rec.sgFr },
+                        { mot: verb.cite, sens: verb.frInf }
+                    );
+                } else {
+                    /* Ex : Pueri dona deis in ara ponunt. */
+                    const subjNum = pick(["sg", "pl"]);
+                    const subjKey = pick(["puer", "puella", "domina", "dominus"]);
+                    const subj = this.data.nouns[subjKey];
+                    const subjLat = this.decline(subjKey, "nom", subjNum);
+                    const subjAlts = subjNum === "sg" ? subj.sgAlts : subj.plAlts;
+                    const subjRef = subjNum === "sg" ? subj.sgFr : subj.plFr;
+
+                    const objKey = pick(["donum", "rosa"]);
+                    const obj = this.data.nouns[objKey];
+                    const objNum = pick(["sg", "pl"]);
+                    const objLat = this.decline(objKey, "acc", objNum);
+                    const objAlts = objNum === "sg" ? obj.sgAlts : obj.plAlts;
+                    const objRef = objNum === "sg" ? obj.sgFr : obj.plFr;
+
+                    const recKey = pick(["deus", "dea"]);
+                    const rec = this.data.nouns[recKey];
+                    const recNum = pick(["sg", "pl"]);
+                    const recLat = this.decline(recKey, "dat", recNum);
+                    const recDatAlts = recNum === "sg" ? rec.datSgAlts : rec.datPlAlts;
+                    const recGenAlts = recNum === "sg" ? rec.genSgAlts : rec.genPlAlts;
+                    if (recLat.endsWith("ae") || subjLat.endsWith("ae")) hasTrapAe = true;
+
+                    const verb = this.data.verbs.ponere;
+                    const vLat = subjNum === "sg" ? verb.sg : verb.pl;
+                    const vAlts = subjNum === "sg" ? verb.frSg : verb.frPl;
+                    const araAlts = ["sur l'autel", "sur un autel"];
+
+                    tokens.push({ word: subjLat, role: `Nom. ${subjNum}. (Sujet)`, type: "nom" });
+                    tokens.push({ word: objLat, role: `Acc. ${objNum}. (COD)`, type: "acc" });
+                    tokens.push({ word: recLat, role: `Dat. ${recNum}. (COI)`, type: "dat" });
+                    tokens.push({ word: "in", role: "Prép. (+ Abl.)", type: "cc" });
+                    tokens.push({ word: "ara", role: "Abl. sg. (CC Lieu)", type: "cc" });
+                    tokens.push({ word: vLat, role: `Verbe (${subjNum}.)`, type: "verbe" });
+
+                    refFr = capitalize(`${subjRef} ${vAlts[0]} ${objRef} ${araAlts[0]} ${recDatAlts[0]}.`);
+                    for (const s of subjAlts) for (const v of vAlts) for (const o of objAlts) for (const d of recDatAlts) for (const a of araAlts) {
+                        validSet.add(normalizeFr(`${s} ${v} ${o} ${a} ${d}`));
+                        validSet.add(normalizeFr(`${s} ${v} ${o} ${d} ${a}`));
+                        validSet.add(normalizeFr(`${a} ${s} ${v} ${o} ${d}`));
+                    }
+                    for (const s of subjAlts) for (const v of vAlts) for (const o of objAlts) for (const g of recGenAlts) for (const a of araAlts) {
+                        wrongCaseSet.add(normalizeFr(`${s} ${v} ${o} ${g} ${a}`));
+                        wrongCaseSet.add(normalizeFr(`${s} ${v} ${o} ${a} ${g}`));
+                    }
+
+                    vocab.push(
+                        { mot: subj.cite, sens: subj.sgFr },
+                        { mot: obj.cite, sens: obj.sgFr },
+                        { mot: rec.cite, sens: rec.sgFr },
+                        { mot: "in ara", sens: "sur l'autel" },
+                        { mot: verb.cite, sens: verb.frInf }
+                    );
+                }
+
+                tokens[0].display = capitalize(tokens[0].word);
+                for (let i = 1; i < tokens.length; i++) tokens[i].display = tokens[i].word;
+                const latin = tokens.map(t => t.display).join(" ") + ".";
+
+                return {
+                    uid: `v2:${latin}`,
+                    level: 2,
+                    latin,
+                    reference: refFr,
+                    tokens,
+                    validSet,
+                    wrongCaseSet,
+                    invSet: new Set(),
+                    hasTrapAe,
+                    vocab: shuffle(vocab)
+                };
+            }
+
+            /* Validateur français intelligent + diagnostics ciblés */
+            evaluateVersion(sentenceObj, raw) {
+                const norm = normalizeFr(raw);
+                if (sentenceObj.validSet.has(norm)) return { status: "ok" };
+                if (sentenceObj.wrongCaseSet && sentenceObj.wrongCaseSet.has(norm)) {
+                    return { status: sentenceObj.hasTrapAe ? "trap_ae" : "gen_dat_mix" };
+                }
+                if (sentenceObj.invSet && sentenceObj.invSet.has(norm)) return { status: "inversion" };
+                return { status: "err" };
+            }
+        }
+
+        /* =====================================================================
+           ÉTAT GLOBAL & INITIALISATION
+           ===================================================================== */
+        const engine = new ProceduralEngine(JALON_DATA, 12);
+        const sessionStats = { success: 0, streak: 0 };
+        let activeTab = "qcm";
+
+        function recordResult(isOk) {
+            if (isOk) {
+                sessionStats.success++;
+                sessionStats.streak++;
+            } else {
+                sessionStats.streak = 0;
+            }
+            document.getElementById("session-count-pill").innerHTML = `✅ Réussis&nbsp;: ${sessionStats.success}`;
+            document.getElementById("session-streak-pill").innerHTML = `🔥 Série&nbsp;: ${sessionStats.streak}`;
+        }
+
+        function renderDecodageHTML(tokens) {
+            const pills = tokens.map(t => `
+                <span class="gram-pill ${t.type}">
+                    <span class="gp-word">${t.display}</span>
+                    <span class="gp-role">${t.role}</span>
+                </span>
+            `).join("");
+            return `
+                <div class="decodage-wrap">
+                    <div class="decodage-label">Décodage grammatical mot par mot&nbsp;:</div>
+                    <div class="decodage-pills">${pills}</div>
+                </div>
+            `;
+        }
+
+        function initMemo() {
+            const noms = Object.values(JALON_DATA.nouns);
+            const verbes = Object.values(JALON_DATA.verbs);
+            const extras = JALON_DATA.extraLexique;
+
+            document.getElementById("memo-lexique").innerHTML = `
+                <div>
+                    <div class="lex-cat-title">La Domus &amp; les personnes</div>
+                    <div class="lex-pills">
+                        ${extras.map(e => `<span class="lex-pill"><span class="latin">${e.mot}</span>&nbsp;: ${e.sens}</span>`).join("")}
+                        ${noms.map(n => `<span class="lex-pill"><span class="latin">${n.cite}</span>&nbsp;: ${n.sgFr}</span>`).join("")}
+                    </div>
+                </div>
+                <div>
+                    <div class="lex-cat-title" style="color:var(--cas-cc);">Verbes du Jalon 6</div>
+                    <div class="lex-pills">
+                        ${verbes.map(v => `<span class="lex-pill teal"><span class="latin">${v.cite}</span>&nbsp;: ${v.frInf}</span>`).join("")}
+                    </div>
+                </div>
+            `;
+
+            const btn = document.getElementById("btn-toggle-memo");
+            const panel = document.getElementById("memo-panel");
+            btn.addEventListener("click", () => {
+                const isOpen = panel.classList.toggle("open");
+                btn.setAttribute("aria-expanded", String(isOpen));
+            });
+        }
+
+        function initTabs() {
+            const btns = document.querySelectorAll(".tab-btn");
+            const panels = document.querySelectorAll(".mode-panel");
+            btns.forEach(btn => {
+                btn.addEventListener("click", () => {
+                    activeTab = btn.dataset.mode;
+                    btns.forEach(b => {
+                        b.classList.toggle("active", b === btn);
+                        b.setAttribute("aria-selected", String(b === btn));
+                    });
+                    panels.forEach(p => p.classList.toggle("active", p.id === "panel-" + activeTab));
+                });
+            });
+        }
+
+        /* =====================================================================
+           MODE 1 : QCM GUIDÉ (INFINI)
+           ===================================================================== */
+        let qcmFilter = "all";
+        let qcmCount = 0;
+        let qcmAnswered = false;
+
+        function initQcmControls() {
+            const btns = document.querySelectorAll("#qcm-filter-ctrl .seg-btn");
+            btns.forEach(btn => {
+                btn.addEventListener("click", () => {
+                    qcmFilter = btn.dataset.filter;
+                    btns.forEach(b => b.classList.toggle("active", b === btn));
+                    renderNextQcm();
+                });
+            });
+        }
+
+        function renderNextQcm() {
+            qcmCount++;
+            qcmAnswered = false;
+            document.getElementById("qcm-counter").innerHTML = `Question n°&nbsp;${qcmCount}`;
+            const item = engine.nextQcm(qcmFilter);
+            const container = document.getElementById("qcm-container");
+
+            container.innerHTML = `
+                <div class="question-card">
+                    <span class="question-tag">${item.tag}</span>
+                    <div class="question-prompt">${item.question}</div>
+                    <div class="options-grid">
+                        ${item.options.map((opt, i) => `<button type="button" class="option-btn" data-idx="${i}">${opt}</button>`).join("")}
+                    </div>
+                    <div class="feedback-box" id="qcm-feedback"></div>
+                    <div class="next-row">
+                        <span class="kbd-hint" id="qcm-kbd" style="display:none;">Appuie sur <strong>Entrée</strong> pour continuer</span>
+                        <button type="button" class="btn btn-primary" id="qcm-next" style="display:none;">Question suivante ➜</button>
+                    </div>
+                </div>
+            `;
+
+            const btns = container.querySelectorAll(".option-btn");
+            const fb = document.getElementById("qcm-feedback");
+            const nextBtn = document.getElementById("qcm-next");
+            const kbd = document.getElementById("qcm-kbd");
+
+            btns.forEach((btn, i) => {
+                btn.addEventListener("click", () => {
+                    if (qcmAnswered) return;
+                    qcmAnswered = true;
+                    const isOk = i === item.answer;
+                    btns.forEach((b, j) => {
+                        b.disabled = true;
+                        if (j === item.answer) b.classList.add("correct");
+                    });
+                    if (!isOk) btn.classList.add("wrong");
+
+                    recordResult(isOk);
+                    fb.className = `feedback-box visible ${isOk ? "ok" : "err"}`;
+                    fb.innerHTML = `
+                        <div class="feedback-title">${isOk ? "✅ Optime&nbsp;! Bonne réponse." : "❌ Pas tout à fait..."}</div>
+                        <div>${item.explanation}</div>
+                    `;
+                    nextBtn.style.display = "inline-block";
+                    kbd.style.display = "inline";
+                });
+            });
+
+            nextBtn.addEventListener("click", renderNextQcm);
+        }
+
+        /* =====================================================================
+           MODE 2 : GYMNASTIQUE DES FORMES (SAISIE LIBRE, INFINI)
+           ===================================================================== */
+        let saisieFilter = "all";
+        let saisieCount = 0;
+        let saisieAnswered = false;
+
+        function initSaisieControls() {
+            const btns = document.querySelectorAll("#saisie-filter-ctrl .seg-btn");
+            btns.forEach(btn => {
+                btn.addEventListener("click", () => {
+                    saisieFilter = btn.dataset.filter;
+                    btns.forEach(b => b.classList.toggle("active", b === btn));
+                    renderNextSaisie();
+                });
+            });
+        }
+
+        function renderNextSaisie() {
+            saisieCount++;
+            saisieAnswered = false;
+            document.getElementById("saisie-counter").innerHTML = `Exercice n°&nbsp;${saisieCount}`;
+            const item = engine.nextSaisie(saisieFilter);
+            const container = document.getElementById("saisie-container");
+
+            container.innerHTML = `
+                <div class="question-card">
+                    <span class="question-tag">${item.tag}</span>
+                    <div class="question-prompt">${item.prompt}</div>
+                    <div class="input-row">
+                        <input type="text" class="text-input" id="saisie-input" placeholder="Tape la forme latine ici..." autocomplete="off" spellcheck="false">
+                        <button type="button" class="btn btn-primary" id="saisie-check">Vérifier</button>
+                    </div>
+                    <div class="helper-row">
+                        <button type="button" class="btn btn-gold" id="saisie-hint-btn">💡 Indice</button>
+                    </div>
+                    <div class="hint-box" id="saisie-hint-box">${item.hint}</div>
+                    <div class="feedback-box" id="saisie-feedback"></div>
+                    <div class="next-row">
+                        <span class="kbd-hint" id="saisie-kbd" style="display:none;">Appuie sur <strong>Entrée</strong> pour l'exercice suivant</span>
+                        <button type="button" class="btn btn-primary" id="saisie-next" style="display:none;">Exercice suivant ➜</button>
+                    </div>
+                </div>
+            `;
+
+            const input = document.getElementById("saisie-input");
+            const checkBtn = document.getElementById("saisie-check");
+            const hintBtn = document.getElementById("saisie-hint-btn");
+            const hintBox = document.getElementById("saisie-hint-box");
+            const fb = document.getElementById("saisie-feedback");
+            const nextBtn = document.getElementById("saisie-next");
+            const kbd = document.getElementById("saisie-kbd");
+
+            hintBtn.addEventListener("click", () => {
+                hintBox.classList.add("visible");
+                hintBtn.disabled = true;
+                input.focus();
+            });
+
+            checkBtn.addEventListener("click", () => {
+                if (saisieAnswered) return;
+                const val = normalizeLatin(input.value);
+                if (!val) { input.focus(); return; }
+
+                saisieAnswered = true;
+                const isOk = val === normalizeLatin(item.expected);
+                input.disabled = true;
+                checkBtn.disabled = true;
+                hintBtn.disabled = true;
+
+                recordResult(isOk);
+                fb.className = `feedback-box visible ${isOk ? "ok" : "err"}`;
+                fb.innerHTML = `
+                    <div class="feedback-title">${isOk ? `✅ Bravo&nbsp;! C'est exact (<span class="latin">${item.expected}</span>).` : `❌ La réponse attendue était&nbsp;: <span class="latin">${item.expected}</span>.`}</div>
+                    <div>${item.explanation}</div>
+                `;
+                nextBtn.style.display = "inline-block";
+                kbd.style.display = "inline";
+            });
+
+            nextBtn.addEventListener("click", renderNextSaisie);
+            if (activeTab === "saisie") input.focus();
+        }
+
+        /* =====================================================================
+           MODE 3 : ATELIER VERSION — « QUI DONNE QUOI À QUI ? »
+           ===================================================================== */
+        let versionLevel = 1;
+        let versionCount = 0;
+        let versionAnswered = false;
+
+        function initVersionControls() {
+            const btns = document.querySelectorAll("#version-level-ctrl .seg-btn");
+            btns.forEach(btn => {
+                btn.addEventListener("click", () => {
+                    versionLevel = Number(btn.dataset.level);
+                    btns.forEach(b => b.classList.toggle("active", b === btn));
+                    renderNextVersion();
+                });
+            });
+        }
+
+        function renderNextVersion() {
+            versionCount++;
+            versionAnswered = false;
+            document.getElementById("version-counter").innerHTML = `Phrase n°&nbsp;${versionCount}`;
+            const item = engine.nextVersion(versionLevel);
+            const container = document.getElementById("version-container");
+            const vocabHTML = item.vocab.map(v => `<span class="latin">${v.mot}</span>&nbsp;: ${v.sens}`).join(" &nbsp;•&nbsp; ");
+
+            container.innerHTML = `
+                <div class="question-card">
+                    <span class="question-tag">Version Niveau ${item.level}</span>
+                    <div class="question-prompt">Traduis cette phrase latine en français&nbsp;:</div>
+                    <div class="latin-display">${item.latin}</div>
+                    <div class="input-row">
+                        <input type="text" class="text-input" id="version-input" placeholder="Écris ta traduction française ici..." autocomplete="off">
+                        <button type="button" class="btn btn-primary" id="version-check">Vérifier</button>
+                    </div>
+                    <div class="helper-row">
+                        <button type="button" class="btn btn-gold" id="version-vocab-btn">🔍 Aide vocabulaire</button>
+                    </div>
+                    <div class="hint-box" id="version-vocab-box"><strong>Vocabulaire (dans le désordre)&nbsp;:</strong> ${vocabHTML}</div>
+                    <div class="feedback-box" id="version-feedback"></div>
+                    <div class="next-row">
+                        <span class="kbd-hint" id="version-kbd" style="display:none;">Appuie sur <strong>Entrée</strong> pour la phrase suivante</span>
+                        <button type="button" class="btn btn-primary" id="version-next" style="display:none;">Phrase suivante ➜</button>
+                    </div>
+                </div>
+            `;
+
+            const input = document.getElementById("version-input");
+            const checkBtn = document.getElementById("version-check");
+            const vocabBtn = document.getElementById("version-vocab-btn");
+            const vocabBox = document.getElementById("version-vocab-box");
+            const fb = document.getElementById("version-feedback");
+            const nextBtn = document.getElementById("version-next");
+            const kbd = document.getElementById("version-kbd");
+
+            vocabBtn.addEventListener("click", () => {
+                vocabBox.classList.add("visible");
+                vocabBtn.disabled = true;
+                input.focus();
+            });
+
+            checkBtn.addEventListener("click", () => {
+                if (versionAnswered) return;
+                if (!normalizeFr(input.value)) { input.focus(); return; }
+
+                versionAnswered = true;
+                const res = engine.evaluateVersion(item, input.value);
+                input.disabled = true;
+                checkBtn.disabled = true;
+                vocabBtn.disabled = true;
+
+                recordResult(res.status === "ok");
+                const decodageHTML = renderDecodageHTML(item.tokens);
+
+                if (res.status === "ok") {
+                    fb.className = "feedback-box visible ok";
+                    fb.innerHTML = `
+                        <div class="feedback-title">✅ Optime&nbsp;! Traduction correcte.</div>
+                        <div><strong>Traduction modèle&nbsp;:</strong> ${item.reference}</div>
+                        ${decodageHTML}
+                    `;
+                } else if (res.status === "trap_ae") {
+                    fb.className = "feedback-box visible warn";
+                    fb.innerHTML = `
+                        <div class="feedback-title">⚠️ Attention au piège de la terminaison -AE&nbsp;!</div>
+                        <div>Tu as confondu le Génitif (<em>de...</em>) et le Datif (<em>à / pour...</em>). Regarde le verbe et le contexte&nbsp;!</div>
+                        <div style="margin-top:4px;"><strong>Traduction modèle&nbsp;:</strong> ${item.reference}</div>
+                        ${decodageHTML}
+                    `;
+                } else if (res.status === "gen_dat_mix") {
+                    fb.className = "feedback-box visible warn";
+                    fb.innerHTML = `
+                        <div class="feedback-title">⚠️ Attention&nbsp;: tu as confondu Génitif (de) et Datif (à / pour)&nbsp;!</div>
+                        <div><strong>Traduction modèle&nbsp;:</strong> ${item.reference}</div>
+                        ${decodageHTML}
+                    `;
+                } else if (res.status === "inversion") {
+                    fb.className = "feedback-box visible warn";
+                    fb.innerHTML = `
+                        <div class="feedback-title">⚠️ Attention&nbsp;: tu as inversé le Sujet et le C.O.D.&nbsp;!</div>
+                        <div><strong>Traduction modèle&nbsp;:</strong> ${item.reference}</div>
+                        ${decodageHTML}
+                    `;
+                } else {
+                    fb.className = "feedback-box visible err";
+                    fb.innerHTML = `
+                        <div class="feedback-title">❌ Ce n'est pas tout à fait cela.</div>
+                        <div><strong>Traduction modèle&nbsp;:</strong> ${item.reference}</div>
+                        ${decodageHTML}
+                    `;
+                }
+
+                nextBtn.style.display = "inline-block";
+                kbd.style.display = "inline";
+            });
+
+            nextBtn.addEventListener("click", renderNextVersion);
+            if (activeTab === "version") input.focus();
+        }
+
+        /* =====================================================================
+           MODE 4 : DÉFI 10 QUESTIONS
+           ===================================================================== */
+        const defiState = { questions: [], idx: 0, score: 0, errors: [] };
+
+        function startDefi() {
+            const list = [];
+            list.push({ kind: "qcm", data: engine.nextQcm("trap_ae") });
+            list.push({ kind: "qcm", data: engine.nextQcm("gen") });
+            list.push({ kind: "qcm", data: engine.nextQcm("dat") });
+            list.push({ kind: "qcm", data: engine.nextQcm("endings") });
+            list.push({ kind: "saisie", data: engine.nextSaisie("gendat") });
+            list.push({ kind: "saisie", data: engine.nextSaisie("num") });
+            list.push({ kind: "saisie", data: engine.nextSaisie("all") });
+            list.push({ kind: "version", data: engine.nextVersion(1) });
+            list.push({ kind: "version", data: engine.nextVersion(2) });
+            list.push({ kind: "version", data: engine.nextVersion(pick([1, 2])) });
+
+            defiState.questions = shuffle(list);
+            defiState.idx = 0;
+            defiState.score = 0;
+            defiState.errors = [];
+            renderDefiQuestion();
+        }
+
+        function renderDefiQuestion() {
+            const total = defiState.questions.length;
+            const container = document.getElementById("defi-container");
+
+            if (defiState.idx >= total) {
+                renderDefiSummary();
+                return;
+            }
+
+            const num = defiState.idx + 1;
+            document.getElementById("defi-progress-label").textContent = `Question ${num} / ${total}`;
+            document.getElementById("defi-progress-fill").style.width = `${((num - 1) / total) * 100}%`;
+
+            const qObj = defiState.questions[defiState.idx];
+
+            if (qObj.kind === "qcm") {
+                const item = qObj.data;
+                container.innerHTML = `
+                    <div class="question-card">
+                        <span class="question-tag">Défi • QCM (${item.tag})</span>
+                        <div class="question-prompt">${item.question}</div>
+                        <div class="options-grid">
+                            ${item.options.map((opt, i) => `<button type="button" class="option-btn" data-idx="${i}">${opt}</button>`).join("")}
+                        </div>
+                    </div>
+                `;
+                container.querySelectorAll(".option-btn").forEach((btn, i) => {
+                    btn.addEventListener("click", () => {
+                        if (i === item.answer) defiState.score++;
+                        else defiState.errors.push({
+                            question: item.question,
+                            userAnswer: item.options[i],
+                            solution: item.options[item.answer],
+                            explanation: item.explanation
+                        });
+                        defiState.idx++;
+                        renderDefiQuestion();
+                    });
+                });
+            } else if (qObj.kind === "saisie") {
+                const item = qObj.data;
+                container.innerHTML = `
+                    <div class="question-card">
+                        <span class="question-tag">Défi • Gymnastique (${item.tag})</span>
+                        <div class="question-prompt">${item.prompt}</div>
+                        <div class="input-row">
+                            <input type="text" class="text-input" id="defi-input" placeholder="Tape la forme latine..." autocomplete="off" spellcheck="false">
+                            <button type="button" class="btn btn-primary" id="defi-submit">Valider ➜</button>
+                        </div>
+                    </div>
+                `;
+                const input = document.getElementById("defi-input");
+                document.getElementById("defi-submit").addEventListener("click", () => {
+                    const raw = input.value.trim();
+                    if (!raw) { input.focus(); return; }
+                    if (normalizeLatin(raw) === normalizeLatin(item.expected)) defiState.score++;
+                    else defiState.errors.push({
+                        question: item.prompt,
+                        userAnswer: raw,
+                        solution: item.expected,
+                        explanation: item.explanation
+                    });
+                    defiState.idx++;
+                    renderDefiQuestion();
+                });
+                if (activeTab === "defi") input.focus();
+            } else {
+                const item = qObj.data;
+                container.innerHTML = `
+                    <div class="question-card">
+                        <span class="question-tag">Défi • Version (Niveau ${item.level})</span>
+                        <div class="question-prompt">Traduis cette phrase en français&nbsp;:</div>
+                        <div class="latin-display">${item.latin}</div>
+                        <div class="input-row">
+                            <input type="text" class="text-input" id="defi-input" placeholder="Écris ta traduction française..." autocomplete="off">
+                            <button type="button" class="btn btn-primary" id="defi-submit">Valider ➜</button>
+                        </div>
+                    </div>
+                `;
+                const input = document.getElementById("defi-input");
+                document.getElementById("defi-submit").addEventListener("click", () => {
+                    const raw = input.value.trim();
+                    if (!raw) { input.focus(); return; }
+                    const res = engine.evaluateVersion(item, raw);
+                    if (res.status === "ok") defiState.score++;
+                    else defiState.errors.push({
+                        question: `Traduis&nbsp;: <span class="latin">${item.latin}</span>`,
+                        userAnswer: raw,
+                        solution: item.reference,
+                        explanation: res.status === "trap_ae" || res.status === "gen_dat_mix"
+                            ? "Attention à bien distinguer le Génitif (de) et le Datif (à / pour)."
+                            : "Vérifie bien les terminaisons du Génitif, du Datif et le nombre des noms."
+                    });
+                    defiState.idx++;
+                    renderDefiQuestion();
+                });
+                if (activeTab === "defi") input.focus();
+            }
+        }
+
+        function renderDefiSummary() {
+            const score = defiState.score;
+            document.getElementById("defi-progress-label").textContent = "Défi terminé !";
+            document.getElementById("defi-progress-fill").style.width = "100%";
+
+            let honor = "Perge ! Continue tes efforts 💪";
+            let msg = "Relis tes erreurs ci-dessous, consulte le Mémo Express puis relance un nouveau défi&nbsp;!";
+            if (score >= 9) {
+                honor = "Optime ! Maître du Génitif & du Datif 🏆";
+                msg = "Bravo&nbsp;! Tu déjoues même le piège de -AE avec une grande aisance.";
+            } else if (score >= 7) {
+                honor = "Bene ! Très bon travail ⭐";
+                msg = "Très bon résultat, encore un petit effort pour atteindre le sans-faute&nbsp;!";
+            }
+
+            const errorsHTML = defiState.errors.length === 0
+                ? `<div class="feedback-box visible ok" style="text-align:center; margin-top:14px;"><strong>Aucune erreur&nbsp;!</strong> Sans-faute absolu sur ce défi.</div>`
+                : `
+                    <div class="errors-list">
+                        <h3 class="serif" style="color:var(--primary); font-size:1.02rem;">Récapitulatif des erreurs (${defiState.errors.length})&nbsp;:</h3>
+                        ${defiState.errors.map(err => `
+                            <div class="error-recap-card">
+                                <div class="er-q">${err.question}</div>
+                                <div class="er-user">Ta réponse&nbsp;: ${err.userAnswer}</div>
+                                <div class="er-sol">Bonne réponse&nbsp;: ${err.solution}</div>
+                                <div class="er-exp">💡 ${err.explanation}</div>
+                            </div>
+                        `).join("")}
+                    </div>
+                `;
+
+            document.getElementById("defi-container").innerHTML = `
+                <div class="question-card defi-summary">
+                    <div class="score-circle">
+                        <span class="score-num">${score}</span>
+                        <span class="score-den">sur 10</span>
+                    </div>
+                    <div class="honor-title">${honor}</div>
+                    <p style="color:var(--text-muted); max-width:520px; margin:0 auto 14px auto;">${msg}</p>
+                    <button type="button" class="btn btn-primary" id="defi-restart">🔄 Nouveau défi (10 nouvelles questions)</button>
+                    ${errorsHTML}
+                </div>
+            `;
+
+            document.getElementById("defi-restart").addEventListener("click", startDefi);
+        }
+
+        /* =====================================================================
+           NAVIGATION GLOBALE AU CLAVIER (TOUCHE ENTRÉE)
+           ===================================================================== */
+        document.addEventListener("keydown", e => {
+            if (e.key !== "Enter") return;
+
+            if (activeTab === "qcm") {
+                const nextBtn = document.getElementById("qcm-next");
+                if (nextBtn && nextBtn.style.display !== "none") {
+                    e.preventDefault();
+                    nextBtn.click();
+                }
+            } else if (activeTab === "saisie") {
+                const nextBtn = document.getElementById("saisie-next");
+                const checkBtn = document.getElementById("saisie-check");
+                if (nextBtn && nextBtn.style.display !== "none") {
+                    e.preventDefault();
+                    nextBtn.click();
+                } else if (checkBtn && !checkBtn.disabled) {
+                    e.preventDefault();
+                    checkBtn.click();
+                }
+            } else if (activeTab === "version") {
+                const nextBtn = document.getElementById("version-next");
+                const checkBtn = document.getElementById("version-check");
+                if (nextBtn && nextBtn.style.display !== "none") {
+                    e.preventDefault();
+                    nextBtn.click();
+                } else if (checkBtn && !checkBtn.disabled) {
+                    e.preventDefault();
+                    checkBtn.click();
+                }
+            } else if (activeTab === "defi") {
+                const submitBtn = document.getElementById("defi-submit");
+                if (submitBtn) {
+                    e.preventDefault();
+                    submitBtn.click();
+                }
+            }
+        });
+
+        /* =====================================================================
+           LANCEMENT
+           ===================================================================== */
+        window.addEventListener("DOMContentLoaded", () => {
+            initMemo();
+            initTabs();
+            initQcmControls();
+            initSaisieControls();
+            initVersionControls();
+            renderNextQcm();
+            renderNextSaisie();
+            renderNextVersion();
+            startDefi();
+        });
+    </script>
+</body>
+</html>

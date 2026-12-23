@@ -1,0 +1,1636 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latin 5e — Jalon 7 : L&#39;Ablatif &amp; l&#39;expression du Lieu</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style id="control-bar-theme-pack">
+/* --- Habillage Control-Bar (extrait de votre style.css) --- */
+:root {
+    --primary: #8b2626;
+    --primary-dark: #6d1c1c;
+    --primary-light: #f4ece1;
+    --gold: #c69214;
+    --gold-dark: #b08010;
+    --gold-light: #fff8eb;
+    --bg-card: #faf8f5;
+    --bg-page: #f4f1ec;
+    --border: #d1c7b7;
+    --text: #2c2c2c;
+    --text-muted: #5e5850;
+
+    /* Code couleur grammatical officiel */
+    --cas-nom: #8b2626;
+    --cas-nom-bg: #fdf6f6;
+    --cas-acc: #2b5b84;
+    --cas-acc-bg: #f0f7fc;
+    --cas-gen: #2e7d32;
+    --cas-gen-bg: #f1f8f1;
+    --cas-dat: #be185d;
+    --cas-dat-bg: #fdf2f8;
+    --cas-abl: #7e22ce;
+    --cas-abl-bg: #faf5ff;
+    --cas-verbe: #7a5c12;
+    --cas-verbe-bg: #fff8eb;
+    --cas-inv: #5e5850;
+    --cas-inv-bg: #f4ece1;
+
+    /* Feedback */
+    --ok: #2e7d32;
+    --ok-bg: #edf7ed;
+    --err: #b71c1c;
+    --err-bg: #fdecea;
+    --warn: #b26a00;
+    --warn-bg: #fff4e5;
+
+    --radius: 10px;
+    --radius-sm: 6px;
+    --shadow: 0 4px 16px rgba(44, 44, 44, 0.08);
+}
+
+.control-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 8px 12px;
+    margin-bottom: 14px;
+    font-size: 0.84rem;
+}
+
+.segmented-control {
+    display: inline-flex;
+    background: var(--primary-light);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 2px;
+    gap: 2px;
+    flex-wrap: wrap;
+}
+
+.seg-btn {
+    background: transparent;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.14s ease;
+}
+
+.seg-btn.active {
+    background: #ffffff;
+    color: var(--primary);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.streak-badge {
+    background: var(--gold-light);
+    border: 1px solid var(--gold);
+    color: #7a5c12;
+    padding: 3px 10px;
+    border-radius: 16px;
+    font-weight: 700;
+    font-size: 0.8rem;
+}
+    </style>
+</head>
+<body>
+    <div class="app-shell">
+        <!-- EN-TÊTE -->
+        <header class="app-header">
+            <div class="header-top">
+                <div class="header-title">
+                    <a href="index.html" class="btn-home" id="btn-home">← Accueil</a>
+                    <h1>Jalon 7&nbsp;: <em>Sanctuaires et géographie sacrée</em></h1>
+                    <p>Sanctuaires, Géographie Sacrée &amp; Prépositions spatiales • Latin 5e</p>
+                </div>
+                <div class="header-stats">
+                    <button type="button" class="btn-memo" id="btn-toggle-memo" aria-expanded="false" aria-controls="memo-panel">
+                        📖 Mémo Express
+                    </button>
+                    <span class="stat-pill" id="session-count-pill">✅ Réussis&nbsp;: 0</span>
+                    <span class="stat-pill" id="session-streak-pill">🔥 Série&nbsp;: 0</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- MÉMO EXPRESS DÉPLIABLE -->
+        <section class="memo-panel" id="memo-panel" aria-label="Mémo grammatical et vocabulaire">
+                    <!-- 1. Trois cartes spatiales colorées côte à côte -->
+                    <div>
+                      <div>
+                        <h3>IN + Ablatif</h3>
+                        <div>Lieu où l'on est • Localisation</div>
+                        <p>Sens : <strong>dans / sur</strong> (sans mouvement).</p>
+                        <p>in templo (dans le temple), in silva (dans la forêt), in insula (sur l'île).</p>
+                      </div>
+                      <div>
+                        <h3>AD / IN + Accusatif</h3>
+                        <div>Lieu où l'on va • Direction</div>
+                        <p>Sens : <strong>vers / dans</strong> (avec mouvement).</p>
+                        <p>ad templum (vers le temple), in insulam (vers/dans l'île), ad oram (vers la côte).</p>
+                      </div>
+                      <div>
+                        <h3>EX / E + Ablatif</h3>
+                        <div>Lieu d'où l'on vient • Provenance</div>
+                        <p>Sens : <strong>hors de / depuis / de</strong>.</p>
+                        <p>ex silva (hors de la forêt), ex insula (hors de l'île), ex ora (depuis le rivage).</p>
+                      </div>
+                    </div>
+                    <!-- 2. Encadré d'alerte or : Le piège de IN -->
+                    <div>
+                      <h3>⚠️ Le piège de IN</h3>
+                      <p>La préposition in change de sens selon le cas du nom qui la suit ! <strong>in + Ablatif</strong> (-ā, -o, -is) = localisation statique (<em>dans / sur</em>, où l'on est) ; <strong>in + Accusatif</strong> (-am, -um, -as, -os, -a) = mouvement vers l'intérieur (<em>dans / vers</em>, où l'on va).</p>
+                    </div>
+                    <!-- 3. Tableau comparatif & 4. Lexique officiel -->
+                    <div>
+                      <div>
+                        <h3>Terminaisons : Ablatif vs Accusatif</h3>
+                        <table class="memo-table">
+                          <thead>
+                            <tr>
+                              <th>Déclinaison</th>
+                              <th>Abl. sg.</th>
+                              <th>Abl. pl.</th>
+                              <th>Acc. sg.</th>
+                              <th>Acc. pl.</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr>
+                              <td><strong>1<sup>re</sup> fém.</strong> (silva)</td>
+                              <td>-ā<br><small>silva</small></td>
+                              <td>-is<br><small>silvis</small></td>
+                              <td>-am<br><small>silvam</small></td>
+                              <td>-as<br><small>silvas</small></td>
+                            </tr>
+                            <tr>
+                              <td><strong>2<sup>e</sup> masc.</strong> (vir)</td>
+                              <td>-o<br><small>viro</small></td>
+                              <td>-is<br><small>viris</small></td>
+                              <td>-um<br><small>virum</small></td>
+                              <td>-os<br><small>viros</small></td>
+                            </tr>
+                            <tr>
+                              <td><strong>2<sup>e</sup> neutre</strong> (templum)</td>
+                              <td>-o<br><small>templo</small></td>
+                              <td>-is<br><small>templis</small></td>
+                              <td>-um<br><small>templum</small></td>
+                              <td>-a<br><small>templa</small></td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                      <div>
+                        <h3>Lexique officiel du Jalon 7</h3>
+                        <div class="lexique-scroll"><div id="memo-lexique" class="lexique-list"></div></div>
+                      </div>
+                    </div>
+                  <div class="memo-note" aria-label="Légende du code couleur grammatical">
+            <strong>Code couleur du décodage&nbsp;:</strong>
+            Nominatif (Sujet/Attr.) • Accusatif (COD/Lieu) • Génitif (CDN) • Datif (COI) • Ablatif / Locatif (CC) • Verbe • Mot outil
+            </div>
+        </section>
+
+        <!-- NAVIGATION PAR 4 ONGLETS -->
+        <nav class="tabs-nav" role="tablist" aria-label="Modes d'entraînement">
+            <button type="button" class="tab-btn active" id="tab-qcm" data-mode="qcm" role="tab" aria-selected="true" aria-controls="panel-qcm">
+                <span>1. QCM Guidé</span>
+            </button>
+            <button type="button" class="tab-btn" id="tab-saisie" data-mode="saisie" role="tab" aria-selected="false" aria-controls="panel-saisie">
+                <span>2. Gymnastique</span>
+            </button>
+            <button type="button" class="tab-btn" id="tab-version" data-mode="version" role="tab" aria-selected="false" aria-controls="panel-version">
+                <span>3. Atelier Version</span>
+            </button>
+            <button type="button" class="tab-btn" id="tab-defi" data-mode="defi" role="tab" aria-selected="false" aria-controls="panel-defi">
+                <span>4. Défi 10 Questions</span>
+            </button>
+        </nav>
+
+        <!-- ZONE PRINCIPALE -->
+        <main class="app-main">
+            <!-- 🎯 QCM GUIDÉ INFINI • 5 FILTRES -->
+
+            <section id="panel-qcm" class="mode-panel active" role="tabpanel" aria-labelledby="tab-qcm">
+
+                <div>
+                  <div class="control-bar">
+                    <strong>Filtre :</strong>
+                    <div id="qcm-filter-ctrl" class="segmented-control">
+                      <button type="button" data-filter="all" class="seg-btn">Tout mélanger</button>
+                      <button type="button" data-filter="nuance" class="seg-btn">Nuance spatiale</button>
+                      <button type="button" data-filter="case" class="seg-btn">Cas exigé (Abl./Acc.)</button>
+                      <button type="button" data-filter="trap_in" class="seg-btn">Piège de IN</button>
+                      <button type="button" data-filter="form" class="seg-btn">Choisir la bonne forme</button>
+                    </div>
+                  </div>
+                  <span id="qcm-counter">Question n° 1</span>
+                </div>
+                <div id="qcm-container"></div>
+
+            </section>
+
+            <!-- ✍️ GYMNASTIQUE DES FORMES SAISIE LIBRE • GROUPES -->
+
+            <section id="panel-saisie" class="mode-panel" role="tabpanel" aria-labelledby="tab-saisie">
+
+                <div>
+                  <div>
+                    <strong>Sous-mode :</strong>
+                    <div id="saisie-filter-ctrl" class="control-bar">
+                      <div class="segmented-control"><button type="button" data-filter="all" class="seg-btn">Tout</button>
+                      <button type="button" data-filter="prep" class="seg-btn">Accorder après préposition</button>
+                      <button type="button" data-filter="theme" class="seg-btn">Traduire un groupe de lieu (Thème)</button></div>
+                    </div>
+                  </div>
+                  <span id="saisie-counter">Exercice n° 1</span>
+                </div>
+                <div id="saisie-container"></div>
+
+            </section>
+
+            <!-- 🏛️ ATELIER VERSION LATIN → FRANÇAIS -->
+
+            <section id="panel-version" class="mode-panel" role="tabpanel" aria-labelledby="tab-version">
+
+                <div>
+                  <div>
+                    <strong>Niveau :</strong>
+                    <div id="version-level-ctrl" class="control-bar">
+                      <div class="segmented-control"><button type="button" data-level="1" class="seg-btn">Niveau 1 (1 complément de lieu)</button>
+                      <button type="button" data-level="2" class="seg-btn">Niveau 2 (Double déplacement / adjectifs &amp; pluriels)</button></div>
+                    </div>
+                  </div>
+                  <span id="version-counter">Phrase n° 1</span>
+                </div>
+                <div id="version-container"></div>
+
+            </section>
+
+            <!-- 🏆 DÉFI 10 QUESTIONS MIXTE • NOTÉ /10 -->
+
+            <section id="panel-defi" class="mode-panel" role="tabpanel" aria-labelledby="tab-defi">
+
+                <div class="control-bar"><strong>Défi 10 Questions :</strong> 4 QCM • 3 Gymnastique • 3 Versions <span id="defi-progress-label" class="streak-badge">Question 1 / 10</span></div>
+                <div>
+                  <div id="defi-progress-fill"></div>
+                </div>
+                <div id="defi-container"></div>
+
+            </section>
+        </main>
+    </div>
+
+    <script>
+        /* =====================================================================
+           ARCHITECTURE MODULAIRE : DONNÉES PÉDAGOGIQUES DU JALON 7
+           ===================================================================== */
+        const JALON_DATA = {
+            id: "jalon7",
+            titre: "Jalon 7 : L'Ablatif & l'Expression du Lieu",
+
+            endings: {
+                f1: {
+                    label: "1re déclinaison (fém.)",
+                    sg: { nom: "a", acc: "am", abl: "a" },
+                    pl: { nom: "ae", acc: "as", abl: "is" }
+                },
+                m1: {
+                    label: "1re déclinaison (masc.)",
+                    sg: { nom: "a", acc: "am", abl: "a" },
+                    pl: { nom: "ae", acc: "as", abl: "is" }
+                },
+                m2_vir: {
+                    label: "2e déclinaison (masc.)",
+                    sg: { nom: "", acc: "um", abl: "o" },
+                    pl: { nom: "i", acc: "os", abl: "is" }
+                },
+                n2: {
+                    label: "2e déclinaison (neutre)",
+                    sg: { nom: "um", acc: "um", abl: "o" },
+                    pl: { nom: "a", acc: "a", abl: "is" }
+                }
+            },
+
+            /* Prépositions spatiales officielles */
+            preps: {
+                in_abl: { lat: "in", cas: "abl", nuance: "loc", label: "Localisation (où l'on est)", badgeClass: "loc" },
+                ad_acc: { lat: "ad", cas: "acc", nuance: "dir", label: "Direction (où l'on va)", badgeClass: "dir" },
+                in_acc: { lat: "in", cas: "acc", nuance: "dir", label: "Direction (dans / vers où l'on va)", badgeClass: "dir" },
+                ex_abl: { lat: "ex", cas: "abl", nuance: "prov", label: "Provenance (d'où l'on vient)", badgeClass: "prov" }
+            },
+
+            /* Noms du Jalon 7 */
+            nouns: {
+                templum: {
+                    cite: "templum, i", gender: "n.", decl: "n2", stem: "templ", startsVowel: false,
+                    sgFr: "le temple", plFr: "les temples",
+                    sgNomAlts: ["le temple", "un temple", "le sanctuaire", "un sanctuaire"],
+                    plNomAlts: ["les temples", "des temples", "les sanctuaires", "des sanctuaires"],
+                    locSg: ["dans le temple", "dans un temple", "dans le sanctuaire", "dans un sanctuaire"],
+                    locPl: ["dans les temples", "dans des temples", "dans les sanctuaires"],
+                    dirAdSg: ["vers le temple", "au temple", "vers un temple", "vers le sanctuaire", "au sanctuaire"],
+                    dirAdPl: ["vers les temples", "aux temples", "vers les sanctuaires"],
+                    dirInSg: ["dans le temple", "vers le temple", "dans le sanctuaire"],
+                    dirInPl: ["dans les temples", "vers les temples", "dans les sanctuaires"],
+                    provSg: ["hors du temple", "du temple", "depuis le temple", "hors du sanctuaire", "du sanctuaire", "depuis le sanctuaire"],
+                    provPl: ["hors des temples", "des temples", "depuis les temples", "hors des sanctuaires", "des sanctuaires"],
+                    tags: ["land", "static_host", "static_item"]
+                },
+                insula: {
+                    cite: "insula, ae", gender: "f.", decl: "f1", stem: "insul", startsVowel: true,
+                    sgFr: "l'île", plFr: "les îles",
+                    sgNomAlts: ["l'île", "l'ile", "une île", "une ile"],
+                    plNomAlts: ["les îles", "les iles", "des îles", "des iles"],
+                    locSg: ["sur l'île", "sur l'ile", "dans l'île", "dans l'ile", "sur une île", "sur une ile"],
+                    locPl: ["sur les îles", "sur les iles", "dans les îles", "dans les iles"],
+                    dirAdSg: ["vers l'île", "vers l'ile", "à l'île", "a l'ile", "vers une île"],
+                    dirAdPl: ["vers les îles", "vers les iles", "aux îles", "aux iles"],
+                    dirInSg: ["dans l'île", "dans l'ile", "vers l'île", "vers l'ile", "sur l'île", "sur l'ile"],
+                    dirInPl: ["dans les îles", "dans les iles", "vers les îles", "vers les iles"],
+                    provSg: ["hors de l'île", "hors de l'ile", "de l'île", "de l'ile", "depuis l'île", "depuis l'ile"],
+                    provPl: ["hors des îles", "hors des iles", "des îles", "des iles", "depuis les îles", "depuis les iles"],
+                    tags: ["sea", "land", "static_host"]
+                },
+                silva: {
+                    cite: "silva, ae", gender: "f.", decl: "f1", stem: "silv", startsVowel: false,
+                    sgFr: "la forêt", plFr: "les forêts",
+                    sgNomAlts: ["la forêt", "la foret", "une forêt", "une foret", "le bois sacré", "le bois sacre"],
+                    plNomAlts: ["les forêts", "les forets", "des forêts", "des forets", "les bois sacrés"],
+                    locSg: ["dans la forêt", "dans la foret", "dans une forêt", "dans une foret", "dans le bois sacré", "dans le bois sacre"],
+                    locPl: ["dans les forêts", "dans les forets", "dans des forêts", "dans les bois sacrés"],
+                    dirAdSg: ["vers la forêt", "vers la foret", "à la forêt", "vers une forêt", "vers le bois sacré"],
+                    dirAdPl: ["vers les forêts", "vers les forets", "aux forêts"],
+                    dirInSg: ["dans la forêt", "dans la foret", "vers la forêt", "vers la foret"],
+                    dirInPl: ["dans les forêts", "dans les forets", "vers les forêts", "vers les forets"],
+                    provSg: ["hors de la forêt", "hors de la foret", "de la forêt", "de la foret", "depuis la forêt", "depuis la foret"],
+                    provPl: ["hors des forêts", "hors des forets", "des forêts", "des forets", "depuis les forêts", "depuis les forets"],
+                    tags: ["land", "static_host"]
+                },
+                patria: {
+                    cite: "patria, ae", gender: "f.", decl: "f1", stem: "patri", startsVowel: false,
+                    sgFr: "la patrie", plFr: "les patries",
+                    sgNomAlts: ["la patrie", "une patrie", "le pays d'origine", "le pays"],
+                    plNomAlts: ["les patries", "des patries"],
+                    locSg: ["dans la patrie", "dans sa patrie", "dans le pays"],
+                    locPl: ["dans les patries"],
+                    dirAdSg: ["vers la patrie", "à la patrie", "vers le pays"],
+                    dirAdPl: ["vers les patries"],
+                    dirInSg: ["dans la patrie", "vers la patrie"],
+                    dirInPl: ["dans les patries", "vers les patries"],
+                    provSg: ["hors de la patrie", "de la patrie", "depuis la patrie", "du pays d'origine", "du pays"],
+                    provPl: ["hors des patries", "des patries", "depuis les patries"],
+                    tags: ["sea", "static_host"]
+                },
+                ora: {
+                    cite: "ora, ae", gender: "f.", decl: "f1", stem: "or", startsVowel: true,
+                    sgFr: "la côte", plFr: "les côtes",
+                    sgNomAlts: ["la côte", "la cote", "le rivage", "une côte", "un rivage"],
+                    plNomAlts: ["les côtes", "les cotes", "les rivages", "des côtes", "des rivages"],
+                    locSg: ["sur la côte", "sur la cote", "sur le rivage", "dans la côte"],
+                    locPl: ["sur les côtes", "sur les cotes", "sur les rivages"],
+                    dirAdSg: ["vers la côte", "vers la cote", "à la côte", "vers le rivage", "au rivage"],
+                    dirAdPl: ["vers les côtes", "vers les cotes", "vers les rivages", "aux rivages"],
+                    dirInSg: ["vers la côte", "vers la cote", "sur la côte", "sur la cote", "vers le rivage"],
+                    dirInPl: ["vers les côtes", "vers les cotes", "vers les rivages"],
+                    provSg: ["hors de la côte", "de la côte", "de la cote", "depuis la côte", "depuis la cote", "du rivage", "depuis le rivage", "hors du rivage"],
+                    provPl: ["hors des côtes", "des côtes", "des cotes", "depuis les côtes", "depuis les cotes", "des rivages", "depuis les rivages"],
+                    tags: ["sea", "land", "static_host"]
+                },
+                via: {
+                    cite: "via, ae", gender: "f.", decl: "f1", stem: "vi", startsVowel: false,
+                    sgFr: "la voie", plFr: "les voies",
+                    sgNomAlts: ["la voie", "la route", "le chemin", "une voie", "une route", "un chemin"],
+                    plNomAlts: ["les voies", "les routes", "les chemins"],
+                    locSg: ["sur la voie", "sur la route", "sur le chemin", "dans la voie", "dans la route", "dans le chemin"],
+                    locPl: ["sur les voies", "sur les routes", "sur les chemins", "dans les voies", "dans les routes"],
+                    dirAdSg: ["vers la voie", "vers la route", "vers le chemin", "à la route", "au chemin"],
+                    dirAdPl: ["vers les voies", "vers les routes", "vers les chemins"],
+                    dirInSg: ["dans la voie", "sur la voie", "dans la route", "sur la route", "dans le chemin", "sur le chemin", "vers la route", "vers la voie"],
+                    dirInPl: ["dans les voies", "sur les voies", "dans les routes", "sur les routes", "sur les chemins"],
+                    provSg: ["hors de la voie", "de la voie", "depuis la voie", "hors de la route", "de la route", "depuis la route", "du chemin", "depuis le chemin"],
+                    provPl: ["hors des voies", "des voies", "des routes", "depuis les routes", "des chemins"],
+                    tags: ["land"]
+                },
+                terra: {
+                    cite: "terra, ae", gender: "f.", decl: "f1", stem: "terr", startsVowel: false,
+                    sgFr: "la terre", plFr: "les terres",
+                    sgNomAlts: ["la terre", "une terre", "le pays", "un pays"],
+                    plNomAlts: ["les terres", "des terres", "les pays"],
+                    locSg: ["sur la terre", "dans la terre", "dans le pays", "sur une terre"],
+                    locPl: ["sur les terres", "dans les terres", "dans les pays"],
+                    dirAdSg: ["vers la terre", "à la terre", "a la terre", "vers le pays", "au pays"],
+                    dirAdPl: ["vers les terres", "aux terres", "vers les pays"],
+                    dirInSg: ["dans la terre", "vers la terre", "sur la terre", "dans le pays", "vers le pays"],
+                    dirInPl: ["dans les terres", "vers les terres", "dans les pays"],
+                    provSg: ["hors de la terre", "de la terre", "depuis la terre", "hors du pays", "du pays", "depuis le pays"],
+                    provPl: ["hors des terres", "des terres", "depuis les terres", "des pays", "depuis les pays"],
+                    tags: ["sea", "static_host"]
+                },
+                ara: {
+                    cite: "ara, ae", gender: "f.", decl: "f1", stem: "ar", startsVowel: true,
+                    sgFr: "l'autel", plFr: "les autels",
+                    sgNomAlts: ["l'autel", "un autel"],
+                    plNomAlts: ["les autels", "des autels"],
+                    locSg: ["sur l'autel", "sur un autel"],
+                    locPl: ["sur les autels"],
+                    dirAdSg: ["vers l'autel", "à l'autel", "a l'autel"],
+                    dirAdPl: ["vers les autels", "aux autels"],
+                    dirInSg: ["sur l'autel", "vers l'autel"],
+                    dirInPl: ["sur les autels", "vers les autels"],
+                    provSg: ["hors de l'autel", "de l'autel", "depuis l'autel"],
+                    provPl: ["hors des autels", "des autels", "depuis les autels"],
+                    tags: ["static_item"]
+                },
+                sacrum: {
+                    cite: "sacrum, i", gender: "n.", decl: "n2", stem: "sacr", startsVowel: false,
+                    sgFr: "le sacrifice", plFr: "les sacrifices",
+                    sgNomAlts: ["le sacrifice", "un sacrifice", "la cérémonie sacrée", "la ceremonie sacree"],
+                    plNomAlts: ["les sacrifices", "des sacrifices", "les cérémonies sacrées", "les ceremonies sacrees"],
+                    locSg: ["dans le sacrifice", "dans la cérémonie sacrée"],
+                    locPl: ["dans les sacrifices"],
+                    dirAdSg: ["vers le sacrifice", "au sacrifice"],
+                    dirAdPl: ["vers les sacrifices", "aux sacrifices"],
+                    dirInSg: ["dans le sacrifice", "vers le sacrifice"],
+                    dirInPl: ["dans les sacrifices"],
+                    provSg: ["hors du sacrifice", "du sacrifice", "depuis le sacrifice"],
+                    provPl: ["hors des sacrifices", "des sacrifices"],
+                    tags: ["static_item"]
+                },
+                nauta: {
+                    cite: "nauta, ae", gender: "m.", decl: "m1", stem: "naut", startsVowel: false,
+                    sgFr: "le marin", plFr: "les marins",
+                    sgNomAlts: ["le marin", "un marin"],
+                    plNomAlts: ["les marins", "des marins"],
+                    tags: ["agent"]
+                },
+                vir: {
+                    cite: "vir, viri", gender: "m.", decl: "m2_vir", stem: "vir", startsVowel: false,
+                    sgFr: "l'homme", plFr: "les hommes",
+                    sgNomAlts: ["l'homme", "un homme", "le héros", "le heros", "un héros", "un heros"],
+                    plNomAlts: ["les hommes", "des hommes", "les héros", "les heros", "des héros", "des heros"],
+                    tags: ["agent"]
+                }
+            },
+
+            adjectives: {
+                magnus: {
+                    cite: "magnus, a, um",
+                    forms: {
+                        f1: { sg: { nom: "magna", acc: "magnam", abl: "magna" }, pl: { nom: "magnae", acc: "magnas", abl: "magnis" } },
+                        m1: { sg: { nom: "magnus", acc: "magnum", abl: "magno" }, pl: { nom: "magni", acc: "magnos", abl: "magnis" } },
+                        m2_vir: { sg: { nom: "magnus", acc: "magnum", abl: "magno" }, pl: { nom: "magni", acc: "magnos", abl: "magnis" } },
+                        n2: { sg: { nom: "magnum", acc: "magnum", abl: "magno" }, pl: { nom: "magna", acc: "magna", abl: "magnis" } }
+                    },
+                    fr: { mSg: "grand", fSg: "grande", mPl: "grands", fPl: "grandes" }
+                },
+                sacer: {
+                    cite: "sacer, sacra, sacrum",
+                    forms: {
+                        f1: { sg: { nom: "sacra", acc: "sacram", abl: "sacra" }, pl: { nom: "sacrae", acc: "sacras", abl: "sacris" } },
+                        m1: { sg: { nom: "sacer", acc: "sacrum", abl: "sacro" }, pl: { nom: "sacri", acc: "sacros", abl: "sacris" } },
+                        m2_vir: { sg: { nom: "sacer", acc: "sacrum", abl: "sacro" }, pl: { nom: "sacri", acc: "sacros", abl: "sacris" } },
+                        n2: { sg: { nom: "sacrum", acc: "sacrum", abl: "sacro" }, pl: { nom: "sacra", acc: "sacra", abl: "sacris" } }
+                    },
+                    fr: { mSg: "sacré", fSg: "sacrée", mPl: "sacrés", fPl: "sacrées" }
+                }
+            },
+
+            verbs: {
+                ambulare: { cite: "ambulo, as, are", sg: "ambulat", pl: "ambulant", frSg: ["marche"], frPl: ["marchent"], frInf: "marcher" },
+                navigare: { cite: "navigo, as, are", sg: "navigat", pl: "navigant", frSg: ["navigue", "fait voile"], frPl: ["naviguent", "font voile"], frInf: "naviguer" },
+                currere:  { cite: "curro, is, ere", sg: "currit", pl: "currunt", frSg: ["court"], frPl: ["courent"], frInf: "courir" },
+                esse:     { cite: "sum, es, esse", sg: "est", pl: "sunt", frSg: ["est", "se trouve"], frPl: ["sont", "se trouvent"], frInf: "être, se trouver" }
+            }
+        };
+
+        /* =====================================================================
+           UTILITAIRES
+           ===================================================================== */
+        function randInt(max) { return Math.floor(Math.random() * max); }
+        function pick(arr) { return arr[randInt(arr.length)]; }
+        function shuffle(arr) {
+            const copy = arr.slice();
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = randInt(i + 1);
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+        function capitalize(str) { return str ? str.charAt(0).toUpperCase() + str.slice(1) : ""; }
+
+        function normalizeFr(str) {
+            return String(str || "")
+                .toLowerCase()
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .replace(/[’`]/g, "'")
+                .replace(/[.,!?;:«»"()]/g, " ")
+                .replace(/\s+/g, " ")
+                .trim();
+        }
+
+        function normalizeLatin(str) {
+            return String(str || "")
+                .toLowerCase()
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .replace(/[.,!?;:]/g, " ")
+                .replace(/\s+/g, " ")
+                .trim();
+        }
+
+        /* =====================================================================
+           MOTEUR PROCÉDURAL INFINI — JALON 7
+           File anti-répétition sur les 12 derniers tirages par mode.
+           ===================================================================== */
+        class ProceduralEngine {
+            constructor(data, historySize = 12) {
+                this.data = data;
+                this.historySize = historySize;
+                this.history = { qcm: [], saisie: [], version: [] };
+                this.placeKeys = ["templum", "insula", "silva", "patria", "ora", "via", "terra"];
+            }
+
+            remember(bucket, key) {
+                const list = this.history[bucket];
+                list.push(key);
+                if (list.length > this.historySize) list.shift();
+            }
+
+            generateUnique(bucket, fn, maxTries = 35) {
+                let candidate = null;
+                for (let i = 0; i < maxTries; i++) {
+                    candidate = fn();
+                    if (!this.history[bucket].includes(candidate.uid)) {
+                        this.remember(bucket, candidate.uid);
+                        return candidate;
+                    }
+                }
+                this.remember(bucket, candidate.uid);
+                return candidate;
+            }
+
+            decline(nounKey, cas, num) {
+                const n = this.data.nouns[nounKey];
+                return n.stem + this.data.endings[n.decl][num][cas];
+            }
+
+            adjForm(adjKey, decl, cas, num) {
+                return this.data.adjectives[adjKey].forms[decl][num][cas];
+            }
+
+            /* Construit un groupe prépositionnel (avec ou sans adjectif) */
+            buildPrepPhrase(prepKey, nounKey, num, adjKey = null) {
+                const prep = this.data.preps[prepKey];
+                const noun = this.data.nouns[nounKey];
+                const nounForm = this.decline(nounKey, prep.cas, num);
+                let lat = `${prep.lat} ${nounForm}`;
+                if (adjKey) {
+                    const adjLat = this.adjForm(adjKey, noun.decl, prep.cas, num);
+                    lat = `${prep.lat} ${adjLat} ${nounForm}`;
+                }
+
+                let frList = [];
+                if (prepKey === "in_abl") frList = num === "sg" ? noun.locSg : noun.locPl;
+                if (prepKey === "ad_acc") frList = num === "sg" ? noun.dirAdSg : noun.dirAdPl;
+                if (prepKey === "in_acc") frList = num === "sg" ? noun.dirInSg : noun.dirInPl;
+                if (prepKey === "ex_abl") frList = num === "sg" ? noun.provSg : noun.provPl;
+
+                return { prep, noun, nounForm, lat, frList, adjKey, num };
+            }
+
+            /* -----------------------------------------------------------------
+               MODE 1 : 🎯 QCM GUIDÉ (INFINI — 5 FILTRES)
+               ----------------------------------------------------------------- */
+            nextQcm(filter = "all") {
+                return this.generateUnique("qcm", () => {
+                    let types = ["nuance", "case", "trap_in", "form"];
+                    if (filter !== "all") types = [filter];
+                    const type = pick(types);
+
+                    /* A. Nuance spatiale (Localisation / Direction / Provenance) */
+                    if (type === "nuance") {
+                        const prepKey = pick(["in_abl", "ad_acc", "in_acc", "ex_abl"]);
+                        const nk = pick(this.placeKeys);
+                        const num = pick(["sg", "pl"]);
+                        const adjKey = Math.random() < 0.45 ? pick(["magnus", "sacer"]) : null;
+                        const gp = this.buildPrepPhrase(prepKey, nk, num, adjKey);
+
+                        const mapLabel = {
+                            loc: "Localisation (lieu où l'on est)",
+                            dir: "Direction (lieu où l'on va)",
+                            prov: "Provenance (lieu d'où l'on vient)"
+                        };
+                        const correct = mapLabel[gp.prep.nuance];
+                        const options = shuffle([
+                            mapLabel.loc,
+                            mapLabel.dir,
+                            mapLabel.prov,
+                            "Possession (Complément du nom)"
+                        ]);
+
+                        return {
+                            uid: `qcm:nua:${prepKey}:${nk}:${num}:${adjKey || "0"}`,
+                            tag: "Nuance spatiale",
+                            badgeClass: gp.prep.badgeClass,
+                            badgeText: gp.prep.label,
+                            question: `Quelle nuance spatiale exprime le groupe <span class="latin u-word">${gp.lat}</span>&nbsp;?`,
+                            options,
+                            answer: options.indexOf(correct),
+                            explanation: `<span class="latin">${gp.lat}</span> est construit avec <strong><span class="latin">${gp.prep.lat}</span> + ${gp.prep.cas === "abl" ? "Ablatif" : "Accusatif"}</strong> (${num === "sg" ? "singulier" : "pluriel"}) ➜ <strong>${gp.prep.label}</strong> (<em>${gp.frList[0]}</em>).`
+                        };
+                    }
+
+                    /* B. Cas exigé (Ablatif / Accusatif) + nombre */
+                    if (type === "case") {
+                        const prepKey = pick(["in_abl", "ad_acc", "in_acc", "ex_abl"]);
+                        const nk = pick(this.placeKeys);
+                        const num = pick(["sg", "pl"]);
+                        const gp = this.buildPrepPhrase(prepKey, nk, num, null);
+                        const casFr = gp.prep.cas === "abl" ? "Ablatif" : "Accusatif";
+                        const numFr = num === "sg" ? "singulier" : "pluriel";
+                        const correct = `${casFr} ${numFr}`;
+                        const options = shuffle([
+                            "Ablatif singulier",
+                            "Ablatif pluriel",
+                            "Accusatif singulier",
+                            "Accusatif pluriel"
+                        ]);
+
+                        return {
+                            uid: `qcm:cas:${prepKey}:${nk}:${num}`,
+                            tag: "Cas exigé (Abl./Acc.)",
+                            badgeClass: gp.prep.badgeClass,
+                            badgeText: gp.prep.label,
+                            question: `À quel cas et à quel nombre est le nom dans <span class="latin u-word">${gp.lat}</span> (de <span class="latin">${gp.noun.cite}</span>)&nbsp;?`,
+                            options,
+                            answer: options.indexOf(correct),
+                            explanation: `Dans <span class="latin">${gp.lat}</span>, la terminaison <strong>-${this.data.endings[gp.noun.decl][num][gp.prep.cas]}</strong> indique l'<strong>${correct}</strong> ➜ <em>${gp.frList[0]}</em>.`
+                        };
+                    }
+
+                    /* C. Piège de IN (in silva vs in silvam, in templo vs in templum...) */
+                    if (type === "trap_in") {
+                        const nk = pick(["silva", "templum", "insula", "patria", "terra", "via"]);
+                        const prepKey = pick(["in_abl", "in_acc"]);
+                        const num = pick(["sg", "pl"]);
+                        const gp = this.buildPrepPhrase(prepKey, nk, num, null);
+                        const isLoc = prepKey === "in_abl";
+                        const correct = isLoc
+                            ? `Localisation statique — in + Ablatif (${gp.frList[0]}, où l'on est)`
+                            : `Direction / mouvement — in + Accusatif (${gp.frList[0]}, où l'on va)`;
+                        const otherKey = isLoc ? "in_acc" : "in_abl";
+                        const otherGp = this.buildPrepPhrase(otherKey, nk, num, null);
+                        const wrong1 = !isLoc
+                            ? `Localisation statique — in + Ablatif (${otherGp.frList[0]}, où l'on est)`
+                            : `Direction / mouvement — in + Accusatif (${otherGp.frList[0]}, où l'on va)`;
+                        const options = shuffle([
+                            correct,
+                            wrong1,
+                            `Provenance — ex + Ablatif (hors de...)`,
+                            `Complément du nom — Génitif`
+                        ]);
+
+                        return {
+                            uid: `qcm:in:${prepKey}:${nk}:${num}`,
+                            tag: "⚠️ Piège de IN",
+                            badgeClass: gp.prep.badgeClass,
+                            badgeText: gp.prep.label,
+                            question: `Attention au piège de <span class="latin">in</span>&nbsp;! Quelle est la valeur exacte de <span class="latin u-word">${gp.lat}</span>&nbsp;?`,
+                            options,
+                            answer: options.indexOf(correct),
+                            explanation: `Avec <span class="latin">in</span>, il faut toujours regarder la terminaison&nbsp;: <span class="latin">${gp.nounForm}</span> est à l'<strong>${isLoc ? "Ablatif" : "Accusatif"} ${num === "sg" ? "singulier" : "pluriel"}</strong> ➜ <strong>${gp.prep.label}</strong>.`
+                        };
+                    }
+
+                    /* D. Choisir la bonne forme latine pour traduire un groupe français */
+                    const prepKey = pick(["in_abl", "ad_acc", "ex_abl"]);
+                    const nk = pick(this.placeKeys);
+                    const num = pick(["sg", "pl"]);
+                    const gp = this.buildPrepPhrase(prepKey, nk, num, null);
+                    const correct = gp.lat;
+
+                    const ablForm = this.decline(nk, "abl", num);
+                    const accForm = this.decline(nk, "acc", num);
+                    const wrongPool = [
+                        `in ${ablForm}`,
+                        `in ${accForm}`,
+                        `ad ${accForm}`,
+                        `ad ${ablForm}`,
+                        `ex ${ablForm}`,
+                        `ex ${accForm}`
+                    ].filter(x => x !== correct);
+
+                    const options = shuffle([correct, ...shuffle(wrongPool).slice(0, 3)]);
+
+                    return {
+                        uid: `qcm:frm:${prepKey}:${nk}:${num}`,
+                        tag: "Choisir la bonne forme",
+                        badgeClass: gp.prep.badgeClass,
+                        badgeText: gp.prep.label,
+                        question: `Quel groupe latin traduit «&nbsp;<strong>${gp.frList[0]}</strong>&nbsp;» (${num === "sg" ? "singulier" : "pluriel"}, de <span class="latin">${gp.noun.cite}</span>)&nbsp;?`,
+                        options,
+                        answer: options.indexOf(correct),
+                        explanation: `Pour traduire «&nbsp;<strong>${gp.frList[0]}</strong>&nbsp;» (${gp.prep.label}), on utilise <strong><span class="latin">${gp.prep.lat}</span> + ${gp.prep.cas === "abl" ? "Ablatif" : "Accusatif"}</strong> ➜ <span class="latin">${correct}</span>.`
+                    };
+                });
+            }
+
+            /* -----------------------------------------------------------------
+               MODE 2 : ✍️ GYMNASTIQUE DES FORMES (SAISIE LIBRE, INFINI)
+               ----------------------------------------------------------------- */
+            nextSaisie(filter = "all") {
+                return this.generateUnique("saisie", () => {
+                    const sub = filter === "all" ? pick(["prep", "theme"]) : filter;
+                    const nk = pick(this.placeKeys);
+                    const noun = this.data.nouns[nk];
+                    const num = pick(["sg", "pl"]);
+                    const numFr = num === "sg" ? "singulier" : "pluriel";
+
+                    if (sub === "prep") {
+                        const prepKey = pick(["in_abl", "ad_acc", "in_acc", "ex_abl"]);
+                        const gp = this.buildPrepPhrase(prepKey, nk, num, null);
+                        const casFr = gp.prep.cas === "abl" ? "Ablatif" : "Accusatif";
+                        const accepted = [gp.lat];
+                        if (prepKey === "ex_abl" && !noun.startsVowel) {
+                            accepted.push(`e ${gp.nounForm}`);
+                        }
+
+                        const extraSense = prepKey === "in_abl"
+                            ? " (localisation : où l'on est)"
+                            : prepKey === "in_acc"
+                                ? " (direction : mouvement vers l'intérieur)"
+                                : "";
+
+                        return {
+                            uid: `sai:prep:${prepKey}:${nk}:${num}`,
+                            tag: "Accorder après préposition",
+                            prompt: `Écris le groupe complet en mettant <span class="latin">${noun.cite}</span> (${noun.gender}) au <strong>${numFr}</strong> après la préposition <strong><span class="latin">${gp.prep.lat}</span></strong>${extraSense}&nbsp;:`,
+                            expected: gp.lat,
+                            accepted,
+                            hint: `La préposition <strong><span class="latin">${gp.prep.lat}</span></strong>${extraSense} exige l'<strong>${casFr}</strong>. Terminaison du ${casFr} ${numFr} (${this.data.endings[noun.decl].label})&nbsp;: <strong>-${this.data.endings[noun.decl][num][gp.prep.cas]}</strong>.`,
+                            explanation: `<span class="latin">${gp.prep.lat}</span> + ${casFr} ${numFr} donne <span class="latin">${gp.lat}</span> (<em>${gp.frList[0]}</em>).`
+                        };
+                    }
+
+                    /* Thème : traduire un groupe de lieu français en latin */
+                    const prepKey = pick(["in_abl", "ad_acc", "ex_abl"]);
+                    const gp = this.buildPrepPhrase(prepKey, nk, num, null);
+                    const casFr = gp.prep.cas === "abl" ? "Ablatif" : "Accusatif";
+                    const accepted = [gp.lat];
+                    if (prepKey === "ex_abl" && !noun.startsVowel) {
+                        accepted.push(`e ${gp.nounForm}`);
+                    }
+                    if (prepKey === "ad_acc") {
+                        accepted.push(`in ${gp.nounForm}`);
+                    }
+
+                    return {
+                        uid: `sai:thm:${prepKey}:${nk}:${num}`,
+                        tag: "Traduire un groupe de lieu (Thème)",
+                        prompt: `Traduis en latin le groupe complet&nbsp;: «&nbsp;<strong>${gp.frList[0]}</strong>&nbsp;» (${numFr}, avec <span class="latin">${noun.cite}</span>)&nbsp;:`,
+                        expected: gp.lat,
+                        accepted,
+                        hint: `Nuance&nbsp;: <strong>${gp.prep.label}</strong> ➜ préposition <strong><span class="latin">${gp.prep.lat}</span></strong> + <strong>${casFr} ${numFr}</strong> (terminaison <strong>-${this.data.endings[noun.decl][num][gp.prep.cas]}</strong>).`,
+                        explanation: `«&nbsp;<strong>${gp.frList[0]}</strong>&nbsp;» se traduit par <span class="latin">${gp.lat}</span>${prepKey === "ex_abl" && !noun.startsVowel ? ` (ou <span class="latin">e ${gp.nounForm}</span>)` : ""}.`
+                    };
+                });
+            }
+
+            /* -----------------------------------------------------------------
+               MODE 3 : 🏛️ ATELIER VERSION (COHÉRENCE SÉMANTIQUE STRICTE)
+               ----------------------------------------------------------------- */
+            nextVersion(level = 1) {
+                return this.generateUnique("version", () => {
+                    return Number(level) === 2 ? this.generateLevel2Sentence() : this.generateLevel1Sentence();
+                });
+            }
+
+            /* Niveau 1 : 1 complément de lieu (statique, direction ou provenance) */
+            generateLevel1Sentence() {
+                const pattern = pick(["static", "sea_move", "land_move"]);
+                const tokens = [];
+                const validSet = new Set();
+                const wrongNuanceSet = new Set();
+                const wrongNumSet = new Set();
+                const vocab = [];
+                let refFr = "";
+                let hasTrapIn = false;
+
+                if (pattern === "static") {
+                    /* Ex : In magna silva sacra ara est. / Nauta in insula est. */
+                    const isItem = Math.random() < 0.55;
+                    const hostKey = pick(["silva", "insula", "templum", "ora", "terra"]);
+                    const host = this.data.nouns[hostKey];
+                    const useAdj = Math.random() < 0.5;
+                    const adjKey = useAdj ? pick(["magnus", "sacer"]) : null;
+                    const gp = this.buildPrepPhrase("in_abl", hostKey, "sg", adjKey);
+                    hasTrapIn = true;
+
+                    const subjKey = isItem ? pick(["ara", "templum"].filter(k => k !== hostKey)) : pick(["nauta", "vir"]);
+                    const subj = this.data.nouns[subjKey];
+                    const subjNum = pick(["sg", "pl"]);
+                    const subjLat = this.decline(subjKey, "nom", subjNum);
+                    const vLat = subjNum === "sg" ? "est" : "sunt";
+                    const vAlts = subjNum === "sg" ? ["est", "se trouve"] : ["sont", "se trouvent"];
+                    const subjAlts = subjNum === "sg" ? subj.sgNomAlts : subj.plNomAlts;
+                    const subjRef = subjNum === "sg" ? subj.sgFr : subj.plFr;
+
+                    const adjFr = adjKey ? (host.gender === "f." ? this.data.adjectives[adjKey].fr.fSg : this.data.adjectives[adjKey].fr.mSg) : "";
+                    const locAlts = adjKey
+                        ? host.locSg.map(x => {
+                            if (adjKey === "magnus") return x.replace(/(la |le |l'|une |un )/, `$1${adjFr} `);
+                            return `${x} ${adjFr}`;
+                        })
+                        : host.locSg;
+
+                    tokens.push({ word: gp.lat, role: "in + Abl. sg. (Localisation)", type: "loc" });
+                    tokens.push({ word: subjLat, role: `Nom. ${subjNum}. (Sujet)`, type: "sujet" });
+                    tokens.push({ word: vLat, role: `Verbe (${subjNum}.)`, type: "verbe" });
+
+                    refFr = capitalize(`${subjRef} ${vAlts[0]} ${locAlts[0]}.`);
+                    for (const s of subjAlts) for (const v of vAlts) for (const l of locAlts) {
+                        validSet.add(normalizeFr(`${s} ${v} ${l}`));
+                        validSet.add(normalizeFr(`${l} ${v} ${s}`));
+                        validSet.add(normalizeFr(`${l} il y a ${s}`));
+                    }
+                    /* Diagnostic nuance erronée */
+                    for (const s of subjAlts) for (const v of vAlts) for (const d of host.dirAdSg.concat(host.provSg)) {
+                        wrongNuanceSet.add(normalizeFr(`${s} ${v} ${d}`));
+                    }
+                    /* Diagnostic nombre erroné */
+                    const otherSubjAlts = subjNum === "sg" ? subj.plNomAlts : subj.sgNomAlts;
+                    const otherVAlts = subjNum === "sg" ? ["sont", "se trouvent"] : ["est", "se trouve"];
+                    for (const s of otherSubjAlts) for (const v of otherVAlts) for (const l of locAlts) {
+                        wrongNumSet.add(normalizeFr(`${s} ${v} ${l}`));
+                    }
+
+                    vocab.push(
+                        { mot: host.cite, sens: host.sgFr },
+                        { mot: subj.cite, sens: subj.sgFr },
+                        { mot: "est / sunt", sens: "est, se trouve / sont" }
+                    );
+                    if (adjKey) vocab.push({ mot: this.data.adjectives[adjKey].cite, sens: adjKey === "magnus" ? "grand(e)" : "sacré(e)" });
+                } else {
+                    /* Mouvement : maritime (navigare) ou terrestre (ambulare / currere) */
+                    const isSea = pattern === "sea_move";
+                    const subjKey = isSea ? pick(["nauta", "vir"]) : pick(["vir", "nauta"]);
+                    const subj = this.data.nouns[subjKey];
+                    const subjNum = pick(["sg", "pl"]);
+                    const subjLat = this.decline(subjKey, "nom", subjNum);
+                    const subjAlts = subjNum === "sg" ? subj.sgNomAlts : subj.plNomAlts;
+                    const subjRef = subjNum === "sg" ? subj.sgFr : subj.plFr;
+
+                    const verbKey = isSea ? "navigare" : pick(["ambulare", "currere"]);
+                    const verb = this.data.verbs[verbKey];
+                    const vLat = subjNum === "sg" ? verb.sg : verb.pl;
+                    const vAlts = subjNum === "sg" ? verb.frSg : verb.frPl;
+
+                    const placeKey = isSea ? pick(["ora", "insula", "terra", "patria"]) : pick(["templum", "silva", "via", "ora", "insula"]);
+                    const prepKey = pick(["ad_acc", "ex_abl", "in_acc"]);
+                    if (prepKey === "in_acc") hasTrapIn = true;
+                    const gp = this.buildPrepPhrase(prepKey, placeKey, "sg", null);
+
+                    tokens.push({ word: subjLat, role: `Nom. ${subjNum}. (Sujet)`, type: "sujet" });
+                    tokens.push({ word: gp.lat, role: `${gp.prep.lat} + ${gp.prep.cas === "abl" ? "Abl." : "Acc."} sg. (${gp.prep.nuance === "dir" ? "Direction" : "Provenance"})`, type: gp.prep.nuance });
+                    tokens.push({ word: vLat, role: `Verbe (${subjNum}.)`, type: "verbe" });
+
+                    refFr = capitalize(`${subjRef} ${vAlts[0]} ${gp.frList[0]}.`);
+                    for (const s of subjAlts) for (const v of vAlts) for (const g of gp.frList) {
+                        validSet.add(normalizeFr(`${s} ${v} ${g}`));
+                    }
+
+                    const wrongPlaces = prepKey === "ex_abl" ? gp.noun.dirAdSg.concat(gp.noun.locSg) : gp.noun.provSg;
+                    for (const s of subjAlts) for (const v of vAlts) for (const w of wrongPlaces) {
+                        wrongNuanceSet.add(normalizeFr(`${s} ${v} ${w}`));
+                    }
+                    const otherSubjAlts = subjNum === "sg" ? subj.plNomAlts : subj.sgNomAlts;
+                    const otherVAlts = subjNum === "sg" ? verb.frPl : verb.frSg;
+                    for (const s of otherSubjAlts) for (const v of otherVAlts) for (const g of gp.frList) {
+                        wrongNumSet.add(normalizeFr(`${s} ${v} ${g}`));
+                    }
+
+                    vocab.push(
+                        { mot: subj.cite, sens: subj.sgFr },
+                        { mot: gp.noun.cite, sens: gp.noun.sgFr },
+                        { mot: verb.cite, sens: verb.frInf }
+                    );
+                }
+
+                tokens[0].display = capitalize(tokens[0].word);
+                for (let i = 1; i < tokens.length; i++) tokens[i].display = tokens[i].word;
+                const latin = tokens.map(t => t.display).join(" ") + ".";
+
+                return {
+                    uid: `v1:${latin}`,
+                    level: 1,
+                    latin,
+                    reference: refFr,
+                    tokens,
+                    validSet,
+                    wrongNuanceSet,
+                    wrongNumSet,
+                    invertedSet: new Set(),
+                    hasTrapIn,
+                    vocab: shuffle(vocab)
+                };
+            }
+
+            /* Niveau 2 : Double déplacement (Provenance + Direction) */
+            generateLevel2Sentence() {
+                const isSea = Math.random() < 0.55;
+                const subjKey = isSea ? pick(["nauta", "vir"]) : pick(["vir", "nauta"]);
+                const subj = this.data.nouns[subjKey];
+                const subjNum = pick(["sg", "pl"]);
+                const subjLat = this.decline(subjKey, "nom", subjNum);
+                const subjAlts = subjNum === "sg" ? subj.sgNomAlts : subj.plNomAlts;
+                const subjRef = subjNum === "sg" ? subj.sgFr : subj.plFr;
+
+                const verbKey = isSea ? "navigare" : pick(["ambulare", "currere"]);
+                const verb = this.data.verbs[verbKey];
+                const vLat = subjNum === "sg" ? verb.sg : verb.pl;
+                const vAlts = subjNum === "sg" ? verb.frSg : verb.frPl;
+
+                const pool = isSea ? ["ora", "insula", "patria", "terra"] : ["templum", "silva", "via", "ora", "insula"];
+                const fromKey = pick(pool);
+                const toKey = pick(pool.filter(k => k !== fromKey));
+                const fromNum = pick(["sg", "pl"]);
+                const toNum = "sg";
+                const toPrepKey = pick(["ad_acc", "in_acc"]);
+                const hasTrapIn = toPrepKey === "in_acc";
+
+                const gpFrom = this.buildPrepPhrase("ex_abl", fromKey, fromNum, null);
+                const gpTo = this.buildPrepPhrase(toPrepKey, toKey, toNum, null);
+
+                const tokens = [
+                    { word: subjLat, role: `Nom. ${subjNum}. (Sujet)`, type: "sujet" },
+                    { word: gpFrom.lat, role: `ex + Abl. ${fromNum}. (Provenance)`, type: "prov" },
+                    { word: gpTo.lat, role: `${gpTo.prep.lat} + Acc. sg. (Direction)`, type: "dir" },
+                    { word: vLat, role: `Verbe (${subjNum}.)`, type: "verbe" }
+                ];
+
+                const validSet = new Set();
+                const invertedSet = new Set();
+                const wrongNumSet = new Set();
+
+                const refFr = capitalize(`${subjRef} ${vAlts[0]} ${gpFrom.frList[0]} ${gpTo.frList[0]}.`);
+                for (const s of subjAlts) for (const v of vAlts) for (const f of gpFrom.frList) for (const t of gpTo.frList) {
+                    validSet.add(normalizeFr(`${s} ${v} ${f} ${t}`));
+                    validSet.add(normalizeFr(`${s} ${v} ${t} ${f}`));
+                }
+
+                /* Détection d'inversion Provenance <-> Direction */
+                const invFrom = toNum === "sg" ? gpTo.noun.provSg : gpTo.noun.provPl;
+                const invTo = fromNum === "sg" ? gpFrom.noun.dirAdSg : gpFrom.noun.dirAdPl;
+                for (const s of subjAlts) for (const v of vAlts) for (const f of invFrom) for (const t of invTo) {
+                    invertedSet.add(normalizeFr(`${s} ${v} ${f} ${t}`));
+                    invertedSet.add(normalizeFr(`${s} ${v} ${t} ${f}`));
+                }
+
+                /* Détection d'erreur de nombre sur le sujet */
+                const otherSubjAlts = subjNum === "sg" ? subj.plNomAlts : subj.sgNomAlts;
+                const otherVAlts = subjNum === "sg" ? verb.frPl : verb.frSg;
+                for (const s of otherSubjAlts) for (const v of otherVAlts) for (const f of gpFrom.frList) for (const t of gpTo.frList) {
+                    wrongNumSet.add(normalizeFr(`${s} ${v} ${f} ${t}`));
+                }
+
+                tokens[0].display = capitalize(tokens[0].word);
+                for (let i = 1; i < tokens.length; i++) tokens[i].display = tokens[i].word;
+                const latin = tokens.map(t => t.display).join(" ") + ".";
+
+                return {
+                    uid: `v2:${latin}`,
+                    level: 2,
+                    latin,
+                    reference: refFr,
+                    tokens,
+                    validSet,
+                    wrongNuanceSet: new Set(),
+                    wrongNumSet,
+                    invertedSet,
+                    hasTrapIn,
+                    vocab: shuffle([
+                        { mot: subj.cite, sens: subj.sgFr },
+                        { mot: gpFrom.noun.cite, sens: gpFrom.noun.sgFr },
+                        { mot: gpTo.noun.cite, sens: gpTo.noun.sgFr },
+                        { mot: verb.cite, sens: verb.frInf }
+                    ])
+                };
+            }
+
+            evaluateVersion(sentenceObj, raw) {
+                const norm = normalizeFr(raw);
+                if (sentenceObj.validSet.has(norm)) return { status: "ok" };
+                if (sentenceObj.invertedSet && sentenceObj.invertedSet.has(norm)) return { status: "inverted" };
+                if (sentenceObj.wrongNuanceSet && sentenceObj.wrongNuanceSet.has(norm)) {
+                    return { status: sentenceObj.hasTrapIn ? "trap_in" : "nuance" };
+                }
+                if (sentenceObj.wrongNumSet && sentenceObj.wrongNumSet.has(norm)) return { status: "number" };
+                return { status: "err" };
+            }
+        }
+
+        /* =====================================================================
+           ÉTAT GLOBAL & INITIALISATION
+           ===================================================================== */
+        const engine = new ProceduralEngine(JALON_DATA, 12);
+        const sessionStats = { success: 0, streak: 0 };
+        let activeTab = "qcm";
+
+        function recordResult(isOk) {
+            if (isOk) {
+                sessionStats.success++;
+                sessionStats.streak++;
+            } else {
+                sessionStats.streak = 0;
+            }
+            document.getElementById("session-count-pill").innerHTML = `✅ Réussis&nbsp;: ${sessionStats.success}`;
+            document.getElementById("session-streak-pill").innerHTML = `🔥 Série&nbsp;: ${sessionStats.streak}`;
+        }
+
+        function renderDecodageHTML(tokens) {
+            const pills = tokens.map(t => `
+                <span class="gram-pill ${t.type}">
+                    <span class="gp-word">${t.display}</span>
+                    <span class="gp-role">${t.role}</span>
+                </span>
+            `).join("");
+            return `
+                <div class="decodage-wrap">
+                    <div class="decodage-label">Décodage grammatical mot par mot&nbsp;:</div>
+                    <div class="decodage-pills">${pills}</div>
+                </div>
+            `;
+        }
+
+        function initMemo() {
+            const noms = Object.values(JALON_DATA.nouns);
+            const adjs = Object.values(JALON_DATA.adjectives);
+            const verbes = Object.values(JALON_DATA.verbs);
+
+            document.getElementById("memo-lexique").innerHTML = `
+                <div>
+                    <div class="lex-cat-title">Lieux, Sanctuaires &amp; Personnes</div>
+                    <div class="lex-pills">
+                        ${noms.map(n => `<span class="lex-pill"><span class="latin">${n.cite}</span> (${n.gender})&nbsp;: ${n.sgFr}</span>`).join("")}
+                        ${adjs.map(a => `<span class="lex-pill"><span class="latin">${a.cite}</span>&nbsp;: ${a.fr.mSg}</span>`).join("")}
+                    </div>
+                </div>
+                <div>
+                    <div class="lex-cat-title" style="color:var(--verbe-gold);">Verbes de déplacement &amp; d'état</div>
+                    <div class="lex-pills">
+                        ${verbes.map(v => `<span class="lex-pill verb"><span class="latin">${v.cite}</span>&nbsp;: ${v.frInf}</span>`).join("")}
+                    </div>
+                </div>
+            `;
+
+            const btn = document.getElementById("btn-toggle-memo");
+            const panel = document.getElementById("memo-panel");
+            btn.addEventListener("click", () => {
+                const isOpen = panel.classList.toggle("open");
+                btn.setAttribute("aria-expanded", String(isOpen));
+            });
+        }
+
+        function initTabs() {
+            const btns = document.querySelectorAll(".tab-btn");
+            const panels = document.querySelectorAll(".mode-panel");
+            btns.forEach(btn => {
+                btn.addEventListener("click", () => {
+                    activeTab = btn.dataset.mode;
+                    btns.forEach(b => {
+                        b.classList.toggle("active", b === btn);
+                        b.setAttribute("aria-selected", String(b === btn));
+                    });
+                    panels.forEach(p => p.classList.toggle("active", p.id === "panel-" + activeTab));
+                });
+            });
+        }
+
+        /* =====================================================================
+           MODE 1 : 🎯 QCM GUIDÉ (INFINI)
+           ===================================================================== */
+        let qcmFilter = "all";
+        let qcmCount = 0;
+        let qcmAnswered = false;
+
+        function initQcmControls() {
+            const btns = document.querySelectorAll("#qcm-filter-ctrl .seg-btn");
+            btns.forEach(btn => {
+                btn.addEventListener("click", () => {
+                    qcmFilter = btn.dataset.filter;
+                    btns.forEach(b => b.classList.toggle("active", b === btn));
+                    renderNextQcm();
+                });
+            });
+        }
+
+        function renderNextQcm() {
+            qcmCount++;
+            qcmAnswered = false;
+            document.getElementById("qcm-counter").innerHTML = `Question n°&nbsp;${qcmCount}`;
+            const item = engine.nextQcm(qcmFilter);
+            const container = document.getElementById("qcm-container");
+
+            container.innerHTML = `
+                <div class="question-card">
+                    <span class="question-tag">${item.tag}</span>
+                    <div class="question-prompt">${item.question}</div>
+                    <div class="options-grid">
+                        ${item.options.map((opt, i) => `<button type="button" class="option-btn" data-idx="${i}">${opt}</button>`).join("")}
+                    </div>
+                    <div class="feedback-box" id="qcm-feedback"></div>
+                    <div class="next-row">
+                        <span class="kbd-hint" id="qcm-kbd" style="display:none;">Appuie sur <strong>Entrée</strong> pour continuer</span>
+                        <button type="button" class="btn btn-primary" id="qcm-next" style="display:none;">Question suivante ➜</button>
+                    </div>
+                </div>
+            `;
+
+            const btns = container.querySelectorAll(".option-btn");
+            const fb = document.getElementById("qcm-feedback");
+            const nextBtn = document.getElementById("qcm-next");
+            const kbd = document.getElementById("qcm-kbd");
+
+            btns.forEach((btn, i) => {
+                btn.addEventListener("click", () => {
+                    if (qcmAnswered) return;
+                    qcmAnswered = true;
+                    const isOk = i === item.answer;
+                    btns.forEach((b, j) => {
+                        b.disabled = true;
+                        if (j === item.answer) b.classList.add("correct");
+                    });
+                    if (!isOk) btn.classList.add("wrong");
+
+                    recordResult(isOk);
+                    fb.className = `feedback-box visible ${isOk ? "ok" : "err"}`;
+                    fb.innerHTML = `
+                        <span class="spatial-badge ${item.badgeClass}">${item.badgeText}</span>
+                        <div class="feedback-title">${isOk ? "✅ Optime&nbsp;! Bonne réponse." : "❌ Pas tout à fait..."}</div>
+                        <div>${item.explanation}</div>
+                    `;
+                    nextBtn.style.display = "inline-block";
+                    kbd.style.display = "inline";
+                });
+            });
+
+            nextBtn.addEventListener("click", renderNextQcm);
+        }
+
+        /* =====================================================================
+           MODE 2 : ✍️ GYMNASTIQUE DES FORMES (SAISIE LIBRE, INFINI)
+           ===================================================================== */
+        let saisieFilter = "all";
+        let saisieCount = 0;
+        let saisieAnswered = false;
+
+        function initSaisieControls() {
+            const btns = document.querySelectorAll("#saisie-filter-ctrl .seg-btn");
+            btns.forEach(btn => {
+                btn.addEventListener("click", () => {
+                    saisieFilter = btn.dataset.filter;
+                    btns.forEach(b => b.classList.toggle("active", b === btn));
+                    renderNextSaisie();
+                });
+            });
+        }
+
+        function renderNextSaisie() {
+            saisieCount++;
+            saisieAnswered = false;
+            document.getElementById("saisie-counter").innerHTML = `Exercice n°&nbsp;${saisieCount}`;
+            const item = engine.nextSaisie(saisieFilter);
+            const container = document.getElementById("saisie-container");
+
+            container.innerHTML = `
+                <div class="question-card">
+                    <span class="question-tag">${item.tag}</span>
+                    <div class="question-prompt">${item.prompt}</div>
+                    <div class="input-row">
+                        <input type="text" class="text-input" id="saisie-input" placeholder="Ex. : in templo, ad oram, ex silvis..." autocomplete="off" spellcheck="false">
+                        <button type="button" class="btn btn-primary" id="saisie-check">Vérifier</button>
+                    </div>
+                    <div class="helper-row">
+                        <button type="button" class="btn btn-gold" id="saisie-hint-btn">💡 Indice</button>
+                    </div>
+                    <div class="hint-box" id="saisie-hint-box">${item.hint}</div>
+                    <div class="feedback-box" id="saisie-feedback"></div>
+                    <div class="next-row">
+                        <span class="kbd-hint" id="saisie-kbd" style="display:none;">Appuie sur <strong>Entrée</strong> pour l'exercice suivant</span>
+                        <button type="button" class="btn btn-primary" id="saisie-next" style="display:none;">Exercice suivant ➜</button>
+                    </div>
+                </div>
+            `;
+
+            const input = document.getElementById("saisie-input");
+            const checkBtn = document.getElementById("saisie-check");
+            const hintBtn = document.getElementById("saisie-hint-btn");
+            const hintBox = document.getElementById("saisie-hint-box");
+            const fb = document.getElementById("saisie-feedback");
+            const nextBtn = document.getElementById("saisie-next");
+            const kbd = document.getElementById("saisie-kbd");
+
+            hintBtn.addEventListener("click", () => {
+                hintBox.classList.add("visible");
+                hintBtn.disabled = true;
+                input.focus();
+            });
+
+            checkBtn.addEventListener("click", () => {
+                if (saisieAnswered) return;
+                const val = normalizeLatin(input.value);
+                if (!val) { input.focus(); return; }
+
+                saisieAnswered = true;
+                const isOk = item.accepted.some(acc => normalizeLatin(acc) === val);
+                input.disabled = true;
+                checkBtn.disabled = true;
+                hintBtn.disabled = true;
+
+                recordResult(isOk);
+                fb.className = `feedback-box visible ${isOk ? "ok" : "err"}`;
+                fb.innerHTML = `
+                    <div class="feedback-title">${isOk ? `✅ Bravo&nbsp;! C'est exact (<span class="latin">${item.expected}</span>).` : `❌ La réponse attendue était&nbsp;: <span class="latin">${item.expected}</span>.`}</div>
+                    <div>${item.explanation}</div>
+                `;
+                nextBtn.style.display = "inline-block";
+                kbd.style.display = "inline";
+            });
+
+            nextBtn.addEventListener("click", renderNextSaisie);
+            if (activeTab === "saisie") input.focus();
+        }
+
+        /* =====================================================================
+           MODE 3 : 🏛️ ATELIER VERSION (INFINI)
+           ===================================================================== */
+        let versionLevel = 1;
+        let versionCount = 0;
+        let versionAnswered = false;
+
+        function initVersionControls() {
+            const btns = document.querySelectorAll("#version-level-ctrl .seg-btn");
+            btns.forEach(btn => {
+                btn.addEventListener("click", () => {
+                    versionLevel = Number(btn.dataset.level);
+                    btns.forEach(b => b.classList.toggle("active", b === btn));
+                    renderNextVersion();
+                });
+            });
+        }
+
+        function renderNextVersion() {
+            versionCount++;
+            versionAnswered = false;
+            document.getElementById("version-counter").innerHTML = `Phrase n°&nbsp;${versionCount}`;
+            const item = engine.nextVersion(versionLevel);
+            const container = document.getElementById("version-container");
+            const vocabHTML = item.vocab.map(v => `<span class="latin">${v.mot}</span>&nbsp;: ${v.sens}`).join(" &nbsp;•&nbsp; ");
+
+            container.innerHTML = `
+                <div class="question-card">
+                    <span class="question-tag">Version Niveau ${item.level}</span>
+                    <div class="question-prompt">Traduis cette phrase latine en français&nbsp;:</div>
+                    <div class="latin-display">${item.latin}</div>
+                    <div class="input-row">
+                        <input type="text" class="text-input" id="version-input" placeholder="Écris ta traduction française ici..." autocomplete="off">
+                        <button type="button" class="btn btn-primary" id="version-check">Vérifier</button>
+                    </div>
+                    <div class="helper-row">
+                        <button type="button" class="btn btn-gold" id="version-vocab-btn">🔍 Aide vocabulaire</button>
+                    </div>
+                    <div class="hint-box" id="version-vocab-box"><strong>Vocabulaire (dans le désordre)&nbsp;:</strong> ${vocabHTML}</div>
+                    <div class="feedback-box" id="version-feedback"></div>
+                    <div class="next-row">
+                        <span class="kbd-hint" id="version-kbd" style="display:none;">Appuie sur <strong>Entrée</strong> pour la phrase suivante</span>
+                        <button type="button" class="btn btn-primary" id="version-next" style="display:none;">Phrase suivante ➜</button>
+                    </div>
+                </div>
+            `;
+
+            const input = document.getElementById("version-input");
+            const checkBtn = document.getElementById("version-check");
+            const vocabBtn = document.getElementById("version-vocab-btn");
+            const vocabBox = document.getElementById("version-vocab-box");
+            const fb = document.getElementById("version-feedback");
+            const nextBtn = document.getElementById("version-next");
+            const kbd = document.getElementById("version-kbd");
+
+            vocabBtn.addEventListener("click", () => {
+                vocabBox.classList.add("visible");
+                vocabBtn.disabled = true;
+                input.focus();
+            });
+
+            checkBtn.addEventListener("click", () => {
+                if (versionAnswered) return;
+                if (!normalizeFr(input.value)) { input.focus(); return; }
+
+                versionAnswered = true;
+                const res = engine.evaluateVersion(item, input.value);
+                input.disabled = true;
+                checkBtn.disabled = true;
+                vocabBtn.disabled = true;
+
+                recordResult(res.status === "ok");
+                const decodageHTML = renderDecodageHTML(item.tokens);
+
+                if (res.status === "ok") {
+                    fb.className = "feedback-box visible ok";
+                    fb.innerHTML = `
+                        <div class="feedback-title">✅ Optime&nbsp;! Traduction correcte.</div>
+                        <div><strong>Traduction modèle&nbsp;:</strong> ${item.reference}</div>
+                        ${decodageHTML}
+                    `;
+                } else if (res.status === "trap_in") {
+                    fb.className = "feedback-box visible warn";
+                    fb.innerHTML = `
+                        <div class="feedback-title">⚠️ Attention au piège de la préposition IN&nbsp;!</div>
+                        <div>Regarde bien le cas après <span class="latin">in</span>&nbsp;: Ablatif = localisation (où l'on est), Accusatif = direction (où l'on va).</div>
+                        <div style="margin-top:4px;"><strong>Traduction modèle&nbsp;:</strong> ${item.reference}</div>
+                        ${decodageHTML}
+                    `;
+                } else if (res.status === "inverted") {
+                    fb.className = "feedback-box visible warn";
+                    fb.innerHTML = `
+                        <div class="feedback-title">⚠️ Tu as inversé la Provenance et la Direction&nbsp;!</div>
+                        <div><span class="latin">ex + Ablatif</span> indique le point de départ (<em>hors de / depuis</em>) et <span class="latin">ad / in + Accusatif</span> la destination (<em>vers / dans</em>).</div>
+                        <div style="margin-top:4px;"><strong>Traduction modèle&nbsp;:</strong> ${item.reference}</div>
+                        ${decodageHTML}
+                    `;
+                } else if (res.status === "nuance") {
+                    fb.className = "feedback-box visible warn";
+                    fb.innerHTML = `
+                        <div class="feedback-title">⚠️ Attention à la nuance spatiale (Localisation / Direction / Provenance)&nbsp;!</div>
+                        <div><strong>Traduction modèle&nbsp;:</strong> ${item.reference}</div>
+                        ${decodageHTML}
+                    `;
+                } else if (res.status === "number") {
+                    fb.className = "feedback-box visible warn";
+                    fb.innerHTML = `
+                        <div class="feedback-title">⚠️ Attention au nombre (singulier / pluriel)&nbsp;!</div>
+                        <div>Vérifie bien la terminaison du sujet et du verbe.</div>
+                        <div style="margin-top:4px;"><strong>Traduction modèle&nbsp;:</strong> ${item.reference}</div>
+                        ${decodageHTML}
+                    `;
+                } else {
+                    fb.className = "feedback-box visible err";
+                    fb.innerHTML = `
+                        <div class="feedback-title">❌ Ce n'est pas tout à fait cela.</div>
+                        <div><strong>Traduction modèle&nbsp;:</strong> ${item.reference}</div>
+                        ${decodageHTML}
+                    `;
+                }
+
+                nextBtn.style.display = "inline-block";
+                kbd.style.display = "inline";
+            });
+
+            nextBtn.addEventListener("click", renderNextVersion);
+            if (activeTab === "version") input.focus();
+        }
+
+        /* =====================================================================
+           MODE 4 : 🏆 DÉFI 10 QUESTIONS
+           ===================================================================== */
+        const defiState = { questions: [], idx: 0, score: 0, errors: [] };
+
+        function startDefi() {
+            const list = [
+                { kind: "qcm", data: engine.nextQcm("trap_in") },
+                { kind: "qcm", data: engine.nextQcm("nuance") },
+                { kind: "qcm", data: engine.nextQcm("case") },
+                { kind: "qcm", data: engine.nextQcm("form") },
+                { kind: "saisie", data: engine.nextSaisie("prep") },
+                { kind: "saisie", data: engine.nextSaisie("theme") },
+                { kind: "saisie", data: engine.nextSaisie("all") },
+                { kind: "version", data: engine.nextVersion(1) },
+                { kind: "version", data: engine.nextVersion(2) },
+                { kind: "version", data: engine.nextVersion(pick([1, 2])) }
+            ];
+
+            defiState.questions = shuffle(list);
+            defiState.idx = 0;
+            defiState.score = 0;
+            defiState.errors = [];
+            renderDefiQuestion();
+        }
+
+        function renderDefiQuestion() {
+            const total = defiState.questions.length;
+            const container = document.getElementById("defi-container");
+
+            if (defiState.idx >= total) {
+                renderDefiSummary();
+                return;
+            }
+
+            const num = defiState.idx + 1;
+            document.getElementById("defi-progress-label").textContent = `Question ${num} / ${total}`;
+            document.getElementById("defi-progress-fill").style.width = `${((num - 1) / total) * 100}%`;
+
+            const qObj = defiState.questions[defiState.idx];
+
+            if (qObj.kind === "qcm") {
+                const item = qObj.data;
+                container.innerHTML = `
+                    <div class="question-card">
+                        <span class="question-tag">Défi • QCM (${item.tag})</span>
+                        <div class="question-prompt">${item.question}</div>
+                        <div class="options-grid">
+                            ${item.options.map((opt, i) => `<button type="button" class="option-btn" data-idx="${i}">${opt}</button>`).join("")}
+                        </div>
+                    </div>
+                `;
+                container.querySelectorAll(".option-btn").forEach((btn, i) => {
+                    btn.addEventListener("click", () => {
+                        if (i === item.answer) defiState.score++;
+                        else defiState.errors.push({
+                            question: item.question,
+                            userAnswer: item.options[i],
+                            solution: item.options[item.answer],
+                            explanation: item.explanation
+                        });
+                        defiState.idx++;
+                        renderDefiQuestion();
+                    });
+                });
+            } else if (qObj.kind === "saisie") {
+                const item = qObj.data;
+                container.innerHTML = `
+                    <div class="question-card">
+                        <span class="question-tag">Défi • Gymnastique (${item.tag})</span>
+                        <div class="question-prompt">${item.prompt}</div>
+                        <div class="input-row">
+                            <input type="text" class="text-input" id="defi-input" placeholder="Tape le groupe latin..." autocomplete="off" spellcheck="false">
+                            <button type="button" class="btn btn-primary" id="defi-submit">Valider ➜</button>
+                        </div>
+                    </div>
+                `;
+                const input = document.getElementById("defi-input");
+                document.getElementById("defi-submit").addEventListener("click", () => {
+                    const raw = input.value.trim();
+                    if (!raw) { input.focus(); return; }
+                    const val = normalizeLatin(raw);
+                    if (item.accepted.some(acc => normalizeLatin(acc) === val)) defiState.score++;
+                    else defiState.errors.push({
+                        question: item.prompt,
+                        userAnswer: raw,
+                        solution: item.expected,
+                        explanation: item.explanation
+                    });
+                    defiState.idx++;
+                    renderDefiQuestion();
+                });
+                if (activeTab === "defi") input.focus();
+            } else {
+                const item = qObj.data;
+                container.innerHTML = `
+                    <div class="question-card">
+                        <span class="question-tag">Défi • Version (Niveau ${item.level})</span>
+                        <div class="question-prompt">Traduis cette phrase en français&nbsp;:</div>
+                        <div class="latin-display">${item.latin}</div>
+                        <div class="input-row">
+                            <input type="text" class="text-input" id="defi-input" placeholder="Écris ta traduction française..." autocomplete="off">
+                            <button type="button" class="btn btn-primary" id="defi-submit">Valider ➜</button>
+                        </div>
+                    </div>
+                `;
+                const input = document.getElementById("defi-input");
+                document.getElementById("defi-submit").addEventListener("click", () => {
+                    const raw = input.value.trim();
+                    if (!raw) { input.focus(); return; }
+                    const res = engine.evaluateVersion(item, raw);
+                    if (res.status === "ok") defiState.score++;
+                    else defiState.errors.push({
+                        question: `Traduis&nbsp;: <span class="latin">${item.latin}</span>`,
+                        userAnswer: raw,
+                        solution: item.reference,
+                        explanation: res.status === "inverted"
+                            ? "Attention à ne pas inverser la provenance (ex + Abl.) et la direction (ad/in + Acc.)."
+                            : "Vérifie bien les prépositions spatiales et les terminaisons de l'Ablatif et de l'Accusatif."
+                    });
+                    defiState.idx++;
+                    renderDefiQuestion();
+                });
+                if (activeTab === "defi") input.focus();
+            }
+        }
+
+        function renderDefiSummary() {
+            const score = defiState.score;
+            document.getElementById("defi-progress-label").textContent = "Défi terminé !";
+            document.getElementById("defi-progress-fill").style.width = "100%";
+
+            let honor = "Perge ! Continue tes efforts 💪";
+            let msg = "Relis tes erreurs ci-dessous, consulte le Mémo Express puis relance un nouveau défi&nbsp;!";
+            if (score >= 9) {
+                honor = "Optime ! Maître de la Géographie Sacrée 🏆";
+                msg = "Bravo&nbsp;! Tu maîtrises parfaitement l'Ablatif, l'Accusatif de direction et le piège de IN.";
+            } else if (score >= 7) {
+                honor = "Bene ! Très bon travail ⭐";
+                msg = "Très bon résultat, encore un petit effort pour atteindre le sans-faute&nbsp;!";
+            }
+
+            const errorsHTML = defiState.errors.length === 0
+                ? `<div class="feedback-box visible ok" style="text-align:center; margin-top:14px;"><strong>Aucune erreur&nbsp;!</strong> Sans-faute absolu sur ce défi.</div>`
+                : `
+                    <div class="errors-list">
+                        <h3 class="serif" style="color:var(--primary); font-size:1.02rem;">Récapitulatif des erreurs (${defiState.errors.length})&nbsp;:</h3>
+                        ${defiState.errors.map(err => `
+                            <div class="error-recap-card">
+                                <div class="er-q">${err.question}</div>
+                                <div class="er-user">Ta réponse&nbsp;: ${err.userAnswer}</div>
+                                <div class="er-sol">Bonne réponse&nbsp;: ${err.solution}</div>
+                                <div class="er-exp">💡 ${err.explanation}</div>
+                            </div>
+                        `).join("")}
+                    </div>
+                `;
+
+            document.getElementById("defi-container").innerHTML = `
+                <div class="question-card defi-summary">
+                    <div class="score-circle">
+                        <span class="score-num">${score}</span>
+                        <span class="score-den">sur 10</span>
+                    </div>
+                    <div class="honor-title">${honor}</div>
+                    <p style="color:var(--text-muted); max-width:520px; margin:0 auto 14px auto;">${msg}</p>
+                    <button type="button" class="btn btn-primary" id="defi-restart">🔄 Nouveau Défi (10 nouvelles questions)</button>
+                    ${errorsHTML}
+                </div>
+            `;
+
+            document.getElementById("defi-restart").addEventListener("click", startDefi);
+        }
+
+        /* =====================================================================
+           NAVIGATION GLOBALE AU CLAVIER (TOUCHE ENTRÉE)
+           ===================================================================== */
+        document.addEventListener("keydown", e => {
+            if (e.key !== "Enter") return;
+
+            if (activeTab === "qcm") {
+                const nextBtn = document.getElementById("qcm-next");
+                if (nextBtn && nextBtn.style.display !== "none") {
+                    e.preventDefault();
+                    nextBtn.click();
+                }
+            } else if (activeTab === "saisie") {
+                const nextBtn = document.getElementById("saisie-next");
+                const checkBtn = document.getElementById("saisie-check");
+                if (nextBtn && nextBtn.style.display !== "none") {
+                    e.preventDefault();
+                    nextBtn.click();
+                } else if (checkBtn && !checkBtn.disabled) {
+                    e.preventDefault();
+                    checkBtn.click();
+                }
+            } else if (activeTab === "version") {
+                const nextBtn = document.getElementById("version-next");
+                const checkBtn = document.getElementById("version-check");
+                if (nextBtn && nextBtn.style.display !== "none") {
+                    e.preventDefault();
+                    nextBtn.click();
+                } else if (checkBtn && !checkBtn.disabled) {
+                    e.preventDefault();
+                    checkBtn.click();
+                }
+            } else if (activeTab === "defi") {
+                const submitBtn = document.getElementById("defi-submit");
+                if (submitBtn) {
+                    e.preventDefault();
+                    submitBtn.click();
+                }
+            }
+        });
+
+        /* =====================================================================
+           LANCEMENT
+           ===================================================================== */
+        window.addEventListener("DOMContentLoaded", () => {
+            initMemo();
+            initTabs();
+            initQcmControls();
+            initSaisieControls();
+            initVersionControls();
+            renderNextQcm();
+            renderNextSaisie();
+            renderNextVersion();
+            startDefi();
+        });
+    </script>
+</body>
+</html>

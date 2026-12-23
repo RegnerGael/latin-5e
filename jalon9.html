@@ -1,0 +1,1527 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latin 5e — Jalon 9 : Les démonstratifs (hic, ille, iste)</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style id="control-bar-theme-pack">
+/* --- Habillage Control-Bar (extrait de votre style.css) --- */
+:root {
+    --primary: #8b2626;
+    --primary-dark: #6d1c1c;
+    --primary-light: #f4ece1;
+    --gold: #c69214;
+    --gold-dark: #b08010;
+    --gold-light: #fff8eb;
+    --bg-card: #faf8f5;
+    --bg-page: #f4f1ec;
+    --border: #d1c7b7;
+    --text: #2c2c2c;
+    --text-muted: #5e5850;
+
+    /* Code couleur grammatical officiel */
+    --cas-nom: #8b2626;
+    --cas-nom-bg: #fdf6f6;
+    --cas-acc: #2b5b84;
+    --cas-acc-bg: #f0f7fc;
+    --cas-gen: #2e7d32;
+    --cas-gen-bg: #f1f8f1;
+    --cas-dat: #be185d;
+    --cas-dat-bg: #fdf2f8;
+    --cas-abl: #7e22ce;
+    --cas-abl-bg: #faf5ff;
+    --cas-verbe: #7a5c12;
+    --cas-verbe-bg: #fff8eb;
+    --cas-inv: #5e5850;
+    --cas-inv-bg: #f4ece1;
+
+    /* Feedback */
+    --ok: #2e7d32;
+    --ok-bg: #edf7ed;
+    --err: #b71c1c;
+    --err-bg: #fdecea;
+    --warn: #b26a00;
+    --warn-bg: #fff4e5;
+
+    --radius: 10px;
+    --radius-sm: 6px;
+    --shadow: 0 4px 16px rgba(44, 44, 44, 0.08);
+}
+
+.control-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 8px 12px;
+    margin-bottom: 14px;
+    font-size: 0.84rem;
+}
+
+.segmented-control {
+    display: inline-flex;
+    background: var(--primary-light);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 2px;
+    gap: 2px;
+    flex-wrap: wrap;
+}
+
+.seg-btn {
+    background: transparent;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.14s ease;
+}
+
+.seg-btn.active {
+    background: #ffffff;
+    color: var(--primary);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.streak-badge {
+    background: var(--gold-light);
+    border: 1px solid var(--gold);
+    color: #7a5c12;
+    padding: 3px 10px;
+    border-radius: 16px;
+    font-weight: 700;
+    font-size: 0.8rem;
+}
+    </style>
+</head>
+<body>
+    <div class="app-shell">
+        <!-- EN-TÊTE -->
+        <header class="app-header">
+            <div class="header-top">
+                <div class="header-title">
+                    <a href="index.html" class="btn-home" id="btn-home">← Accueil</a>
+                    <h1>Jalon 9&nbsp;: <em>Au Cœur de la Cité : Le forum romain</em></h1>
+                    <p>Maîtriser <em>hic, ille, iste</em> sur la Via Sacra et dans la Basilique</p>
+                </div>
+                <div class="header-stats">
+                    <button type="button" class="btn-memo" id="btn-toggle-memo" aria-expanded="false" aria-controls="memo-panel">
+                        📖 Mémo Express
+                    </button>
+                    <span class="stat-pill" id="session-score-pill">✅ Réussis&nbsp;: 0</span>
+                    <span class="stat-pill" id="session-streak-pill">🔥 Série&nbsp;: 0</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- MÉMO EXPRESS DÉPLIABLE -->
+        <section class="memo-panel" id="memo-panel" aria-label="Mémo Express du Jalon 9">
+                    <!-- 1. Trois cartes visuelles -->
+                    <div>
+                      <div>
+                        <h3>HIC, HAEC, HOC</h3>
+                        <div>🔴 Proximité (« ce...-ci »)</div>
+                        <p>Désigne ce qui est <strong>près de celui qui parle</strong>.</p>
+                        <p>hic vir, in hoc foro, in hac basilica</p>
+                      </div>
+                      <div>
+                        <h3>ILLE, ILLA, ILLUD</h3>
+                        <div>🔵 Éloignement (« ce...-là »)</div>
+                        <p>Désigne ce qui est <strong>loin des interlocuteurs</strong> (ou célèbre).</p>
+                        <p>ille judex, illud templum</p>
+                      </div>
+                      <div>
+                        <h3>ISTE, ISTA, ISTUD</h3>
+                        <div>🟢 Interlocuteur / Péjoratif</div>
+                        <p>Désigne « <strong>ce...-là près de toi</strong> », souvent avec une <strong>nuance péjorative ou d'opposition</strong>.</p>
+                        <p>iste homo, iste vir</p>
+                      </div>
+                    </div>
+                    <!-- 2. Encadré or : Usage oratoire & formes pièges -->
+                    <div>
+                      <h3>⚖️ Usage oratoire au Forum (Cicéron) &amp; Formes pièges</h3>
+                      <ul>
+                        <li><strong>Au tribunal (la basilique)</strong>, l'avocat oppose <strong>hic</strong> (« mon client ci-présent ») à <strong>iste</strong> (« cet adversaire-là »).</li>
+                        <li><strong>Génitif singulier en -ius</strong> (commun aux 3 genres) : hujus, illius, istius.</li>
+                        <li><strong>Datif singulier en -i</strong> (commun aux 3 genres) : huic, illi, isti.</li>
+                        <li><strong>Ablatif féminin en -ā</strong> : hac, illa, ista (ex. in hac basilica).</li>
+                        <li><strong>Neutre pluriel en -a</strong> (Nom./Acc. pl.) : haec, illa, ista (ex. haec verba).</li>
+                      </ul>
+                    </div>
+                    <!-- 3. Tableau récapitulatif complet -->
+                    <div>
+                      <h3>Tableau complet de HIC, ILLE et ISTE (Singulier &amp; Pluriel)</h3>
+                      <div>
+                        <table class="memo-table">
+                          <thead>
+                            <tr>
+                              <th>Cas</th>
+                              <th colspan="3">HIC, HAEC, HOC</th>
+                              <th colspan="3">ILLE, ILLA, ILLUD</th>
+                              <th colspan="3">ISTE, ISTA, ISTUD</th>
+                            </tr>
+                            <tr>
+                              <th>Genre</th>
+                              <th>M</th>
+                              <th>F</th>
+                              <th>N</th>
+                              <th>M</th>
+                              <th>F</th>
+                              <th>N</th>
+                              <th>M</th>
+                              <th>F</th>
+                              <th>N</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr>
+                              <td colspan="10">Singulier</td>
+                            </tr>
+                            <tr>
+                              <td>Nominatif</td>
+                              <td>hic</td>
+                              <td>haec</td>
+                              <td>hoc</td>
+                              <td>ille</td>
+                              <td>illa</td>
+                              <td>illud</td>
+                              <td>iste</td>
+                              <td>ista</td>
+                              <td>istud</td>
+                            </tr>
+                            <tr>
+                              <td>Accusatif</td>
+                              <td>hunc</td>
+                              <td>hanc</td>
+                              <td>hoc</td>
+                              <td>illum</td>
+                              <td>illam</td>
+                              <td>illud</td>
+                              <td>istum</td>
+                              <td>istam</td>
+                              <td>istud</td>
+                            </tr>
+                            <tr>
+                              <td>Génitif</td>
+                              <td colspan="3">hujus</td>
+                              <td colspan="3">illius</td>
+                              <td colspan="3">istius</td>
+                            </tr>
+                            <tr>
+                              <td>Datif</td>
+                              <td colspan="3">huic</td>
+                              <td colspan="3">illi</td>
+                              <td colspan="3">isti</td>
+                            </tr>
+                            <tr>
+                              <td>Ablatif</td>
+                              <td>hoc</td>
+                              <td>hac</td>
+                              <td>hoc</td>
+                              <td>illo</td>
+                              <td>illa</td>
+                              <td>illo</td>
+                              <td>isto</td>
+                              <td>ista</td>
+                              <td>isto</td>
+                            </tr>
+                            <tr>
+                              <td colspan="10">Pluriel</td>
+                            </tr>
+                            <tr>
+                              <td>Nominatif</td>
+                              <td>hi</td>
+                              <td>hae</td>
+                              <td>haec</td>
+                              <td>illi</td>
+                              <td>illae</td>
+                              <td>illa</td>
+                              <td>isti</td>
+                              <td>istae</td>
+                              <td>ista</td>
+                            </tr>
+                            <tr>
+                              <td>Accusatif</td>
+                              <td>hos</td>
+                              <td>has</td>
+                              <td>haec</td>
+                              <td>illos</td>
+                              <td>illas</td>
+                              <td>illa</td>
+                              <td>istos</td>
+                              <td>istas</td>
+                              <td>ista</td>
+                            </tr>
+                            <tr>
+                              <td>Génitif</td>
+                              <td>horum</td>
+                              <td>harum</td>
+                              <td>horum</td>
+                              <td>illorum</td>
+                              <td>illarum</td>
+                              <td>illorum</td>
+                              <td>istorum</td>
+                              <td>istarum</td>
+                              <td>istorum</td>
+                            </tr>
+                            <tr>
+                              <td>Datif</td>
+                              <td colspan="3">his</td>
+                              <td colspan="3">illis</td>
+                              <td colspan="3">istis</td>
+                            </tr>
+                            <tr>
+                              <td>Ablatif</td>
+                              <td colspan="3">his</td>
+                              <td colspan="3">illis</td>
+                              <td colspan="3">istis</td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                    <!-- 4. Lexique officiel -->
+                    <div>
+                      <h3>Lexique officiel du Jalon 9 (Le Forum Romain)</h3>
+                      <div class="lexique-scroll"><div id="memo-lexique" class="lexique-list"></div></div>
+                    </div>
+                  <div class="memo-note" aria-label="Légende du code couleur grammatical">
+            <strong>Code couleur du décodage&nbsp;:</strong>
+            Nominatif (Sujet/Attr.) • Accusatif (COD/Lieu) • Génitif (CDN) • Datif (COI) • Ablatif / Locatif (CC) • Verbe • Mot outil
+            </div>
+        </section>
+
+        <!-- NAVIGATION PAR 4 ONGLETS -->
+        <nav class="tabs-nav" role="tablist" aria-label="Modes d'entraînement">
+            <button type="button" class="tab-btn active" id="tab-qcm" data-mode="qcm" role="tab" aria-selected="true" aria-controls="panel-qcm">
+                <span>1. QCM Guidé</span>
+            </button>
+            <button type="button" class="tab-btn" id="tab-saisie" data-mode="saisie" role="tab" aria-selected="false" aria-controls="panel-saisie">
+                <span>2. Gymnastique</span>
+            </button>
+            <button type="button" class="tab-btn" id="tab-version" data-mode="version" role="tab" aria-selected="false" aria-controls="panel-version">
+                <span>3. Atelier Version</span>
+            </button>
+            <button type="button" class="tab-btn" id="tab-defi" data-mode="defi" role="tab" aria-selected="false" aria-controls="panel-defi">
+                <span>4. Défi 10 Questions</span>
+            </button>
+        </nav>
+
+        <!-- ZONE PRINCIPALE -->
+        <main class="app-main">
+            <!-- 🎯 QCM GUIDÉ 5 FILTRES • INFINI -->
+
+            <section id="panel-qcm" class="mode-panel active" role="tabpanel" aria-labelledby="tab-qcm">
+
+                <div>
+                  <div class="control-bar">
+                    <strong>Filtre :</strong>
+                    <div id="qcm-filter-ctrl" class="segmented-control">
+                      <button type="button" data-filter="all" class="seg-btn">Tout</button>
+                      <button type="button" data-filter="nuance" class="seg-btn">Valeur &amp; Nuance</button>
+                      <button type="button" data-filter="accord" class="seg-btn">Genre &amp; Accord</button>
+                      <button type="button" data-filter="oratoire" class="seg-btn">Usage oratoire</button>
+                      <button type="button" data-filter="lexique" class="seg-btn">Lexique du Forum</button>
+                    </div>
+                  </div>
+                  <span id="qcm-counter">Question n° 1</span>
+                </div>
+                <div id="qcm-container"></div>
+
+            </section>
+
+            <!-- ✍️ GYMNASTIQUE DES FORMES ACCORDS & MINI-THÈME -->
+
+            <section id="panel-saisie" class="mode-panel" role="tabpanel" aria-labelledby="tab-saisie">
+
+                <div>
+                  <div>
+                    <strong>Sous-mode :</strong>
+                    <div id="saisie-filter-ctrl" class="control-bar">
+                      <div class="segmented-control"><button type="button" data-filter="accord" class="seg-btn">Accorder le démonstratif</button>
+                      <button type="button" data-filter="theme" class="seg-btn">Mini-thème démonstratif</button></div>
+                    </div>
+                  </div>
+                  <span id="saisie-counter">Exercice n° 1</span>
+                </div>
+                <div id="saisie-container"></div>
+
+            </section>
+
+            <!-- 🏛️ ATELIER VERSION VIA SACRA & BASILIQUE -->
+
+            <section id="panel-version" class="mode-panel" role="tabpanel" aria-labelledby="tab-version">
+
+                <div>
+                  <div>
+                    <strong>Niveau :</strong>
+                    <div id="version-level-ctrl" class="control-bar">
+                      <div class="segmented-control"><button type="button" data-level="1" class="seg-btn">Niveau 1 : Promenade sur la Via Sacra</button>
+                      <button type="button" data-level="2" class="seg-btn">Niveau 2 : Débat dans la Basilique</button></div>
+                    </div>
+                  </div>
+                  <span id="version-counter">Phrase n° 1</span>
+                </div>
+                <div id="version-container"></div>
+
+            </section>
+
+            <!-- 🏆 DÉFI 10 QUESTIONS MIXTE • NOTÉ /10 -->
+
+            <section id="panel-defi" class="mode-panel" role="tabpanel" aria-labelledby="tab-defi">
+
+                <div class="control-bar"><strong>Défi 10 questions :</strong> Mix QCM &amp; saisies rapides <span id="defi-progress-label" class="streak-badge">Question 1 / 10</span></div>
+                <div>
+                  <div id="defi-progress-fill"></div>
+                </div>
+                <div id="defi-container"></div>
+
+            </section>
+        </main>
+    </div>
+
+    <script>
+        /* =====================================================================
+           1. DONNÉES PÉDAGOGIQUES OFFICIELLES — JALON_DATA
+           ===================================================================== */
+        const JALON_DATA = {
+            id: 9,
+            titre: "Jalon 9 — Au Cœur de la Cité : Le Forum Romain & Les Démonstratifs",
+
+            cases: {
+                nom_sg: "Nom. sg.",
+                acc_sg: "Acc. sg.",
+                gen_sg: "Gén. sg.",
+                dat_sg: "Dat. sg.",
+                abl_sg: "Abl. sg.",
+                nom_pl: "Nom. pl.",
+                acc_pl: "Acc. pl.",
+                gen_pl: "Gén. pl.",
+                dat_pl: "Dat. pl.",
+                abl_pl: "Abl. pl."
+            },
+
+            demonstratives: {
+                hic: {
+                    cite: "hic, haec, hoc",
+                    nuance: "Proximité (« ce...-ci », près de celui qui parle)",
+                    badge: "🔴 HIC • Proximité (« ce...-ci »)",
+                    cls: "hic",
+                    forms: {
+                        m: { nom_sg: "hic", acc_sg: "hunc", gen_sg: "hujus", dat_sg: "huic", abl_sg: "hoc", nom_pl: "hi", acc_pl: "hos", gen_pl: "horum", dat_pl: "his", abl_pl: "his" },
+                        f: { nom_sg: "haec", acc_sg: "hanc", gen_sg: "hujus", dat_sg: "huic", abl_sg: "hac", nom_pl: "hae", acc_pl: "has", gen_pl: "harum", dat_pl: "his", abl_pl: "his" },
+                        n: { nom_sg: "hoc", acc_sg: "hoc", gen_sg: "hujus", dat_sg: "huic", abl_sg: "hoc", nom_pl: "haec", acc_pl: "haec", gen_pl: "horum", dat_pl: "his", abl_pl: "his" }
+                    }
+                },
+                ille: {
+                    cite: "ille, illa, illud",
+                    nuance: "Éloignement (« ce...-là », loin des interlocuteurs)",
+                    badge: "🔵 ILLE • Éloignement (« ce...-là »)",
+                    cls: "ille",
+                    forms: {
+                        m: { nom_sg: "ille", acc_sg: "illum", gen_sg: "illius", dat_sg: "illi", abl_sg: "illo", nom_pl: "illi", acc_pl: "illos", gen_pl: "illorum", dat_pl: "illis", abl_pl: "illis" },
+                        f: { nom_sg: "illa", acc_sg: "illam", gen_sg: "illius", dat_sg: "illi", abl_sg: "illa", nom_pl: "illae", acc_pl: "illas", gen_pl: "illarum", dat_pl: "illis", abl_pl: "illis" },
+                        n: { nom_sg: "illud", acc_sg: "illud", gen_sg: "illius", dat_sg: "illi", abl_sg: "illo", nom_pl: "illa", acc_pl: "illa", gen_pl: "illorum", dat_pl: "illis", abl_pl: "illis" }
+                    }
+                },
+                iste: {
+                    cite: "iste, ista, istud",
+                    nuance: "Interlocuteur / Nuance péjorative ou d'opposition (« ce...-là près de toi »)",
+                    badge: "🟢 ISTE • Interlocuteur / Péjoratif",
+                    cls: "iste",
+                    forms: {
+                        m: { nom_sg: "iste", acc_sg: "istum", gen_sg: "istius", dat_sg: "isti", abl_sg: "isto", nom_pl: "isti", acc_pl: "istos", gen_pl: "istorum", dat_pl: "istis", abl_pl: "istis" },
+                        f: { nom_sg: "ista", acc_sg: "istam", gen_sg: "istius", dat_sg: "isti", abl_sg: "ista", nom_pl: "istae", acc_pl: "istas", gen_pl: "istarum", dat_pl: "istis", abl_pl: "istis" },
+                        n: { nom_sg: "istud", acc_sg: "istud", gen_sg: "istius", dat_sg: "isti", abl_sg: "isto", nom_pl: "ista", acc_pl: "ista", gen_pl: "istorum", dat_pl: "istis", abl_pl: "istis" }
+                    }
+                }
+            },
+
+            nouns: {
+                forum:    { cite: "forum, i (n.)", gender: "n", gFr: "neutre", sens: "le forum", forms: { nom_sg: "forum", acc_sg: "forum", abl_sg: "foro", nom_pl: "fora", acc_pl: "fora" } },
+                curia:    { cite: "curia, ae (f.)", gender: "f", gFr: "féminin", sens: "la curie / le Sénat", forms: { nom_sg: "curia", acc_sg: "curiam", abl_sg: "curia", nom_pl: "curiae", acc_pl: "curias" } },
+                basilica: { cite: "basilica, ae (f.)", gender: "f", gFr: "féminin", sens: "la basilique / le tribunal", forms: { nom_sg: "basilica", acc_sg: "basilicam", abl_sg: "basilica", nom_pl: "basilicae", acc_pl: "basilicas" } },
+                civis:    { cite: "civis, is (m./f.)", gender: "m", gFr: "masculin", sens: "le citoyen", forms: { nom_sg: "civis", acc_sg: "civem", abl_sg: "cive", nom_pl: "cives", acc_pl: "cives" } },
+                lex:      { cite: "lex, legis (f.)", gender: "f", gFr: "féminin", sens: "la loi", forms: { nom_sg: "lex", acc_sg: "legem", abl_sg: "lege", nom_pl: "leges", acc_pl: "leges" } },
+                statua:   { cite: "statua, ae (f.)", gender: "f", gFr: "féminin", sens: "la statue", forms: { nom_sg: "statua", acc_sg: "statuam", abl_sg: "statua", nom_pl: "statuae", acc_pl: "statuas" } },
+                orator:   { cite: "orator, oris (m.)", gender: "m", gFr: "masculin", sens: "l'orateur / l'avocat", forms: { nom_sg: "orator", acc_sg: "oratorem", abl_sg: "oratore", nom_pl: "oratores", acc_pl: "oratores" } },
+                verbum:   { cite: "verbum, i (n.)", gender: "n", gFr: "neutre", sens: "le mot / la parole", forms: { nom_sg: "verbum", acc_sg: "verbum", abl_sg: "verbo", nom_pl: "verba", acc_pl: "verba" } },
+                causa:    { cite: "causa, ae (f.)", gender: "f", gFr: "féminin", sens: "la cause / le procès", forms: { nom_sg: "causa", acc_sg: "causam", abl_sg: "causa", nom_pl: "causae", acc_pl: "causas" } },
+                judex:    { cite: "judex, icis (m.)", gender: "m", gFr: "masculin", sens: "le juge", forms: { nom_sg: "judex", acc_sg: "judicem", abl_sg: "judice", nom_pl: "judices", acc_pl: "judices" } },
+                templum:  { cite: "templum, i (n.)", gender: "n", gFr: "neutre", sens: "le temple", forms: { nom_sg: "templum", acc_sg: "templum", abl_sg: "templo", nom_pl: "templa", acc_pl: "templa" } },
+                vir:      { cite: "vir, i (m.)", gender: "m", gFr: "masculin", sens: "l'homme", forms: { nom_sg: "vir", acc_sg: "virum", abl_sg: "viro", nom_pl: "viri", acc_pl: "viros" } },
+                homo:     { cite: "homo, inis (m.)", gender: "m", gFr: "masculin", sens: "l'homme", forms: { nom_sg: "homo", acc_sg: "hominem", abl_sg: "homine", nom_pl: "homines", acc_pl: "homines" } }
+            },
+
+            verbs: [
+                { cite: "vincere", sens: "vaincre / l'emporter" },
+                { cite: "spectare", sens: "regarder / observer" },
+                { cite: "mutare", sens: "changer / modifier" },
+                { cite: "dicere", sens: "dire / plaider" },
+                { cite: "audire", sens: "entendre / écouter" },
+                { cite: "optare", sens: "souhaiter" },
+                { cite: "videre", sens: "voir" }
+            ],
+
+            oratoryQcm: [
+                {
+                    uid: "ora:client",
+                    demo: "hic",
+                    question: "Dans la basilique (le tribunal), quel démonstratif l'avocat emploie-t-il pour désigner son client assis près de lui&nbsp;?",
+                    correct: "hic (« mon client ci-présent »)",
+                    explanation: "Au tribunal, l'orateur emploie <strong><span class=\"latin\">hic</span></strong> pour désigner son client proche de lui."
+                },
+                {
+                    uid: "ora:adversaire",
+                    demo: "iste",
+                    question: "Pour désigner son adversaire au procès avec une nuance critique ou péjorative, quel démonstratif Cicéron choisit-il&nbsp;?",
+                    correct: "iste (« cet adversaire-là »)",
+                    explanation: "<strong><span class=\"latin\">iste</span></strong> s'emploie au tribunal pour désigner l'adversaire avec mépris ou opposition."
+                },
+                {
+                    uid: "ora:juge_loin",
+                    demo: "ille",
+                    question: "Depuis la Via Sacra, un citoyen montre un juge ou un temple situé loin au bout du Forum. Quel démonstratif utilise-t-il&nbsp;?",
+                    correct: "ille / illud (éloignement)",
+                    explanation: "<strong><span class=\"latin\">ille, illa, illud</span></strong> désigne ce qui est éloigné des interlocuteurs."
+                },
+                {
+                    uid: "ora:basilica",
+                    demo: "hic",
+                    question: "Cicéron s'écrie&nbsp;: «&nbsp;Dans cette basilique-ci où nous plaidons&nbsp;!&nbsp;». Quelle forme latine correspond&nbsp;?",
+                    correct: "in hac basilica (hic, Abl. fém. sg.)",
+                    explanation: "Proximité = <span class=\"latin\">hic</span>&nbsp;; après <span class=\"latin\">in</span> (localisation), l'ablatif féminin singulier est <strong><span class=\"latin\">hac</span></strong>."
+                },
+                {
+                    uid: "ora:verba",
+                    demo: "hic",
+                    question: "Un orateur commente ses propres paroles&nbsp;: «&nbsp;Ces paroles-ci&nbsp;». Quelle est la forme neutre plurielle exacte&nbsp;?",
+                    correct: "haec verba (neutre pluriel en -a)",
+                    explanation: "Piège du neutre pluriel&nbsp;: <span class=\"latin\">verbum</span> donne <span class=\"latin\">verba</span> et <span class=\"latin\">hic</span> donne <strong><span class=\"latin\">haec</span></strong>."
+                }
+            ],
+
+            themeItems: [
+                { uid: "th:hic_vir", fr: "cet homme-ci (Nom.)", expected: "hic vir", accepted: ["hic vir", "hic homo", "vir hic", "homo hic"], hint: "Proximité (hic) + Nominatif masculin singulier (vir ou homo).", exp: "« Cet homme-ci » au Nominatif se traduit par <span class=\"latin\">hic vir</span> ou <span class=\"latin\">hic homo</span>." },
+                { uid: "th:illud_templum", fr: "ce temple là-bas (Acc.)", expected: "illud templum", accepted: ["illud templum", "templum illud"], hint: "Éloignement (ille) + Accusatif neutre singulier (templum).", exp: "Au neutre singulier (Nom. et Acc.), <span class=\"latin\">ille</span> donne <span class=\"latin\">illud</span> ➜ <span class=\"latin\">illud templum</span>." },
+                { uid: "th:in_hac_basilica", fr: "dans cette basilique-ci", expected: "in hac basilica", accepted: ["in hac basilica", "in basilica hac"], hint: "in + Ablatif féminin singulier de hic (hac) et basilica.", exp: "L'ablatif féminin singulier de <span class=\"latin\">hic</span> est <span class=\"latin\">hac</span> ➜ <span class=\"latin\">in hac basilica</span>." },
+                { uid: "th:iste_homo", fr: "cet homme-là / cet adversaire (Nom., péjoratif)", expected: "iste homo", accepted: ["iste homo", "iste vir", "homo iste", "vir iste"], hint: "Nuance péjorative (iste) + Nominatif masculin singulier (homo ou vir).", exp: "« Cet homme-là » (péjoratif) se traduit par <span class=\"latin\">iste homo</span> ou <span class=\"latin\">iste vir</span>." },
+                { uid: "th:in_hoc_foro", fr: "sur ce forum-ci / dans ce forum-ci", expected: "in hoc foro", accepted: ["in hoc foro", "in foro hoc"], hint: "in + Ablatif neutre singulier de hic (hoc) et forum (foro).", exp: "L'ablatif neutre singulier de <span class=\"latin\">hic</span> est <span class=\"latin\">hoc</span> ➜ <span class=\"latin\">in hoc foro</span>." },
+                { uid: "th:ille_judex", fr: "ce juge-là (Nom.)", expected: "ille judex", accepted: ["ille judex", "judex ille"], hint: "Éloignement (ille) + Nominatif masculin singulier (judex).", exp: "Au Nominatif masculin singulier, on obtient <span class=\"latin\">ille judex</span>." },
+                { uid: "th:hanc_legem", fr: "cette loi-ci (Acc.)", expected: "hanc legem", accepted: ["hanc legem", "legem hanc"], hint: "Proximité (hic) + Accusatif féminin singulier (hanc + legem).", exp: "L'accusatif féminin singulier de <span class=\"latin\">hic</span> est <span class=\"latin\">hanc</span> ➜ <span class=\"latin\">hanc legem</span>." },
+                { uid: "th:haec_verba", fr: "ces paroles-ci (Nom./Acc. pl.)", expected: "haec verba", accepted: ["haec verba", "verba haec"], hint: "Proximité (hic) + Neutre pluriel en -a (haec + verba).", exp: "Au neutre pluriel, <span class=\"latin\">hic</span> donne <span class=\"latin\">haec</span> ➜ <span class=\"latin\">haec verba</span>." },
+                { uid: "th:istum_oratorem", fr: "cet orateur-là (Acc., péjoratif)", expected: "istum oratorem", accepted: ["istum oratorem", "oratorem istum"], hint: "Opposition (iste) + Accusatif masculin singulier (istum + oratorem).", exp: "À l'accusatif masculin singulier, <span class=\"latin\">iste</span> donne <span class=\"latin\">istum</span> ➜ <span class=\"latin\">istum oratorem</span>." },
+                { uid: "th:illam_statuam", fr: "cette statue-là (Acc.)", expected: "illam statuam", accepted: ["illam statuam", "statuam illam"], hint: "Éloignement (ille) + Accusatif féminin singulier (illam + statuam).", exp: "À l'accusatif féminin singulier, on obtient <span class=\"latin\">illam statuam</span>." }
+            ],
+
+            /* Phrases d'Atelier Version : Niveau 1 & Niveau 2 */
+            versionsL1: [
+                {
+                    uid: "v1:in_hoc_foro",
+                    latin: "In hoc foro multi cives sunt.",
+                    reference: "Sur ce forum-ci, il y a de nombreux citoyens. (ou : De nombreux citoyens sont dans ce forum-ci.)",
+                    tokens: [
+                        { word: "In hoc foro", role: "CC Lieu (in + Abl. n. sg., proximité)", type: "lieu" },
+                        { word: "multi cives", role: "Sujet (Nom. m. pl.)", type: "sujet" },
+                        { word: "sunt.", role: "Verbe (3e pl.)", type: "verbe" }
+                    ],
+                    vocab: ["forum, i : le forum", "multi : nombreux", "civis, is : le citoyen", "sunt : sont / il y a"],
+                    check: (n) => {
+                        const hasLieu = /(dans|sur) ce forum/.test(n);
+                        const hasSuj = /(nombreux|beaucoup de) citoyens/.test(n);
+                        const hasV = /(sont|il y a|se trouvent)/.test(n);
+                        if (hasLieu && hasSuj && hasV) return "ok";
+                        if (!hasLieu && /forum/.test(n)) return "missing_in";
+                        return "err";
+                    }
+                },
+                {
+                    uid: "v1:illud_templum",
+                    latin: "Illud templum pulchrum spectamus.",
+                    reference: "Nous regardons ce beau temple-là.",
+                    tokens: [
+                        { word: "Illud", role: "Démonstratif (éloignement, Acc. n. sg.)", type: "demo" },
+                        { word: "templum pulchrum", role: "COD (Acc. n. sg.)", type: "cod" },
+                        { word: "spectamus.", role: "Verbe (1re pl.)", type: "verbe" }
+                    ],
+                    vocab: ["illud : ce...-là", "templum, i : le temple", "pulchrum : beau", "spectare : regarder, observer"],
+                    check: (n) => {
+                        const hasV = /nous (regardons|observons|contemplons)/.test(n);
+                        const hasObj = /(ce beau temple|ce temple beau|ce joli temple|ce magnifique temple)/.test(n);
+                        if (hasV && hasObj && !/\bci\b/.test(n)) return "ok";
+                        if (hasV && hasObj && /\bci\b/.test(n)) return "wrong_demo";
+                        return "err";
+                    }
+                },
+                {
+                    uid: "v1:iste_vir_curia",
+                    latin: "Iste vir in curia legem dicit.",
+                    reference: "Cet homme-là dit la loi dans la curie.",
+                    tokens: [
+                        { word: "Iste vir", role: "Sujet (iste péjoratif + Nom. m. sg.)", type: "sujet" },
+                        { word: "in curia", role: "CC Lieu (in + Abl. f. sg.)", type: "lieu" },
+                        { word: "legem", role: "COD (Acc. f. sg.)", type: "cod" },
+                        { word: "dicit.", role: "Verbe (3e sg.)", type: "verbe" }
+                    ],
+                    vocab: ["iste : ce...-là (péjoratif)", "vir, i : l'homme", "curia, ae : la curie, le Sénat", "lex, legis : la loi", "dicere : dire, plaider"],
+                    check: (n) => {
+                        const hasS = /cet homme/.test(n);
+                        const hasL = /(dans|a) (la curie|le senat)/.test(n) || /au senat/.test(n);
+                        const hasO = /(la loi|une loi)/.test(n);
+                        const hasV = /(dit|plaide|prononce)/.test(n);
+                        if (hasS && hasL && hasO && hasV && !/cet homme ci/.test(n)) return "ok";
+                        if (hasS && hasO && hasV && !hasL) return "missing_in";
+                        if (hasS && hasL && hasO && hasV && /cet homme ci/.test(n)) return "wrong_demo";
+                        return "err";
+                    }
+                },
+                {
+                    uid: "v1:hic_civis_statuam",
+                    latin: "Hic civis illam statuam videt.",
+                    reference: "Ce citoyen-ci voit cette statue-là.",
+                    tokens: [
+                        { word: "Hic civis", role: "Sujet (hic proximité + Nom. m. sg.)", type: "sujet" },
+                        { word: "illam statuam", role: "COD (ille éloignement + Acc. f. sg.)", type: "cod" },
+                        { word: "videt.", role: "Verbe (3e sg.)", type: "verbe" }
+                    ],
+                    vocab: ["hic : ce...-ci", "civis, is : le citoyen", "illam : cette...-là", "statua, ae : la statue", "videre : voir"],
+                    check: (n) => {
+                        if (/cette statue.*voit.*ce citoyen/.test(n)) return "swapped";
+                        if (/ce citoyen.*voit.*cette statue/.test(n)) {
+                            if (/ce citoyen la/.test(n) || /cette statue ci/.test(n)) return "wrong_demo";
+                            return "ok";
+                        }
+                        return "err";
+                    }
+                },
+                {
+                    uid: "v1:hi_cives_orant",
+                    latin: "Hi cives oratorem audiunt.",
+                    reference: "Ces citoyens-ci écoutent l'orateur.",
+                    tokens: [
+                        { word: "Hi cives", role: "Sujet (hic proximité + Nom. m. pl.)", type: "sujet" },
+                        { word: "oratorem", role: "COD (Acc. m. sg.)", type: "cod" },
+                        { word: "audiunt.", role: "Verbe (3e pl.)", type: "verbe" }
+                    ],
+                    vocab: ["hi : ces...-ci", "civis, is : le citoyen", "orator, oris : l'orateur, l'avocat", "audire : écouter, entendre"],
+                    check: (n) => {
+                        if (/(l'orateur|l'avocat).*(ecoutent|entendent).*ces citoyens/.test(n)) return "swapped";
+                        if (/ces citoyens.*(ecoutent|entendent).*(l'orateur|l'avocat|un orateur|un avocat)/.test(n)) {
+                            if (/ces citoyens la/.test(n)) return "wrong_demo";
+                            return "ok";
+                        }
+                        return "err";
+                    }
+                }
+            ],
+
+            versionsL2: [
+                {
+                    uid: "v2:hic_orator_ille_judex",
+                    latin: "Hic orator causam dicit, ille judex eum audit.",
+                    reference: "Cet orateur-ci plaide la cause, ce juge-là l'écoute.",
+                    tokens: [
+                        { word: "Hic orator", role: "Sujet (proximité)", type: "sujet" },
+                        { word: "causam", role: "COD (Acc. f. sg.)", type: "cod" },
+                        { word: "dicit,", role: "Verbe (3e sg.)", type: "verbe" },
+                        { word: "ille judex", role: "Sujet (éloignement)", type: "sujet" },
+                        { word: "eum", role: "COD (pronom : le)", type: "cod" },
+                        { word: "audit.", role: "Verbe (3e sg.)", type: "verbe" }
+                    ],
+                    vocab: ["orator : l'orateur, l'avocat", "causa : la cause, le procès, l'affaire", "dicere : plaider, dire", "judex : le juge", "audire : écouter, entendre"],
+                    check: (n) => {
+                        const p1 = /(cet orateur|cet avocat).*(plaide|dit).*(cause|proces|affaire)/.test(n);
+                        const p2 = /ce juge.*(l'ecoute|l'entend|ecoute|entend)/.test(n);
+                        if (p1 && p2) {
+                            if (/(cet orateur la|cet avocat la|ce juge ci)/.test(n)) return "wrong_demo";
+                            return "ok";
+                        }
+                        return "err";
+                    }
+                },
+                {
+                    uid: "v2:in_hac_basilica",
+                    latin: "In hac basilica oratores verbis vincunt.",
+                    reference: "Dans cette basilique-ci, les orateurs l'emportent par leurs paroles.",
+                    tokens: [
+                        { word: "In hac basilica", role: "CC Lieu (in + Abl. f. sg., proximité)", type: "lieu" },
+                        { word: "oratores", role: "Sujet (Nom. m. pl.)", type: "sujet" },
+                        { word: "verbis", role: "CC Moyen (Abl. n. pl.)", type: "demo" },
+                        { word: "vincunt.", role: "Verbe (3e pl.)", type: "verbe" }
+                    ],
+                    vocab: ["basilica : la basilique, le tribunal", "orator : l'orateur, l'avocat", "verbum : le mot, la parole", "vincere : vaincre, l'emporter"],
+                    check: (n) => {
+                        const hasL = /dans (cette basilique|ce tribunal)/.test(n);
+                        const hasS = /(les orateurs|les avocats|des orateurs|des avocats)/.test(n);
+                        const hasM = /(paroles|mots)/.test(n);
+                        const hasV = /(vainquent|l'emportent|gagnent)/.test(n);
+                        if (hasL && hasS && hasM && hasV) {
+                            if (/cette basilique la|ce tribunal la/.test(n)) return "wrong_demo";
+                            return "ok";
+                        }
+                        if (hasS && hasM && hasV && !hasL) return "missing_in";
+                        return "err";
+                    }
+                },
+                {
+                    uid: "v2:iste_homo_mutare",
+                    latin: "Iste homo legem mutare optat.",
+                    reference: "Cet homme-là souhaite changer la loi.",
+                    tokens: [
+                        { word: "Iste homo", role: "Sujet (iste péjoratif + Nom. m. sg.)", type: "sujet" },
+                        { word: "legem", role: "COD (Acc. f. sg.)", type: "cod" },
+                        { word: "mutare", role: "Infinitif (COD)", type: "verbe" },
+                        { word: "optat.", role: "Verbe (3e sg.)", type: "verbe" }
+                    ],
+                    vocab: ["iste : ce...-là (péjoratif)", "homo, inis : l'homme", "lex, legis : la loi", "mutare : changer, modifier", "optare : souhaiter"],
+                    check: (n) => {
+                        const hasS = /cet homme/.test(n);
+                        const hasV = /(souhaite|veut|desire).*(changer|modifier)/.test(n);
+                        const hasO = /(la loi|une loi)/.test(n);
+                        if (hasS && hasV && hasO) {
+                            if (/cet homme ci/.test(n)) return "wrong_demo";
+                            return "ok";
+                        }
+                        return "err";
+                    }
+                },
+                {
+                    uid: "v2:haec_verba_judex",
+                    latin: "Ille judex haec verba in basilica audit.",
+                    reference: "Ce juge-là écoute ces paroles-ci dans la basilique.",
+                    tokens: [
+                        { word: "Ille judex", role: "Sujet (éloignement)", type: "sujet" },
+                        { word: "haec verba", role: "COD (Neutre pl. en -a, proximité)", type: "cod" },
+                        { word: "in basilica", role: "CC Lieu (in + Abl. f. sg.)", type: "lieu" },
+                        { word: "audit.", role: "Verbe (3e sg.)", type: "verbe" }
+                    ],
+                    vocab: ["judex : le juge", "haec verba : ces paroles-ci, ces mots-ci", "basilica : la basilique, le tribunal", "audire : écouter, entendre"],
+                    check: (n) => {
+                        const hasS = /ce juge/.test(n);
+                        const hasO = /(ces paroles|ces mots)/.test(n);
+                        const hasL = /dans (la basilique|le tribunal)/.test(n);
+                        const hasV = /(ecoute|entend)/.test(n);
+                        if (hasS && hasO && hasL && hasV) {
+                            if (/ce juge ci|ces paroles la|ces mots la/.test(n)) return "wrong_demo";
+                            return "ok";
+                        }
+                        if (hasS && hasO && hasV && !hasL) return "missing_in";
+                        return "err";
+                    }
+                }
+            ]
+        };
+
+        /* =====================================================================
+           2. UTILITAIRES DE NORMALISATION & TIRAGE
+           ===================================================================== */
+        function randInt(max) { return Math.floor(Math.random() * max); }
+        function pick(arr) { return arr[randInt(arr.length)]; }
+        function shuffle(arr) {
+            const copy = arr.slice();
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = randInt(i + 1);
+                const tmp = copy[i];
+                copy[i] = copy[j];
+                copy[j] = tmp;
+            }
+            return copy;
+        }
+        function normalizeFr(str) {
+            return String(str || "")
+                .toLowerCase()
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .replace(/[’`]/g, "'")
+                .replace(/[-.,!?;:«»"()]/g, " ")
+                .replace(/\s+/g, " ")
+                .trim();
+        }
+        function normalizeLatin(str) {
+            return String(str || "")
+                .toLowerCase()
+                .replace(/[.,!?;:\s]+/g, " ")
+                .trim();
+        }
+
+        /* =====================================================================
+           3. MOTEUR PROCÉDURAL INFINI — ProceduralEngine (FILE DE 12 TIRAGES)
+           ===================================================================== */
+        const ProceduralEngine = {
+            historySize: 12,
+            history: { qcm: [], saisie: [], version: [] },
+
+            remember(bucket, uid) {
+                const list = this.history[bucket];
+                list.push(uid);
+                if (list.length > this.historySize) list.shift();
+            },
+
+            generateUnique(bucket, generatorFn) {
+                let candidate = null;
+                for (let i = 0; i < 35; i++) {
+                    candidate = generatorFn();
+                    if (!this.history[bucket].includes(candidate.uid)) {
+                        this.remember(bucket, candidate.uid);
+                        return candidate;
+                    }
+                }
+                this.remember(bucket, candidate.uid);
+                return candidate;
+            },
+
+            nextQcm(filter) {
+                return this.generateUnique("qcm", () => {
+                    const types = filter === "all" ? ["nuance", "accord", "oratoire", "lexique"] : [filter];
+                    const type = pick(types);
+
+                    if (type === "nuance") {
+                        const demoKey = pick(["hic", "ille", "iste"]);
+                        const demo = JALON_DATA.demonstratives[demoKey];
+                        const nk = pick(Object.keys(JALON_DATA.nouns));
+                        const noun = JALON_DATA.nouns[nk];
+                        const slot = pick(["nom_sg", "acc_sg", "abl_sg", "nom_pl"]);
+                        const dForm = demo.forms[noun.gender][slot];
+                        const nForm = noun.forms[slot];
+                        const expr = slot === "abl_sg" ? `in ${dForm} ${nForm}` : `${dForm} ${nForm}`;
+
+                        const correct = demo.nuance;
+                        const options = shuffle([
+                            JALON_DATA.demonstratives.hic.nuance,
+                            JALON_DATA.demonstratives.ille.nuance,
+                            JALON_DATA.demonstratives.iste.nuance,
+                            "Possession (« mon / ton / son »)"
+                        ]);
+
+                        return {
+                            uid: `qcm:nua:${demoKey}:${nk}:${slot}`,
+                            tag: "Valeur & Nuance",
+                            badgeClass: demo.cls,
+                            badgeText: demo.badge,
+                            question: `Quelle nuance exprime le démonstratif dans <span class="latin u-word">${expr}</span>&nbsp;?`,
+                            options,
+                            answer: options.indexOf(correct),
+                            explanation: `<span class="latin">${dForm}</span> appartient à <strong><span class="latin">${demo.cite}</span></strong> ➜ ${demo.nuance}.`
+                        };
+                    }
+
+                    if (type === "accord") {
+                        const demoKey = pick(["hic", "ille", "iste"]);
+                        const demo = JALON_DATA.demonstratives[demoKey];
+                        const nk = pick(Object.keys(JALON_DATA.nouns));
+                        const noun = JALON_DATA.nouns[nk];
+                        const slot = pick(["nom_sg", "acc_sg", "abl_sg", "nom_pl", "acc_pl"]);
+                        const correct = demo.forms[noun.gender][slot];
+                        const nForm = noun.forms[slot];
+                        const blank = slot === "abl_sg" ? `in ___ ${nForm}` : `___ ${nForm}`;
+
+                        const wrongSet = new Set();
+                        ["m", "f", "n"].forEach(g => {
+                            ["nom_sg", "acc_sg", "abl_sg", "nom_pl", "acc_pl"].forEach(s => {
+                                const f = demo.forms[g][s];
+                                if (f !== correct) wrongSet.add(f);
+                            });
+                        });
+                        const options = shuffle([correct, ...shuffle(Array.from(wrongSet)).slice(0, 3)]);
+
+                        return {
+                            uid: `qcm:acc:${demoKey}:${nk}:${slot}`,
+                            tag: "Genre & Accord",
+                            badgeClass: demo.cls,
+                            badgeText: `${demo.badge} • ${JALON_DATA.cases[slot]}`,
+                            question: `Choisis la bonne forme de <span class="latin">${demo.cite}</span> devant <span class="latin">${nForm}</span> (<span class="latin">${noun.cite}</span>, <strong>${JALON_DATA.cases[slot]}</strong>)&nbsp;: <span class="latin">${blank}</span>`,
+                            options,
+                            answer: options.indexOf(correct),
+                            explanation: `<span class="latin">${noun.cite}</span> est <strong>${noun.gFr}</strong>. Au <strong>${JALON_DATA.cases[slot]}</strong>, <span class="latin">${demoKey}</span> donne <strong><span class="latin">${correct}</span></strong>.`
+                        };
+                    }
+
+                    if (type === "oratoire") {
+                        const sc = pick(JALON_DATA.oratoryQcm);
+                        const demo = JALON_DATA.demonstratives[sc.demo];
+                        const others = JALON_DATA.oratoryQcm.filter(x => x.uid !== sc.uid).map(x => x.correct);
+                        const options = shuffle([sc.correct, ...shuffle(others).slice(0, 3)]);
+
+                        return {
+                            uid: `qcm:${sc.uid}`,
+                            tag: "Usage oratoire",
+                            badgeClass: demo.cls,
+                            badgeText: "⚖️ Rhétorique du Forum (Cicéron)",
+                            question: sc.question,
+                            options,
+                            answer: options.indexOf(sc.correct),
+                            explanation: sc.explanation
+                        };
+                    }
+
+                    /* Lexique du Forum */
+                    if (Math.random() < 0.68) {
+                        const nk = pick(Object.keys(JALON_DATA.nouns));
+                        const noun = JALON_DATA.nouns[nk];
+                        const others = shuffle(Object.keys(JALON_DATA.nouns).filter(k => k !== nk))
+                            .slice(0, 3)
+                            .map(k => JALON_DATA.nouns[k].sens);
+                        const options = shuffle([noun.sens, ...others]);
+
+                        return {
+                            uid: `qcm:lexn:${nk}`,
+                            tag: "Lexique du Forum",
+                            badgeClass: "gold",
+                            badgeText: "🏛️ Vocabulaire du Jalon 9",
+                            question: `Que signifie le nom <span class="latin u-word">${noun.cite}</span>&nbsp;?`,
+                            options,
+                            answer: options.indexOf(noun.sens),
+                            explanation: `<span class="latin">${noun.cite}</span> signifie «&nbsp;<strong>${noun.sens}</strong>&nbsp;».`
+                        };
+                    } else {
+                        const v = pick(JALON_DATA.verbs);
+                        const others = shuffle(JALON_DATA.verbs.filter(x => x.cite !== v.cite))
+                            .slice(0, 3)
+                            .map(x => x.sens);
+                        const options = shuffle([v.sens, ...others]);
+
+                        return {
+                            uid: `qcm:lexv:${v.cite}`,
+                            tag: "Lexique du Forum",
+                            badgeClass: "gold",
+                            badgeText: "🏛️ Verbe du Jalon 9",
+                            question: `Que signifie le verbe <span class="latin u-word">${v.cite}</span>&nbsp;?`,
+                            options,
+                            answer: options.indexOf(v.sens),
+                            explanation: `<span class="latin">${v.cite}</span> signifie «&nbsp;<strong>${v.sens}</strong>&nbsp;».`
+                        };
+                    }
+                });
+            },
+
+            nextSaisie(subMode) {
+                return this.generateUnique("saisie", () => {
+                    if (subMode === "accord") {
+                        const demoKey = pick(["hic", "ille", "iste"]);
+                        const demo = JALON_DATA.demonstratives[demoKey];
+                        const nk = pick(Object.keys(JALON_DATA.nouns));
+                        const noun = JALON_DATA.nouns[nk];
+                        const slot = pick(["nom_sg", "acc_sg", "abl_sg", "nom_pl", "acc_pl"]);
+                        const expected = demo.forms[noun.gender][slot];
+                        const nForm = noun.forms[slot];
+                        const casLabel = JALON_DATA.cases[slot];
+                        const expr = slot === "abl_sg" ? `in ___ ${nForm}` : `___ ${nForm}`;
+
+                        return {
+                            uid: `sai:acc:${demoKey}:${nk}:${slot}`,
+                            tag: "Accorder le démonstratif",
+                            prompt: `Complète avec la bonne forme de <span class="latin">${demo.cite}</span>&nbsp;: <div class="latin-display">${expr}</div><div style="font-size:0.9rem; color:var(--text-muted);">(${demoKey}, ${casLabel} ${noun.gFr} — de <span class="latin">${noun.cite}</span>)</div>`,
+                            expected,
+                            accepted: [expected],
+                            hint: `Regarde la ligne <strong>${casLabel}</strong> et la colonne <strong>${noun.gFr}</strong> de <span class="latin">${demoKey}</span> dans le Mémo Express.`,
+                            explanation: `Au <strong>${casLabel} ${noun.gFr}</strong>, <span class="latin">${demoKey}</span> donne <strong><span class="latin">${expected}</span></strong> ➜ <span class="latin">${expr.replace("___", expected)}</span>.`
+                        };
+                    }
+
+                    const tpl = pick(JALON_DATA.themeItems);
+                    return {
+                        uid: `sai:${tpl.uid}`,
+                        tag: "Mini-thème démonstratif",
+                        prompt: `Traduis en latin ce groupe nominal&nbsp;: «&nbsp;<strong>${tpl.fr}</strong>&nbsp;»`,
+                        expected: tpl.expected,
+                        accepted: tpl.accepted,
+                        hint: tpl.hint,
+                        explanation: tpl.exp
+                    };
+                });
+            },
+
+            nextVersion(level) {
+                return this.generateUnique("version", () => {
+                    const list = Number(level) === 2 ? JALON_DATA.versionsL2 : JALON_DATA.versionsL1;
+                    return pick(list);
+                });
+            }
+        };
+
+        /* =====================================================================
+           4. ÉTAT GLOBAL & INTERFACE
+           ===================================================================== */
+        const sessionStats = { score: 0, streak: 0 };
+        let activeTab = "qcm";
+        let qcmFilter = "all";
+        let qcmCount = 0;
+        let qcmAnswered = false;
+
+        let saisieMode = "accord";
+        let saisieCount = 0;
+        let saisieAnswered = false;
+
+        let versionLevel = 1;
+        let versionCount = 0;
+        let versionAnswered = false;
+
+        const defiState = { questions: [], idx: 0, score: 0, log: [] };
+
+        function recordResult(isOk) {
+            if (isOk) {
+                sessionStats.score++;
+                sessionStats.streak++;
+            } else {
+                sessionStats.streak = 0;
+            }
+            document.getElementById("session-score-pill").innerHTML = `✅ Réussis&nbsp;: ${sessionStats.score}`;
+            document.getElementById("session-streak-pill").innerHTML = `🔥 Série&nbsp;: ${sessionStats.streak}`;
+        }
+
+        function renderDecodageHTML(tokens) {
+            const pills = tokens.map(t => `
+                <span class="gram-pill ${t.type}">
+                    <span class="gp-word">${t.word}</span>
+                    <span class="gp-role">${t.role}</span>
+                </span>
+            `).join("");
+            return `
+                <div class="decodage-wrap">
+                    <div class="decodage-label">Décodage grammatical mot par mot&nbsp;:</div>
+                    <div class="decodage-pills">${pills}</div>
+                </div>
+            `;
+        }
+
+        function initMemo() {
+            const nouns = Object.values(JALON_DATA.nouns);
+            const verbs = JALON_DATA.verbs;
+
+            document.getElementById("memo-lexique").innerHTML = `
+                <div>
+                    <div class="lex-cat-title">Noms du Forum Romain</div>
+                    <div class="lex-pills">
+                        ${nouns.map(n => `<span class="lex-pill"><span class="latin">${n.cite}</span>&nbsp;: ${n.sens}</span>`).join("")}
+                    </div>
+                </div>
+                <div>
+                    <div class="lex-cat-title" style="color:#7a5c12;">Verbes clés</div>
+                    <div class="lex-pills">
+                        ${verbs.map(v => `<span class="lex-pill verb"><span class="latin">${v.cite}</span>&nbsp;: ${v.sens}</span>`).join("")}
+                    </div>
+                </div>
+            `;
+
+            const btn = document.getElementById("btn-toggle-memo");
+            const panel = document.getElementById("memo-panel");
+            btn.addEventListener("click", () => {
+                const isOpen = panel.classList.toggle("open");
+                btn.setAttribute("aria-expanded", String(isOpen));
+            });
+        }
+
+        function initTabs() {
+            const btns = document.querySelectorAll(".tab-btn");
+            const panels = document.querySelectorAll(".mode-panel");
+            btns.forEach(btn => {
+                btn.addEventListener("click", () => {
+                    activeTab = btn.dataset.mode;
+                    btns.forEach(b => {
+                        b.classList.toggle("active", b === btn);
+                        b.setAttribute("aria-selected", String(b === btn));
+                    });
+                    panels.forEach(p => p.classList.toggle("active", p.id === "panel-" + activeTab));
+
+                    if (activeTab === "saisie") {
+                        const inp = document.getElementById("saisie-input");
+                        if (inp && !inp.disabled) inp.focus();
+                    } else if (activeTab === "version") {
+                        const inp = document.getElementById("version-input");
+                        if (inp && !inp.disabled) inp.focus();
+                    } else if (activeTab === "defi") {
+                        const inp = document.getElementById("defi-input");
+                        if (inp && !inp.disabled) inp.focus();
+                    }
+                });
+            });
+        }
+
+        /* =====================================================================
+           5. MODE 1 : QCM GUIDÉ
+           ===================================================================== */
+        function initQcmControls() {
+            const btns = document.querySelectorAll("#qcm-filter-ctrl .seg-btn");
+            btns.forEach(btn => {
+                btn.addEventListener("click", () => {
+                    qcmFilter = btn.dataset.filter;
+                    btns.forEach(b => b.classList.toggle("active", b === btn));
+                    renderNextQcm();
+                });
+            });
+        }
+
+        function renderNextQcm() {
+            qcmCount++;
+            qcmAnswered = false;
+            document.getElementById("qcm-counter").innerHTML = `Question n°&nbsp;${qcmCount}`;
+            const item = ProceduralEngine.nextQcm(qcmFilter);
+            const container = document.getElementById("qcm-container");
+
+            container.innerHTML = `
+                <div class="question-card">
+                    <span class="question-tag">${item.tag}</span>
+                    <div class="question-prompt">${item.question}</div>
+                    <div class="options-grid">
+                        ${item.options.map((opt, i) => `<button type="button" class="option-btn" data-idx="${i}">${opt}</button>`).join("")}
+                    </div>
+                    <div class="feedback-box" id="qcm-feedback"></div>
+                    <div class="next-row">
+                        <span class="kbd-hint" id="qcm-kbd" style="display:none;">Appuie sur <strong>Entrée</strong> pour continuer</span>
+                        <button type="button" class="btn btn-primary" id="qcm-next" style="display:none;">Question suivante ➜</button>
+                    </div>
+                </div>
+            `;
+
+            const btns = container.querySelectorAll(".option-btn");
+            const fb = document.getElementById("qcm-feedback");
+            const nextBtn = document.getElementById("qcm-next");
+            const kbd = document.getElementById("qcm-kbd");
+
+            btns.forEach((btn, i) => {
+                btn.addEventListener("click", () => {
+                    if (qcmAnswered) return;
+                    qcmAnswered = true;
+                    const isOk = i === item.answer;
+                    btns.forEach((b, j) => {
+                        b.disabled = true;
+                        if (j === item.answer) b.classList.add("correct");
+                    });
+                    if (!isOk) btn.classList.add("wrong");
+
+                    recordResult(isOk);
+                    fb.className = `feedback-box visible ${isOk ? "ok" : "err"}`;
+                    fb.innerHTML = `
+                        <span class="nuance-badge ${item.badgeClass}">${item.badgeText}</span>
+                        <div class="feedback-title">${isOk ? "✅ Optime&nbsp;! Bonne réponse." : "❌ Pas tout à fait..."}</div>
+                        <div>${item.explanation}</div>
+                    `;
+                    nextBtn.style.display = "inline-block";
+                    kbd.style.display = "inline";
+                });
+            });
+
+            nextBtn.addEventListener("click", renderNextQcm);
+        }
+
+        /* =====================================================================
+           6. MODE 2 : GYMNASTIQUE DES FORMES
+           ===================================================================== */
+        function initSaisieControls() {
+            const btns = document.querySelectorAll("#saisie-filter-ctrl .seg-btn");
+            btns.forEach(btn => {
+                btn.addEventListener("click", () => {
+                    saisieMode = btn.dataset.filter;
+                    btns.forEach(b => b.classList.toggle("active", b === btn));
+                    renderNextSaisie();
+                });
+            });
+        }
+
+        function renderNextSaisie() {
+            saisieCount++;
+            saisieAnswered = false;
+            document.getElementById("saisie-counter").innerHTML = `Exercice n°&nbsp;${saisieCount}`;
+            const item = ProceduralEngine.nextSaisie(saisieMode);
+            const container = document.getElementById("saisie-container");
+
+            container.innerHTML = `
+                <div class="question-card">
+                    <span class="question-tag">${item.tag}</span>
+                    <div class="question-prompt">${item.prompt}</div>
+                    <div class="input-row">
+                        <input type="text" class="text-input" id="saisie-input" placeholder="Tape ta réponse en latin..." autocomplete="off" spellcheck="false">
+                        <button type="button" class="btn btn-primary" id="saisie-check">Valider</button>
+                    </div>
+                    <div class="helper-row">
+                        <button type="button" class="btn btn-gold" id="saisie-hint-btn">💡 Indice</button>
+                    </div>
+                    <div class="hint-box" id="saisie-hint-box">${item.hint}</div>
+                    <div class="feedback-box" id="saisie-feedback"></div>
+                    <div class="next-row">
+                        <span class="kbd-hint" id="saisie-kbd" style="display:none;">Appuie sur <strong>Entrée</strong> pour l'exercice suivant</span>
+                        <button type="button" class="btn btn-primary" id="saisie-next" style="display:none;">Suivant ➜</button>
+                    </div>
+                </div>
+            `;
+
+            const input = document.getElementById("saisie-input");
+            const checkBtn = document.getElementById("saisie-check");
+            const hintBtn = document.getElementById("saisie-hint-btn");
+            const hintBox = document.getElementById("saisie-hint-box");
+            const fb = document.getElementById("saisie-feedback");
+            const nextBtn = document.getElementById("saisie-next");
+            const kbd = document.getElementById("saisie-kbd");
+
+            hintBtn.addEventListener("click", () => {
+                hintBox.classList.add("visible");
+                hintBtn.disabled = true;
+                input.focus();
+            });
+
+            checkBtn.addEventListener("click", () => {
+                if (saisieAnswered) return;
+                const val = normalizeLatin(input.value);
+                if (!val) { input.focus(); return; }
+
+                saisieAnswered = true;
+                const isOk = item.accepted.some(acc => normalizeLatin(acc) === val);
+                input.disabled = true;
+                checkBtn.disabled = true;
+                hintBtn.disabled = true;
+
+                recordResult(isOk);
+                fb.className = `feedback-box visible ${isOk ? "ok" : "err"}`;
+                fb.innerHTML = `
+                    <div class="feedback-title">${isOk ? `✅ Bravo&nbsp;! C'est exact (<span class="latin">${item.expected}</span>).` : `❌ Réponse attendue&nbsp;: <span class="latin">${item.expected}</span>.`}</div>
+                    <div>${item.explanation}</div>
+                `;
+                nextBtn.style.display = "inline-block";
+                kbd.style.display = "inline";
+            });
+
+            nextBtn.addEventListener("click", renderNextSaisie);
+            if (activeTab === "saisie") input.focus();
+        }
+
+        /* =====================================================================
+           7. MODE 3 : ATELIER VERSION
+           ===================================================================== */
+        function initVersionControls() {
+            const btns = document.querySelectorAll("#version-level-ctrl .seg-btn");
+            btns.forEach(btn => {
+                btn.addEventListener("click", () => {
+                    versionLevel = Number(btn.dataset.level);
+                    btns.forEach(b => b.classList.toggle("active", b === btn));
+                    renderNextVersion();
+                });
+            });
+        }
+
+        function renderNextVersion() {
+            versionCount++;
+            versionAnswered = false;
+            document.getElementById("version-counter").innerHTML = `Phrase n°&nbsp;${versionCount}`;
+            const item = ProceduralEngine.nextVersion(versionLevel);
+            const container = document.getElementById("version-container");
+
+            container.innerHTML = `
+                <div class="question-card">
+                    <span class="question-tag">Version Niveau ${versionLevel}</span>
+                    <div class="question-prompt">Traduis cette phrase latine en français&nbsp;:</div>
+                    <div class="latin-display">${item.latin}</div>
+                    <div class="input-row">
+                        <input type="text" class="text-input" id="version-input" placeholder="Écris ta traduction française ici..." autocomplete="off">
+                        <button type="button" class="btn btn-primary" id="version-check">Valider</button>
+                    </div>
+                    <div class="helper-row">
+                        <button type="button" class="btn btn-gold" id="version-vocab-btn">💡 Indice vocabulaire</button>
+                    </div>
+                    <div class="hint-box" id="version-vocab-box"><strong>Vocabulaire&nbsp;:</strong> ${item.vocab.join(" &nbsp;•&nbsp; ")}</div>
+                    <div class="feedback-box" id="version-feedback"></div>
+                    <div class="next-row">
+                        <span class="kbd-hint" id="version-kbd" style="display:none;">Appuie sur <strong>Entrée</strong> pour la phrase suivante</span>
+                        <button type="button" class="btn btn-primary" id="version-next" style="display:none;">Suivant ➜</button>
+                    </div>
+                </div>
+            `;
+
+            const input = document.getElementById("version-input");
+            const checkBtn = document.getElementById("version-check");
+            const vocabBtn = document.getElementById("version-vocab-btn");
+            const vocabBox = document.getElementById("version-vocab-box");
+            const fb = document.getElementById("version-feedback");
+            const nextBtn = document.getElementById("version-next");
+            const kbd = document.getElementById("version-kbd");
+
+            vocabBtn.addEventListener("click", () => {
+                vocabBox.classList.add("visible");
+                vocabBtn.disabled = true;
+                input.focus();
+            });
+
+            checkBtn.addEventListener("click", () => {
+                if (versionAnswered) return;
+                const norm = normalizeFr(input.value);
+                if (!norm) { input.focus(); return; }
+
+                versionAnswered = true;
+                const status = item.check(norm);
+                input.disabled = true;
+                checkBtn.disabled = true;
+                vocabBtn.disabled = true;
+
+                recordResult(status === "ok");
+                const decodage = renderDecodageHTML(item.tokens);
+
+                if (status === "ok") {
+                    fb.className = "feedback-box visible ok";
+                    fb.innerHTML = `
+                        <div class="feedback-title">✅ Optime&nbsp;! Traduction correcte.</div>
+                        <div><strong>Traduction modèle&nbsp;:</strong> ${item.reference}</div>
+                        ${decodage}
+                    `;
+                } else if (status === "wrong_demo") {
+                    fb.className = "feedback-box visible warn";
+                    fb.innerHTML = `
+                        <div class="feedback-title">⚠️ Attention à la nuance du démonstratif (-ci / -là)&nbsp;!</div>
+                        <div><span class="latin">hic</span> = proximité (<em>-ci</em>), <span class="latin">ille / iste</span> = éloignement ou opposition (<em>-là</em>).</div>
+                        <div style="margin-top:4px;"><strong>Traduction modèle&nbsp;:</strong> ${item.reference}</div>
+                        ${decodage}
+                    `;
+                } else if (status === "swapped") {
+                    fb.className = "feedback-box visible warn";
+                    fb.innerHTML = `
+                        <div class="feedback-title">⚠️ Inversion Sujet / COD&nbsp;!</div>
+                        <div>Repère bien le Nominatif (sujet) et l'Accusatif (COD).</div>
+                        <div style="margin-top:4px;"><strong>Traduction modèle&nbsp;:</strong> ${item.reference}</div>
+                        ${decodage}
+                    `;
+                } else if (status === "missing_in") {
+                    fb.className = "feedback-box visible warn";
+                    fb.innerHTML = `
+                        <div class="feedback-title">⚠️ Tu as oublié la préposition <span class="latin">in</span> (dans / sur)&nbsp;!</div>
+                        <div><strong>Traduction modèle&nbsp;:</strong> ${item.reference}</div>
+                        ${decodage}
+                    `;
+                } else {
+                    fb.className = "feedback-box visible err";
+                    fb.innerHTML = `
+                        <div class="feedback-title">❌ Ce n'est pas tout à fait cela.</div>
+                        <div><strong>Traduction modèle&nbsp;:</strong> ${item.reference}</div>
+                        ${decodage}
+                    `;
+                }
+
+                nextBtn.style.display = "inline-block";
+                kbd.style.display = "inline";
+            });
+
+            nextBtn.addEventListener("click", renderNextVersion);
+            if (activeTab === "version") input.focus();
+        }
+
+        /* =====================================================================
+           8. MODE 4 : DÉFI 10 QUESTIONS
+           ===================================================================== */
+        function startDefi() {
+            const list = [
+                { kind: "qcm", data: ProceduralEngine.nextQcm("nuance") },
+                { kind: "qcm", data: ProceduralEngine.nextQcm("accord") },
+                { kind: "qcm", data: ProceduralEngine.nextQcm("oratoire") },
+                { kind: "qcm", data: ProceduralEngine.nextQcm("lexique") },
+                { kind: "qcm", data: ProceduralEngine.nextQcm("accord") },
+                { kind: "qcm", data: ProceduralEngine.nextQcm("nuance") },
+                { kind: "saisie", data: ProceduralEngine.nextSaisie("accord") },
+                { kind: "saisie", data: ProceduralEngine.nextSaisie("theme") },
+                { kind: "saisie", data: ProceduralEngine.nextSaisie("accord") },
+                { kind: "saisie", data: ProceduralEngine.nextSaisie("theme") }
+            ];
+
+            defiState.questions = shuffle(list);
+            defiState.idx = 0;
+            defiState.score = 0;
+            defiState.log = [];
+            renderDefiQuestion();
+        }
+
+        function renderDefiQuestion() {
+            const total = defiState.questions.length;
+            const container = document.getElementById("defi-container");
+
+            if (defiState.idx >= total) {
+                renderDefiSummary();
+                return;
+            }
+
+            const num = defiState.idx + 1;
+            document.getElementById("defi-progress-label").textContent = `Question ${num} / ${total} • Score : ${defiState.score}`;
+            document.getElementById("defi-progress-fill").style.width = `${((num - 1) / total) * 100}%`;
+
+            const qObj = defiState.questions[defiState.idx];
+
+            if (qObj.kind === "qcm") {
+                const item = qObj.data;
+                container.innerHTML = `
+                    <div class="question-card">
+                        <span class="question-tag">Défi • QCM (${item.tag})</span>
+                        <div class="question-prompt">${item.question}</div>
+                        <div class="options-grid">
+                            ${item.options.map((opt, i) => `<button type="button" class="option-btn" data-idx="${i}">${opt}</button>`).join("")}
+                        </div>
+                    </div>
+                `;
+                container.querySelectorAll(".option-btn").forEach((btn, i) => {
+                    btn.addEventListener("click", () => {
+                        const isOk = i === item.answer;
+                        if (isOk) defiState.score++;
+                        defiState.log.push({
+                            isOk,
+                            question: item.question,
+                            userAnswer: item.options[i],
+                            solution: item.options[item.answer],
+                            explanation: item.explanation
+                        });
+                        defiState.idx++;
+                        renderDefiQuestion();
+                    });
+                });
+            } else {
+                const item = qObj.data;
+                container.innerHTML = `
+                    <div class="question-card">
+                        <span class="question-tag">Défi • Saisie (${item.tag})</span>
+                        <div class="question-prompt">${item.prompt}</div>
+                        <div class="input-row">
+                            <input type="text" class="text-input" id="defi-input" placeholder="Tape ta réponse en latin..." autocomplete="off" spellcheck="false">
+                            <button type="button" class="btn btn-primary" id="defi-submit">Valider ➜</button>
+                        </div>
+                    </div>
+                `;
+                const input = document.getElementById("defi-input");
+                document.getElementById("defi-submit").addEventListener("click", () => {
+                    const raw = input.value.trim();
+                    if (!raw) { input.focus(); return; }
+                    const val = normalizeLatin(raw);
+                    const isOk = item.accepted.some(acc => normalizeLatin(acc) === val);
+                    if (isOk) defiState.score++;
+                    defiState.log.push({
+                        isOk,
+                        question: item.prompt,
+                        userAnswer: raw,
+                        solution: item.expected,
+                        explanation: item.explanation
+                    });
+                    defiState.idx++;
+                    renderDefiQuestion();
+                });
+                if (activeTab === "defi") input.focus();
+            }
+        }
+
+        function renderDefiSummary() {
+            const score = defiState.score;
+            document.getElementById("defi-progress-label").textContent = `Défi terminé ! (${score} / 10)`;
+            document.getElementById("defi-progress-fill").style.width = "100%";
+
+            let honor = "Perge ! Continue tes efforts 💪";
+            let msg = "Relis le récapitulatif ci-dessous et consulte le Mémo Express avant de relancer un défi.";
+            if (score >= 9) {
+                honor = "Optime ! Orateur du Forum 🏆";
+                msg = "Bravo&nbsp;! Tu maîtrises parfaitement hic, ille et iste.";
+            } else if (score >= 7) {
+                honor = "Bene ! Très bon travail ⭐";
+                msg = "Très beau score, encore un petit effort pour le sans-faute&nbsp;!";
+            }
+
+            const recapHTML = defiState.log.map((entry, idx) => `
+                <div class="recap-card ${entry.isOk ? "is-ok" : ""}">
+                    <div class="rc-q">${entry.isOk ? "✅" : "❌"} Q${idx + 1}. ${entry.question}</div>
+                    <div class="rc-user">Ta réponse&nbsp;: ${entry.userAnswer}</div>
+                    ${entry.isOk ? "" : `<div class="rc-sol">Bonne réponse&nbsp;: ${entry.solution}</div>`}
+                    <div class="rc-exp">💡 ${entry.explanation}</div>
+                </div>
+            `).join("");
+
+            document.getElementById("defi-container").innerHTML = `
+                <div class="question-card defi-summary">
+                    <div class="score-circle">
+                        <span class="score-num">${score}</span>
+                        <span class="score-den">sur 10</span>
+                    </div>
+                    <div class="honor-title">${honor}</div>
+                    <p style="color:var(--text-muted); max-width:520px; margin:0 auto 14px auto;">${msg}</p>
+                    <button type="button" class="btn btn-primary" id="defi-restart">🔄 Nouveau défi</button>
+                    <div class="recap-list">
+                        <h3 class="serif" style="color:var(--primary); font-size:1.02rem;">Récapitulatif détaillé des 10 questions&nbsp;:</h3>
+                        ${recapHTML}
+                    </div>
+                </div>
+            `;
+
+            document.getElementById("defi-restart").addEventListener("click", startDefi);
+        }
+
+        /* =====================================================================
+           9. GESTION DE LA TOUCHE ENTRÉE (SANS JAMAIS SAUTER UNE QUESTION)
+           ===================================================================== */
+        document.addEventListener("keydown", e => {
+            if (e.key !== "Enter" || e.repeat) return;
+
+            if (activeTab === "qcm") {
+                if (qcmAnswered) {
+                    const nextBtn = document.getElementById("qcm-next");
+                    if (nextBtn && nextBtn.style.display !== "none") {
+                        e.preventDefault();
+                        nextBtn.click();
+                    }
+                }
+            } else if (activeTab === "saisie") {
+                if (!saisieAnswered) {
+                    const checkBtn = document.getElementById("saisie-check");
+                    if (checkBtn && !checkBtn.disabled) {
+                        e.preventDefault();
+                        checkBtn.click();
+                    }
+                } else {
+                    const nextBtn = document.getElementById("saisie-next");
+                    if (nextBtn && nextBtn.style.display !== "none") {
+                        e.preventDefault();
+                        nextBtn.click();
+                    }
+                }
+            } else if (activeTab === "version") {
+                if (!versionAnswered) {
+                    const checkBtn = document.getElementById("version-check");
+                    if (checkBtn && !checkBtn.disabled) {
+                        e.preventDefault();
+                        checkBtn.click();
+                    }
+                } else {
+                    const nextBtn = document.getElementById("version-next");
+                    if (nextBtn && nextBtn.style.display !== "none") {
+                        e.preventDefault();
+                        nextBtn.click();
+                    }
+                }
+            } else if (activeTab === "defi") {
+                const submitBtn = document.getElementById("defi-submit");
+                if (submitBtn) {
+                    e.preventDefault();
+                    submitBtn.click();
+                }
+            }
+        });
+
+        /* =====================================================================
+           10. INITIALISATION IMMÉDIATE ET FIABLE
+           ===================================================================== */
+        function bootApp() {
+            initMemo();
+            initTabs();
+            initQcmControls();
+            initSaisieControls();
+            initVersionControls();
+            renderNextQcm();
+            renderNextSaisie();
+            renderNextVersion();
+            startDefi();
+        }
+
+        if (document.readyState === "loading") {
+            document.addEventListener("DOMContentLoaded", bootApp);
+        } else {
+            bootApp();
+        }
+    </script>
+</body>
+</html>

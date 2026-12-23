@@ -1,0 +1,1395 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latin 5e — Jalon 10 : Le pronom relatif</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style id="control-bar-theme-pack">
+/* --- Habillage Control-Bar (extrait de votre style.css) --- */
+:root {
+    --primary: #8b2626;
+    --primary-dark: #6d1c1c;
+    --primary-light: #f4ece1;
+    --gold: #c69214;
+    --gold-dark: #b08010;
+    --gold-light: #fff8eb;
+    --bg-card: #faf8f5;
+    --bg-page: #f4f1ec;
+    --border: #d1c7b7;
+    --text: #2c2c2c;
+    --text-muted: #5e5850;
+
+    /* Code couleur grammatical officiel */
+    --cas-nom: #8b2626;
+    --cas-nom-bg: #fdf6f6;
+    --cas-acc: #2b5b84;
+    --cas-acc-bg: #f0f7fc;
+    --cas-gen: #2e7d32;
+    --cas-gen-bg: #f1f8f1;
+    --cas-dat: #be185d;
+    --cas-dat-bg: #fdf2f8;
+    --cas-abl: #7e22ce;
+    --cas-abl-bg: #faf5ff;
+    --cas-verbe: #7a5c12;
+    --cas-verbe-bg: #fff8eb;
+    --cas-inv: #5e5850;
+    --cas-inv-bg: #f4ece1;
+
+    /* Feedback */
+    --ok: #2e7d32;
+    --ok-bg: #edf7ed;
+    --err: #b71c1c;
+    --err-bg: #fdecea;
+    --warn: #b26a00;
+    --warn-bg: #fff4e5;
+
+    --radius: 10px;
+    --radius-sm: 6px;
+    --shadow: 0 4px 16px rgba(44, 44, 44, 0.08);
+}
+
+.control-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 8px 12px;
+    margin-bottom: 14px;
+    font-size: 0.84rem;
+}
+
+.segmented-control {
+    display: inline-flex;
+    background: var(--primary-light);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 2px;
+    gap: 2px;
+    flex-wrap: wrap;
+}
+
+.seg-btn {
+    background: transparent;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.14s ease;
+}
+
+.seg-btn.active {
+    background: #ffffff;
+    color: var(--primary);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.streak-badge {
+    background: var(--gold-light);
+    border: 1px solid var(--gold);
+    color: #7a5c12;
+    padding: 3px 10px;
+    border-radius: 16px;
+    font-weight: 700;
+    font-size: 0.8rem;
+}
+    </style>
+</head>
+<body>
+    <div class="app-shell">
+        <!-- EN-TÊTE -->
+        <header class="app-header">
+            <div class="header-top">
+                <div class="header-title">
+                    <a href="index.html" class="btn-home" id="btn-home">← Accueil</a>
+                    <h1>Jalon 10&nbsp;: <em>Panem et Circenses</em></h1>
+                    <p>Les Jeux du Cirque, l'Arène &amp; la proposition subordonnée relative</p>
+                </div>
+                <div class="header-stats">
+                    <button type="button" class="btn-memo" id="btn-toggle-memo" aria-expanded="false" aria-controls="memo-panel">
+                        📖 Mémo Express
+                    </button>
+                    <span class="stat-pill" id="session-score-pill">✅ Réussis&nbsp;: 0</span>
+                    <span class="stat-pill" id="session-streak-pill">🔥 Série&nbsp;: 0</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- MÉMO EXPRESS DÉPLIABLE -->
+        <section class="memo-panel" id="memo-panel" aria-label="Mémo Express du Jalon 10">
+                    <!-- a) 3 cartes colorées côte à côte -->
+                    <div>
+                      <div>
+                        <h3>QUI</h3>
+                        <div>🔴 Masculin (Sg. / Pl.) — Sujet (« qui »)</div>
+                        <p>Remplace un antécédent <strong>masculin</strong> sujet de la relative.</p>
+                        <p>auriga qui vincit (l'aurige qui gagne), equi qui currunt.</p>
+                      </div>
+                      <div>
+                        <h3>QUAE</h3>
+                        <div>🔵 Féminin (Sg. / Pl.) — Sujet (« qui »)</div>
+                        <p>Remplace un antécédent <strong>féminin</strong> sujet de la relative (et neutre pluriel).</p>
+                        <p>arena quae magna est (l'arène qui est grande).</p>
+                      </div>
+                      <div>
+                        <h3>QUOD</h3>
+                        <div>🟢 Neutre (Singulier) — Sujet ou COD (« qui / que »)</div>
+                        <p>Remplace un antécédent <strong>neutre singulier</strong> sujet ou COD.</p>
+                        <p>spectaculum quod videt (le spectacle qu'il voit).</p>
+                      </div>
+                    </div>
+                    <!-- b) Encadré alerte or sur les 2 pièges classiques -->
+                    <div>
+                      <h3>⚠️ Les 2 pièges classiques du pronom relatif</h3>
+                      <ul>
+                        <li><strong>Le piège de l'antécédent :</strong> le pronom relatif s'accorde en <strong>GENRE</strong> et en <strong>NOMBRE</strong> avec son antécédent (le nom qu'il remplace), mais prend le <strong>CAS</strong> de sa fonction dans la proposition relative. Attention à auriga, ae : il se termine par <em>-a</em>, mais c'est un nom <strong>MASCULIN</strong> ➜ <strong>auriga qui</strong> !</li>
+                        <li><strong>La règle du neutre :</strong> quod sert à la fois de <strong>Sujet</strong> (« qui ») et de <strong>COD</strong> (« que »). Au neutre pluriel, quae joue ce double rôle.</li>
+                      </ul>
+                    </div>
+                    <!-- c) Tableau synthétique du pronom relatif -->
+                    <div>
+                      <h3>Tableau synthétique du pronom relatif (Nominatif &amp; Accusatif)</h3>
+                      <div>
+                        <table class="memo-table">
+                          <thead>
+                            <tr>
+                              <th>Cas / Fonction</th>
+                              <th colspan="3">Singulier</th>
+                              <th colspan="3">Pluriel</th>
+                            </tr>
+                            <tr>
+                              <th>Genre</th>
+                              <th>Masc.</th>
+                              <th>Fém.</th>
+                              <th>Neutre</th>
+                              <th>Masc.</th>
+                              <th>Fém.</th>
+                              <th>Neutre</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr>
+                              <td>Nominatif (Sujet — « qui »)</td>
+                              <td>qui</td>
+                              <td>quae</td>
+                              <td>quod</td>
+                              <td>qui</td>
+                              <td>quae</td>
+                              <td>quae</td>
+                            </tr>
+                            <tr>
+                              <td>Accusatif (COD — « que »)</td>
+                              <td>quem</td>
+                              <td>quam</td>
+                              <td>quod</td>
+                              <td>quos</td>
+                              <td>quas</td>
+                              <td>quae</td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                    <!-- d) Lexique officiel du Jalon 10 -->
+                    <div>
+                      <h3>Lexique officiel du Jalon 10 (Cirque &amp; Amphithéâtre)</h3>
+                      <div class="lexique-scroll"><div id="memo-lexique" class="lexique-list"></div></div>
+                    </div>
+                  <div class="memo-note" aria-label="Légende du code couleur grammatical">
+            <strong>Code couleur du décodage&nbsp;:</strong>
+            Nominatif (Sujet/Attr.) • Accusatif (COD/Lieu) • Génitif (CDN) • Datif (COI) • Ablatif / Locatif (CC) • Verbe • Mot outil
+            </div>
+        </section>
+
+        <!-- NAVIGATION PAR 4 ONGLETS -->
+        <nav class="tabs-nav" role="tablist" aria-label="Modes d'entraînement">
+            <button type="button" class="tab-btn active" id="tab-qcm" data-mode="qcm" role="tab" aria-selected="true" aria-controls="panel-qcm">
+                <span>1. QCM Guidé</span>
+            </button>
+            <button type="button" class="tab-btn" id="tab-saisie" data-mode="saisie" role="tab" aria-selected="false" aria-controls="panel-saisie">
+                <span>2. Gymnastique</span>
+            </button>
+            <button type="button" class="tab-btn" id="tab-version" data-mode="version" role="tab" aria-selected="false" aria-controls="panel-version">
+                <span>3. Atelier Version</span>
+            </button>
+            <button type="button" class="tab-btn" id="tab-defi" data-mode="defi" role="tab" aria-selected="false" aria-controls="panel-defi">
+                <span>4. Défi 10 Questions</span>
+            </button>
+        </nav>
+
+        <!-- ZONE PRINCIPALE -->
+        <main class="app-main">
+            <!-- 🎯 QCM GUIDÉ 5 FILTRES • INFINI -->
+
+            <section id="panel-qcm" class="mode-panel active" role="tabpanel" aria-labelledby="tab-qcm">
+
+                <div>
+                  <div class="control-bar">
+                    <strong>Filtre :</strong>
+                    <div id="qcm-filter-ctrl" class="segmented-control">
+                      <button type="button" data-filter="all" class="seg-btn">Tout mélanger</button>
+                      <button type="button" data-filter="accord" class="seg-btn">Accord qui / quae / quod</button>
+                      <button type="button" data-filter="antecedent" class="seg-btn">Repérer l'antécédent</button>
+                      <button type="button" data-filter="pieges" class="seg-btn">Pièges (auriga, neutre, pluriel)</button>
+                      <button type="button" data-filter="lexique" class="seg-btn">Lexique du Cirque &amp; Arène</button>
+                    </div>
+                  </div>
+                  <span id="qcm-counter">Question n° 1</span>
+                </div>
+                <div id="qcm-container"></div>
+
+            </section>
+
+            <!-- ✍️ GYMNASTIQUE DES FORMES RELATIFS & MINI-THÈME -->
+
+            <section id="panel-saisie" class="mode-panel" role="tabpanel" aria-labelledby="tab-saisie">
+
+                <div>
+                  <div>
+                    <strong>Sous-mode :</strong>
+                    <div id="saisie-filter-ctrl" class="control-bar">
+                      <div class="segmented-control"><button type="button" data-filter="relatif" class="seg-btn">Compléter par le relatif</button>
+                      <button type="button" data-filter="theme" class="seg-btn">Mini-thème latin</button></div>
+                    </div>
+                  </div>
+                  <span id="saisie-counter">Exercice n° 1</span>
+                </div>
+                <div id="saisie-container"></div>
+
+            </section>
+
+            <!-- 📜 ATELIER VERSION CIRQUE & GLADIATEURS -->
+
+            <section id="panel-version" class="mode-panel" role="tabpanel" aria-labelledby="tab-version">
+
+                <div>
+                  <div>
+                    <strong>Niveau :</strong>
+                    <div id="version-level-ctrl" class="control-bar">
+                      <div class="segmented-control"><button type="button" data-level="1" class="seg-btn">Niveau 1 — Circus Maximus (Courses de chars)</button>
+                      <button type="button" data-level="2" class="seg-btn">Niveau 2 — L'Arène &amp; les Gladiateurs</button></div>
+                    </div>
+                  </div>
+                  <span id="version-counter">Phrase n° 1</span>
+                </div>
+                <div id="version-container"></div>
+
+            </section>
+
+            <!-- 🏆 DÉFI 10 QUESTIONS MIXTE • NOTÉ /10 -->
+
+            <section id="panel-defi" class="mode-panel" role="tabpanel" aria-labelledby="tab-defi">
+
+                <div class="control-bar"><strong>Défi 10 questions :</strong> QCM • Gymnastique • Version <span id="defi-progress-label" class="streak-badge">Question 1 / 10</span></div>
+                <div>
+                  <div id="defi-progress-fill"></div>
+                </div>
+                <div id="defi-container"></div>
+
+            </section>
+        </main>
+    </div>
+
+    <script>
+        /* =====================================================================
+           1. DONNÉES PÉDAGOGIQUES OFFICIELLES — JALON_DATA
+           ===================================================================== */
+        const JALON_DATA = {
+            id: 10,
+            titre: "Jalon 10 — Panem et Circenses : Le Pronom Relatif (qui, quae, quod)",
+
+            relatives: {
+                nom: {
+                    sg: { m: "qui", f: "quae", n: "quod" },
+                    pl: { m: "qui", f: "quae", n: "quae" }
+                },
+                acc: {
+                    sg: { m: "quem", f: "quam", n: "quod" },
+                    pl: { m: "quos", f: "quas", n: "quae" }
+                }
+            },
+
+            nouns: {
+                circus:        { cite: "circus, i (m.)", gender: "m", gFr: "masculin", sg: "circus", pl: "circi", sens: "le cirque" },
+                equus:         { cite: "equus, i (m.)", gender: "m", gFr: "masculin", sg: "equus", pl: "equi", sens: "le cheval" },
+                auriga:        { cite: "auriga, ae (m.)", gender: "m", gFr: "masculin (piège -a !)", sg: "auriga", pl: "aurigae", sens: "l'aurige / le cocher", trap: true },
+                victoria:      { cite: "victoria, ae (f.)", gender: "f", gFr: "féminin", sg: "victoria", pl: "victoriae", sens: "la victoire" },
+                spectator:     { cite: "spectator, oris (m.)", gender: "m", gFr: "masculin", sg: "spectator", pl: "spectatores", sens: "le spectateur" },
+                gladiator:     { cite: "gladiator, oris (m.)", gender: "m", gFr: "masculin", sg: "gladiator", pl: "gladiatores", sens: "le gladiateur" },
+                arena:         { cite: "arena, ae (f.)", gender: "f", gFr: "féminin", sg: "arena", pl: "arenae", sens: "l'arène / le sable" },
+                spectaculum:   { cite: "spectaculum, i (n.)", gender: "n", gFr: "neutre", sg: "spectaculum", pl: "spectacula", sens: "le spectacle" },
+                populus:       { cite: "populus, i (m.)", gender: "m", gFr: "masculin", sg: "populus", pl: "populi", sens: "le peuple / la foule" },
+                amphitheatrum: { cite: "amphitheatrum, i (n.)", gender: "n", gFr: "neutre", sg: "amphitheatrum", pl: "amphitheatra", sens: "l'amphithéâtre" },
+                signum:        { cite: "signum, i (n.)", gender: "n", gFr: "neutre", sg: "signum", pl: "signa", sens: "le signal" }
+            },
+
+            verbs: [
+                { cite: "currere", sens: "courir" },
+                { cite: "pugnare", sens: "combattre" },
+                { cite: "vincere", sens: "vaincre / gagner" },
+                { cite: "clamare", sens: "crier / acclamer" },
+                { cite: "videre", sens: "voir" },
+                { cite: "laudare", sens: "applaudir / louer" },
+                { cite: "amare", sens: "aimer" },
+                { cite: "regere", sens: "diriger / conduire" },
+                { cite: "esse", sens: "être" }
+            ],
+
+            adjectives: [
+                { cite: "magnus, a, um", sens: "grand" },
+                { cite: "fortis, e", sens: "courageux / fort" },
+                { cite: "celer, celeris, celeres", sens: "rapide" },
+                { cite: "multi, ae, a", sens: "nombreux" }
+            ],
+
+            /* Banque de phrases à trous pour QCM Accord, Repérer l'antécédent & Gymnastique */
+            clozeBank: [
+                { uid: "cl:glad_sg", sent: "Gladiator ___ in arena pugnat fortis est.", ante: "Gladiator", g: "m", num: "sg", cas: "nom", ans: "qui", badge: "qui", exp: "L'antécédent <span class=\"latin\">gladiator</span> est <strong>masculin singulier</strong>, sujet de <span class=\"latin\">pugnat</span> ➜ <strong><span class=\"latin\">qui</span></strong>." },
+                { uid: "cl:arena_sg", sent: "Arena ___ in amphitheatro est magna est.", ante: "Arena", g: "f", num: "sg", cas: "nom", ans: "quae", badge: "quae", exp: "L'antécédent <span class=\"latin\">arena</span> est <strong>féminin singulier</strong>, sujet de <span class=\"latin\">est</span> ➜ <strong><span class=\"latin\">quae</span></strong>." },
+                { uid: "cl:spec_cod", sent: "Populus spectaculum ___ videt laudat.", ante: "spectaculum", g: "n", num: "sg", cas: "acc", ans: "quod", badge: "quod", trap: true, exp: "L'antécédent <span class=\"latin\">spectaculum</span> est <strong>neutre singulier</strong>, COD de <span class=\"latin\">videt</span> (« que ») ➜ <strong><span class=\"latin\">quod</span></strong>." },
+                { uid: "cl:auriga_sg", sent: "Auriga ___ equos regit victoriam amat.", ante: "Auriga", g: "m", num: "sg", cas: "nom", ans: "qui", badge: "qui", trap: true, exp: "Piège classique&nbsp;! <span class=\"latin\">auriga, ae</span> se termine par -a mais est <strong>masculin singulier</strong> ➜ <strong><span class=\"latin\">qui</span></strong>." },
+                { uid: "cl:equi_pl", sent: "Equi ___ in circo currunt celeres sunt.", ante: "Equi", g: "m", num: "pl", cas: "nom", ans: "qui", badge: "qui", trap: true, exp: "L'antécédent <span class=\"latin\">equi</span> est <strong>masculin pluriel</strong>, sujet de <span class=\"latin\">currunt</span> ➜ <strong><span class=\"latin\">qui</span></strong>." },
+                { uid: "cl:vict_sg", sent: "Victoria ___ populo placet magna est.", ante: "Victoria", g: "f", num: "sg", cas: "nom", ans: "quae", badge: "quae", exp: "L'antécédent <span class=\"latin\">victoria</span> est <strong>féminin singulier</strong>, sujet ➜ <strong><span class=\"latin\">quae</span></strong>." },
+                { uid: "cl:spec_pl", sent: "Spectacula ___ populus videt magna sunt.", ante: "Spectacula", g: "n", num: "pl", cas: "acc", ans: "quae", badge: "quae", trap: true, exp: "Piège du neutre pluriel&nbsp;! <span class=\"latin\">spectacula</span> est <strong>neutre pluriel</strong> (COD de <span class=\"latin\">videt</span>) ➜ <strong><span class=\"latin\">quae</span></strong>." },
+                { uid: "cl:signum_sg", sent: "Signum ___ aurigae vident magnum est.", ante: "Signum", g: "n", num: "sg", cas: "acc", ans: "quod", badge: "quod", trap: true, exp: "L'antécédent <span class=\"latin\">signum</span> est <strong>neutre singulier</strong>, COD de <span class=\"latin\">vident</span> ➜ <strong><span class=\"latin\">quod</span></strong>." },
+                { uid: "cl:aurigae_pl", sent: "Aurigae ___ in circo vincunt laeti sunt.", ante: "Aurigae", g: "m", num: "pl", cas: "nom", ans: "qui", badge: "qui", trap: true, exp: "<span class=\"latin\">aurigae</span> est <strong>masculin pluriel</strong> (malgré la 1re déclinaison) ➜ <strong><span class=\"latin\">qui</span></strong>." },
+                { uid: "cl:spectatores_pl", sent: "Spectatores ___ in circo clamant spectaculum amant.", ante: "Spectatores", g: "m", num: "pl", cas: "nom", ans: "qui", badge: "qui", exp: "L'antécédent <span class=\"latin\">spectatores</span> est <strong>masculin pluriel</strong>, sujet de <span class=\"latin\">clamant</span> ➜ <strong><span class=\"latin\">qui</span></strong>." },
+                { uid: "cl:amphi_sg", sent: "Amphitheatrum ___ in urbe est magnum est.", ante: "Amphitheatrum", g: "n", num: "sg", cas: "nom", ans: "quod", badge: "quod", exp: "L'antécédent <span class=\"latin\">amphitheatrum</span> est <strong>neutre singulier</strong>, sujet de <span class=\"latin\">est</span> ➜ <strong><span class=\"latin\">quod</span></strong>." },
+                { uid: "cl:glad_cod", sent: "Populus gladiatorem ___ videt laudat. (Acc. COD)", ante: "gladiatorem", g: "m", num: "sg", cas: "acc", ans: "quem", badge: "qui", exp: "L'antécédent <span class=\"latin\">gladiatorem</span> est <strong>masculin singulier</strong>, et le pronom est <strong>COD</strong> de <span class=\"latin\">videt</span> (« que ») ➜ <strong><span class=\"latin\">quem</span></strong>." },
+                { uid: "cl:vict_cod", sent: "Auriga victoriam ___ amat vincit. (Acc. COD)", ante: "victoriam", g: "f", num: "sg", cas: "acc", ans: "quam", badge: "quae", exp: "L'antécédent <span class=\"latin\">victoriam</span> est <strong>féminin singulier</strong>, et le pronom est <strong>COD</strong> de <span class=\"latin\">amat</span> (« que ») ➜ <strong><span class=\"latin\">quam</span></strong>." }
+            ],
+
+            /* Mini-thèmes latins (Mode 2 sous-mode 2) */
+            themeItems: [
+                { uid: "th:glad_pugnat", fr: "Le gladiateur qui combat", expected: "Gladiator qui pugnat", accepted: ["gladiator qui pugnat"], hint: "gladiator (masc. sg.) + qui (sujet) + pugnat.", exp: "« Le gladiateur qui combat » se traduit par <span class=\"latin\">Gladiator qui pugnat</span>." },
+                { uid: "th:arena_magna", fr: "L'arène qui est grande", expected: "Arena quae magna est", accepted: ["arena quae magna est", "arena quae est magna"], hint: "arena (fém. sg.) + quae (sujet) + magna est.", exp: "« L'arène qui est grande » se traduit par <span class=\"latin\">Arena quae magna est</span>." },
+                { uid: "th:spec_videt", fr: "Le spectacle qu'il voit", expected: "Spectaculum quod videt", accepted: ["spectaculum quod videt"], hint: "spectaculum (neutre sg.) + quod (COD neutre) + videt.", exp: "Au neutre singulier, le COD « que » est <span class=\"latin\">quod</span> ➜ <span class=\"latin\">Spectaculum quod videt</span>." },
+                { uid: "th:equus_currit", fr: "Le cheval qui court", expected: "Equus qui currit", accepted: ["equus qui currit"], hint: "equus (masc. sg.) + qui (sujet) + currit.", exp: "« Le cheval qui court » se traduit par <span class=\"latin\">Equus qui currit</span>." },
+                { uid: "th:auriga_vincit", fr: "L'aurige qui gagne", expected: "Auriga qui vincit", accepted: ["auriga qui vincit"], hint: "Piège : auriga est MASCULIN singulier ➜ qui + vincit.", exp: "<span class=\"latin\">auriga</span> est masculin ➜ <span class=\"latin\">Auriga qui vincit</span>." },
+                { uid: "th:equi_currunt", fr: "Les chevaux qui courent", expected: "Equi qui currunt", accepted: ["equi qui currunt"], hint: "equi (masc. pl.) + qui (sujet pl.) + currunt.", exp: "« Les chevaux qui courent » se traduit par <span class=\"latin\">Equi qui currunt</span>." },
+                { uid: "th:populus_clamat", fr: "Le peuple qui crie", expected: "Populus qui clamat", accepted: ["populus qui clamat"], hint: "populus (masc. sg.) + qui + clamat.", exp: "« Le peuple qui crie » se traduit par <span class=\"latin\">Populus qui clamat</span>." },
+                { uid: "th:signum_videt", fr: "Le signal qu'il voit", expected: "Signum quod videt", accepted: ["signum quod videt"], hint: "signum (neutre sg.) + quod (COD) + videt.", exp: "« Le signal qu'il voit » se traduit par <span class=\"latin\">Signum quod videt</span>." }
+            ],
+
+            /* Atelier Version : Niveau 1 — Circus Maximus */
+            versionsL1: [
+                {
+                    uid: "v1:auriga_vincit",
+                    latin: "Auriga qui in circo vincit fortis est.",
+                    reference: "L'aurige qui gagne dans le cirque est courageux.",
+                    tokens: [
+                        { word: "Auriga", role: "Antécédent (Nom. m. sg.)", type: "antecedent" },
+                        { word: "qui", role: "Pronom relatif (Sujet m. sg.)", type: "relatif" },
+                        { word: "in circo", role: "CC de lieu (in + Abl.)", type: "lieu" },
+                        { word: "vincit", role: "Verbe de la relative", type: "verbe-rel" },
+                        { word: "fortis est.", role: "Attribut + Verbe principal", type: "verbe-princ" }
+                    ],
+                    vocab: ["auriga, ae : l'aurige / le cocher", "in circo : dans le cirque", "vincere : vaincre / gagner", "fortis : courageux / fort"],
+                    check: (n) => {
+                        if (!/\bqui\b/.test(n)) return /\bque\b|\bqu'/.test(n) ? "qui_que" : "no_rel";
+                        const hasS = /(l'aurige|un aurige|le cocher|un cocher)/.test(n);
+                        const hasL = /(dans|au) (le )?cirque/.test(n);
+                        const hasVr = /(gagne|vainc|remporte)/.test(n);
+                        const hasVp = /est (courageux|fort|brave)/.test(n);
+                        if (hasS && hasL && hasVr && hasVp) return "ok";
+                        if (/(les auriges|les cochers|gagnent|sont)/.test(n)) return "sg_pl";
+                        return "err";
+                    }
+                },
+                {
+                    uid: "v1:equi_currunt",
+                    latin: "Equi qui in circo currunt celeres sunt.",
+                    reference: "Les chevaux qui courent dans le cirque sont rapides.",
+                    tokens: [
+                        { word: "Equi", role: "Antécédent (Nom. m. pl.)", type: "antecedent" },
+                        { word: "qui", role: "Pronom relatif (Sujet m. pl.)", type: "relatif" },
+                        { word: "in circo", role: "CC de lieu (in + Abl.)", type: "lieu" },
+                        { word: "currunt", role: "Verbe de la relative", type: "verbe-rel" },
+                        { word: "celeres sunt.", role: "Attribut + Verbe principal", type: "verbe-princ" }
+                    ],
+                    vocab: ["equus, i : le cheval", "in circo : dans le cirque", "currere : courir", "celeres : rapides"],
+                    check: (n) => {
+                        if (!/\bqui\b/.test(n)) return /\bque\b|\bqu'/.test(n) ? "qui_que" : "no_rel";
+                        if (/(le cheval|court|est rapide)/.test(n)) return "sg_pl";
+                        const hasS = /(les chevaux|des chevaux)/.test(n);
+                        const hasL = /(dans|au) (le )?cirque/.test(n);
+                        const hasVr = /courent/.test(n);
+                        const hasVp = /sont rapides/.test(n);
+                        if (hasS && hasL && hasVr && hasVp) return "ok";
+                        return "err";
+                    }
+                },
+                {
+                    uid: "v1:auriga_regit",
+                    latin: "Auriga qui equos regit victoriam amat.",
+                    reference: "L'aurige qui dirige les chevaux aime la victoire.",
+                    tokens: [
+                        { word: "Auriga", role: "Antécédent (Nom. m. sg.)", type: "antecedent" },
+                        { word: "qui", role: "Pronom relatif (Sujet m. sg.)", type: "relatif" },
+                        { word: "equos regit", role: "COD + Verbe de la relative", type: "verbe-rel" },
+                        { word: "victoriam amat.", role: "COD + Verbe principal", type: "verbe-princ" }
+                    ],
+                    vocab: ["auriga : l'aurige / le cocher", "equos : les chevaux", "regere : diriger / conduire", "victoria : la victoire", "amare : aimer"],
+                    check: (n) => {
+                        if (!/\bqui\b/.test(n)) return /\bque\b|\bqu'/.test(n) ? "qui_que" : "no_rel";
+                        const hasS = /(l'aurige|un aurige|le cocher|un cocher)/.test(n);
+                        const hasVr = /(dirige|conduit|mene) (les|des) chevaux/.test(n);
+                        const hasVp = /aime (la|une) victoire/.test(n);
+                        if (hasS && hasVr && hasVp) return "ok";
+                        if (/(les auriges|les cochers|dirigent|aiment)/.test(n)) return "sg_pl";
+                        return "err";
+                    }
+                },
+                {
+                    uid: "v1:spectatores_clamant",
+                    latin: "Spectatores qui in circo clamant aurigam laudant.",
+                    reference: "Les spectateurs qui crient dans le cirque applaudissent l'aurige.",
+                    tokens: [
+                        { word: "Spectatores", role: "Antécédent (Nom. m. pl.)", type: "antecedent" },
+                        { word: "qui", role: "Pronom relatif (Sujet m. pl.)", type: "relatif" },
+                        { word: "in circo", role: "CC de lieu (in + Abl.)", type: "lieu" },
+                        { word: "clamant", role: "Verbe de la relative", type: "verbe-rel" },
+                        { word: "aurigam laudant.", role: "COD + Verbe principal", type: "verbe-princ" }
+                    ],
+                    vocab: ["spectator : le spectateur", "clamare : crier / acclamer", "auriga : l'aurige / le cocher", "laudare : applaudir / louer"],
+                    check: (n) => {
+                        if (!/\bqui\b/.test(n)) return /\bque\b|\bqu'/.test(n) ? "qui_que" : "no_rel";
+                        if (/(le spectateur|crie|applaudit|loue)/.test(n)) return "sg_pl";
+                        const hasS = /(les spectateurs|des spectateurs)/.test(n);
+                        const hasL = /(dans|au) (le )?cirque/.test(n);
+                        const hasVr = /(crient|acclament)/.test(n);
+                        const hasVp = /(applaudissent|louent|felicitent) (l'aurige|un aurige|le cocher|un cocher)/.test(n);
+                        if (hasS && hasL && hasVr && hasVp) return "ok";
+                        return "err";
+                    }
+                }
+            ],
+
+            /* Atelier Version : Niveau 2 — L'Arène & les Gladiateurs */
+            versionsL2: [
+                {
+                    uid: "v2:glad_arena",
+                    latin: "Gladiator qui in arena pugnat fortis est.",
+                    reference: "Le gladiateur qui combat dans l'arène est courageux.",
+                    tokens: [
+                        { word: "Gladiator", role: "Antécédent (Nom. m. sg.)", type: "antecedent" },
+                        { word: "qui", role: "Pronom relatif (Sujet m. sg.)", type: "relatif" },
+                        { word: "in arena", role: "CC de lieu (in + Abl.)", type: "lieu" },
+                        { word: "pugnat", role: "Verbe de la relative", type: "verbe-rel" },
+                        { word: "fortis est.", role: "Attribut + Verbe principal", type: "verbe-princ" }
+                    ],
+                    vocab: ["gladiator : le gladiateur", "arena : l'arène / le sable", "pugnare : combattre", "fortis : courageux / fort"],
+                    check: (n) => {
+                        if (!/\bqui\b/.test(n)) return /\bque\b|\bqu'/.test(n) ? "qui_que" : "no_rel";
+                        if (/(les gladiateurs|combattent|sont)/.test(n)) return "sg_pl";
+                        const hasS = /(le gladiateur|un gladiateur)/.test(n);
+                        const hasL = /(dans|sur) (l'arene|le sable|une arene)/.test(n);
+                        const hasVr = /(combat|se bat)/.test(n);
+                        const hasVp = /est (courageux|fort|brave)/.test(n);
+                        if (hasS && hasL && hasVr && hasVp) return "ok";
+                        return "err";
+                    }
+                },
+                {
+                    uid: "v2:arena_amphi",
+                    latin: "Arena quae in amphitheatro est magna est.",
+                    reference: "L'arène qui est dans l'amphithéâtre est grande.",
+                    tokens: [
+                        { word: "Arena", role: "Antécédent (Nom. f. sg.)", type: "antecedent" },
+                        { word: "quae", role: "Pronom relatif (Sujet f. sg.)", type: "relatif" },
+                        { word: "in amphitheatro", role: "CC de lieu (in + Abl.)", type: "lieu" },
+                        { word: "est", role: "Verbe de la relative", type: "verbe-rel" },
+                        { word: "magna est.", role: "Attribut + Verbe principal", type: "verbe-princ" }
+                    ],
+                    vocab: ["arena : l'arène / le sable", "amphitheatrum : l'amphithéâtre", "magnus, a, um : grand(e)"],
+                    check: (n) => {
+                        if (!/\bqui\b/.test(n)) return /\bque\b|\bqu'/.test(n) ? "qui_que" : "no_rel";
+                        const hasS = /(l'arene|une arene|le sable)/.test(n);
+                        const hasL = /dans l'amphitheatre/.test(n);
+                        const hasVp = /est (grande|grand)/.test(n);
+                        if (hasS && hasL && hasVp) return "ok";
+                        return "err";
+                    }
+                },
+                {
+                    uid: "v2:populus_spec_quod",
+                    latin: "Populus spectaculum quod videt laudat.",
+                    reference: "Le peuple applaudit le spectacle qu'il voit.",
+                    tokens: [
+                        { word: "Populus", role: "Sujet principal (Nom. m. sg.)", type: "verbe-princ" },
+                        { word: "spectaculum", role: "Antécédent (Acc. n. sg.)", type: "antecedent" },
+                        { word: "quod", role: "Pronom relatif (COD n. sg. : que)", type: "relatif" },
+                        { word: "videt", role: "Verbe de la relative", type: "verbe-rel" },
+                        { word: "laudat.", role: "Verbe principal", type: "verbe-princ" }
+                    ],
+                    vocab: ["populus : le peuple / la foule", "spectaculum : le spectacle", "quod : que (COD neutre)", "videre : voir", "laudare : applaudir / louer"],
+                    check: (n) => {
+                        if (/le spectacle.*(applaudit|loue|felicite)/.test(n)) return "swapped";
+                        if (/\bqui\b/.test(n) && !/\bqu'|\bque\b/.test(n)) return "qui_que";
+                        if (!/\bqu'|\bque\b/.test(n)) return "no_rel";
+                        const hasS = /(le peuple|la foule)/.test(n);
+                        const hasVp = /(applaudit|loue|felicite)/.test(n);
+                        const hasObj = /(le spectacle|un spectacle)/.test(n);
+                        const hasVr = /(qu'il|qu'elle) voit/.test(n);
+                        if (hasS && hasVp && hasObj && hasVr) return "ok";
+                        return "err";
+                    }
+                },
+                {
+                    uid: "v2:gladiatores_vincunt",
+                    latin: "Gladiatores qui in arena vincunt populum laudant.",
+                    reference: "Les gladiateurs qui gagnent dans l'arène applaudissent le peuple.",
+                    tokens: [
+                        { word: "Gladiatores", role: "Antécédent (Nom. m. pl.)", type: "antecedent" },
+                        { word: "qui", role: "Pronom relatif (Sujet m. pl.)", type: "relatif" },
+                        { word: "in arena", role: "CC de lieu (in + Abl.)", type: "lieu" },
+                        { word: "vincunt", role: "Verbe de la relative", type: "verbe-rel" },
+                        { word: "populum laudant.", role: "COD + Verbe principal", type: "verbe-princ" }
+                    ],
+                    vocab: ["gladiator : le gladiateur", "arena : l'arène / le sable", "vincere : vaincre / gagner", "populus : le peuple / la foule", "laudare : applaudir / louer"],
+                    check: (n) => {
+                        if (!/\bqui\b/.test(n)) return /\bque\b|\bqu'/.test(n) ? "qui_que" : "no_rel";
+                        if (/(le gladiateur|gagne|vainc|applaudit|loue)/.test(n)) return "sg_pl";
+                        const hasS = /(les gladiateurs|des gladiateurs)/.test(n);
+                        const hasL = /(dans|sur) (l'arene|le sable)/.test(n);
+                        const hasVr = /(gagnent|vainquent)/.test(n);
+                        const hasVp = /(applaudissent|louent|felicitent) (le peuple|la foule)/.test(n);
+                        if (hasS && hasL && hasVr && hasVp) return "ok";
+                        return "err";
+                    }
+                }
+            ]
+        };
+
+        /* =====================================================================
+           2. UTILITAIRES
+           ===================================================================== */
+        function randInt(max) { return Math.floor(Math.random() * max); }
+        function pick(arr) { return arr[randInt(arr.length)]; }
+        function shuffle(arr) {
+            const copy = arr.slice();
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = randInt(i + 1);
+                const tmp = copy[i];
+                copy[i] = copy[j];
+                copy[j] = tmp;
+            }
+            return copy;
+        }
+        function normalizeFr(str) {
+            return String(str || "")
+                .toLowerCase()
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .replace(/[’`]/g, "'")
+                .replace(/[-.,!?;:«»"()]/g, " ")
+                .replace(/\s+/g, " ")
+                .trim();
+        }
+        function normalizeLatin(str) {
+            return String(str || "")
+                .toLowerCase()
+                .replace(/[.,!?;:\s]+/g, " ")
+                .trim();
+        }
+
+        /* =====================================================================
+           3. MOTEUR GÉNÉRATIF INFINI — ProceduralEngine (FILE DE 12 TIRAGES)
+           ===================================================================== */
+        const ProceduralEngine = {
+            historySize: 12,
+            history: { qcm: [], saisie: [], version: [] },
+
+            remember(bucket, uid) {
+                const list = this.history[bucket];
+                list.push(uid);
+                if (list.length > this.historySize) list.shift();
+            },
+
+            generateUnique(bucket, fn) {
+                let candidate = null;
+                for (let i = 0; i < 35; i++) {
+                    candidate = fn();
+                    if (!this.history[bucket].includes(candidate.uid)) {
+                        this.remember(bucket, candidate.uid);
+                        return candidate;
+                    }
+                }
+                this.remember(bucket, candidate.uid);
+                return candidate;
+            },
+
+            nextQcm(filter) {
+                return this.generateUnique("qcm", () => {
+                    const types = filter === "all" ? ["accord", "antecedent", "pieges", "lexique"] : [filter];
+                    const type = pick(types);
+
+                    /* 1. Accord qui / quae / quod */
+                    if (type === "accord") {
+                        const cl = pick(JALON_DATA.clozeBank.filter(x => x.cas === "nom" || x.ans === "quod"));
+                        const options = shuffle(["qui", "quae", "quod", "quem"]);
+                        return {
+                            uid: `qcm:acc:${cl.uid}`,
+                            tag: "Accord qui / quae / quod",
+                            badgeClass: cl.badge,
+                            badgeText: `Antécédent : ${cl.ante} (${cl.g === "m" ? "Masc." : cl.g === "f" ? "Fém." : "Neutre"} ${cl.num === "sg" ? "sg." : "pl."})`,
+                            question: `Choisis le bon pronom relatif pour compléter&nbsp;: <div class="latin-display">${cl.sent}</div>`,
+                            options,
+                            answer: options.indexOf(cl.ans),
+                            explanation: cl.exp
+                        };
+                    }
+
+                    /* 2. Repérer l'antécédent */
+                    if (type === "antecedent") {
+                        const cl = pick(JALON_DATA.clozeBank);
+                        const fullSent = cl.sent.replace("___", `<span class="u-word">${cl.ans}</span>`).replace(" (Acc. COD)", "");
+                        const distractors = shuffle(["circus", "populus", "arena", "spectaculum", "victoria", "equus", "signum"].filter(w => w.toLowerCase() !== cl.ante.toLowerCase())).slice(0, 3);
+                        const options = shuffle([cl.ante, ...distractors]);
+                        return {
+                            uid: `qcm:ant:${cl.uid}`,
+                            tag: "Repérer l'antécédent",
+                            badgeClass: cl.badge,
+                            badgeText: `Pronom relatif : ${cl.ans}`,
+                            question: `Dans la phrase suivante, quel est l'<strong>antécédent</strong> du pronom relatif souligné&nbsp;? <div class="latin-display">${fullSent}</div>`,
+                            options,
+                            answer: options.indexOf(cl.ante),
+                            explanation: `Le pronom <span class="latin">${cl.ans}</span> remplace <strong><span class="latin">${cl.ante}</span></strong> (${cl.g === "m" ? "masculin" : cl.g === "f" ? "féminin" : "neutre"} ${cl.num === "sg" ? "singulier" : "pluriel"}).`
+                        };
+                    }
+
+                    /* 3. Pièges (auriga, neutre, pluriel) */
+                    if (type === "pieges") {
+                        const cl = pick(JALON_DATA.clozeBank.filter(x => x.trap));
+                        const options = shuffle(["qui", "quae", "quod", "quam"]);
+                        return {
+                            uid: `qcm:trap:${cl.uid}`,
+                            tag: "⚠️ Pièges (auriga, neutre, pluriel)",
+                            badgeClass: "gold",
+                            badgeText: "⚠️ Point de vigilance du Jalon 10",
+                            question: `Attention au piège&nbsp;! Quel pronom relatif complète&nbsp;: <div class="latin-display">${cl.sent}</div>`,
+                            options,
+                            answer: options.indexOf(cl.ans),
+                            explanation: cl.exp
+                        };
+                    }
+
+                    /* 4. Lexique du Cirque & Arène */
+                    if (Math.random() < 0.65) {
+                        const nk = pick(Object.keys(JALON_DATA.nouns));
+                        const n = JALON_DATA.nouns[nk];
+                        const others = shuffle(Object.keys(JALON_DATA.nouns).filter(k => k !== nk))
+                            .slice(0, 3)
+                            .map(k => JALON_DATA.nouns[k].sens);
+                        const options = shuffle([n.sens, ...others]);
+                        return {
+                            uid: `qcm:lexn:${nk}`,
+                            tag: "Lexique du Cirque & Arène",
+                            badgeClass: "gold",
+                            badgeText: "🏟️ Vocabulaire du Jalon 10",
+                            question: `Que signifie le nom <span class="latin u-word">${n.cite}</span>&nbsp;?`,
+                            options,
+                            answer: options.indexOf(n.sens),
+                            explanation: `<span class="latin">${n.cite}</span> signifie «&nbsp;<strong>${n.sens}</strong>&nbsp;».`
+                        };
+                    } else {
+                        const v = pick(JALON_DATA.verbs);
+                        const others = shuffle(JALON_DATA.verbs.filter(x => x.cite !== v.cite))
+                            .slice(0, 3)
+                            .map(x => x.sens);
+                        const options = shuffle([v.sens, ...others]);
+                        return {
+                            uid: `qcm:lexv:${v.cite}`,
+                            tag: "Lexique du Cirque & Arène",
+                            badgeClass: "gold",
+                            badgeText: "🏟️ Verbe du Jalon 10",
+                            question: `Que signifie le verbe <span class="latin u-word">${v.cite}</span>&nbsp;?`,
+                            options,
+                            answer: options.indexOf(v.sens),
+                            explanation: `<span class="latin">${v.cite}</span> signifie «&nbsp;<strong>${v.sens}</strong>&nbsp;».`
+                        };
+                    }
+                });
+            },
+
+            nextSaisie(subMode) {
+                return this.generateUnique("saisie", () => {
+                    if (subMode === "relatif") {
+                        const cl = pick(JALON_DATA.clozeBank);
+                        const gFr = cl.g === "m" ? "masculin" : cl.g === "f" ? "féminin" : "neutre";
+                        const numFr = cl.num === "sg" ? "singulier" : "pluriel";
+                        const fnFr = cl.cas === "nom" ? "Sujet (Nominatif)" : "COD (Accusatif)";
+                        return {
+                            uid: `sai:rel:${cl.uid}`,
+                            tag: "Compléter par le relatif",
+                            prompt: `Complète la phrase avec le pronom relatif attendu&nbsp;: <div class="latin-display">${cl.sent}</div>`,
+                            expected: cl.ans,
+                            accepted: [cl.ans],
+                            hint: `Antécédent&nbsp;: <span class="latin">${cl.ante}</span> (<strong>${gFr} ${numFr}</strong>). Fonction dans la relative&nbsp;: <strong>${fnFr}</strong>.`,
+                            explanation: cl.exp
+                        };
+                    }
+
+                    const th = pick(JALON_DATA.themeItems);
+                    return {
+                        uid: `sai:${th.uid}`,
+                        tag: "Mini-thème latin",
+                        prompt: `Traduis en latin ce groupe avec proposition relative&nbsp;: «&nbsp;<strong>${th.fr}</strong>&nbsp;»`,
+                        expected: th.expected,
+                        accepted: th.accepted,
+                        hint: th.hint,
+                        explanation: th.exp
+                    };
+                });
+            },
+
+            nextVersion(level) {
+                return this.generateUnique("version", () => {
+                    const list = Number(level) === 2 ? JALON_DATA.versionsL2 : JALON_DATA.versionsL1;
+                    return pick(list);
+                });
+            }
+        };
+
+        /* =====================================================================
+           4. ÉTAT GLOBAL & INITIALISATION DES COMPOSANTS
+           ===================================================================== */
+        const sessionStats = { score: 0, streak: 0 };
+        let activeTab = "qcm";
+        let qcmFilter = "all";
+        let qcmCount = 0;
+        let qcmAnswered = false;
+
+        let saisieMode = "relatif";
+        let saisieCount = 0;
+        let saisieAnswered = false;
+
+        let versionLevel = 1;
+        let versionCount = 0;
+        let versionAnswered = false;
+
+        const defiState = { questions: [], idx: 0, score: 0, log: [] };
+
+        function recordResult(isOk) {
+            if (isOk) {
+                sessionStats.score++;
+                sessionStats.streak++;
+            } else {
+                sessionStats.streak = 0;
+            }
+            document.getElementById("session-score-pill").innerHTML = `✅ Réussis&nbsp;: ${sessionStats.score}`;
+            document.getElementById("session-streak-pill").innerHTML = `🔥 Série&nbsp;: ${sessionStats.streak}`;
+        }
+
+        function renderDecodageHTML(tokens) {
+            const pills = tokens.map(t => `
+                <span class="gram-pill ${t.type}">
+                    <span class="gp-word">${t.word}</span>
+                    <span class="gp-role">${t.role}</span>
+                </span>
+            `).join("");
+            return `
+                <div class="decodage-wrap">
+                    <div class="decodage-label">Décodage grammatical coloré&nbsp;:</div>
+                    <div class="decodage-pills">${pills}</div>
+                </div>
+            `;
+        }
+
+        function initMemo() {
+            const nouns = Object.values(JALON_DATA.nouns);
+            const verbs = JALON_DATA.verbs;
+            const adjs = JALON_DATA.adjectives;
+
+            document.getElementById("memo-lexique").innerHTML = `
+                <div>
+                    <div class="lex-cat-title">Noms du Cirque &amp; de l'Arène</div>
+                    <div class="lex-pills">
+                        ${nouns.map(n => `<span class="lex-pill"><span class="latin">${n.cite}</span>&nbsp;: ${n.sens}</span>`).join("")}
+                    </div>
+                </div>
+                <div>
+                    <div class="lex-cat-title" style="color:#7a5c12;">Verbes</div>
+                    <div class="lex-pills">
+                        ${verbs.map(v => `<span class="lex-pill verb"><span class="latin">${v.cite}</span>&nbsp;: ${v.sens}</span>`).join("")}
+                    </div>
+                </div>
+                <div>
+                    <div class="lex-cat-title" style="color:var(--blue);">Adjectifs repères</div>
+                    <div class="lex-pills">
+                        ${adjs.map(a => `<span class="lex-pill adj"><span class="latin">${a.cite}</span>&nbsp;: ${a.sens}</span>`).join("")}
+                    </div>
+                </div>
+            `;
+
+            const btn = document.getElementById("btn-toggle-memo");
+            const panel = document.getElementById("memo-panel");
+            btn.addEventListener("click", () => {
+                const isOpen = panel.classList.toggle("open");
+                btn.setAttribute("aria-expanded", String(isOpen));
+            });
+        }
+
+        function initTabs() {
+            const btns = document.querySelectorAll(".tab-btn");
+            const panels = document.querySelectorAll(".mode-panel");
+            btns.forEach(btn => {
+                btn.addEventListener("click", () => {
+                    activeTab = btn.dataset.mode;
+                    btns.forEach(b => {
+                        b.classList.toggle("active", b === btn);
+                        b.setAttribute("aria-selected", String(b === btn));
+                    });
+                    panels.forEach(p => p.classList.toggle("active", p.id === "panel-" + activeTab));
+
+                    if (activeTab === "saisie") {
+                        const inp = document.getElementById("saisie-input");
+                        if (inp && !inp.disabled) inp.focus();
+                    } else if (activeTab === "version") {
+                        const inp = document.getElementById("version-input");
+                        if (inp && !inp.disabled) inp.focus();
+                    } else if (activeTab === "defi") {
+                        const inp = document.getElementById("defi-input");
+                        if (inp && !inp.disabled) inp.focus();
+                    }
+                });
+            });
+        }
+
+        /* =====================================================================
+           5. MODE 1 : QCM GUIDÉ (INFINI)
+           ===================================================================== */
+        function initQcmControls() {
+            const btns = document.querySelectorAll("#qcm-filter-ctrl .seg-btn");
+            btns.forEach(btn => {
+                btn.addEventListener("click", () => {
+                    qcmFilter = btn.dataset.filter;
+                    btns.forEach(b => b.classList.toggle("active", b === btn));
+                    renderNextQcm();
+                });
+            });
+        }
+
+        function renderNextQcm() {
+            qcmCount++;
+            qcmAnswered = false;
+            document.getElementById("qcm-counter").innerHTML = `Question n°&nbsp;${qcmCount}`;
+            const item = ProceduralEngine.nextQcm(qcmFilter);
+            const container = document.getElementById("qcm-container");
+
+            container.innerHTML = `
+                <div class="question-card">
+                    <span class="question-tag">${item.tag}</span>
+                    <div class="question-prompt">${item.question}</div>
+                    <div class="options-grid">
+                        ${item.options.map((opt, i) => `<button type="button" class="option-btn" data-idx="${i}">${opt}</button>`).join("")}
+                    </div>
+                    <div class="feedback-box" id="qcm-feedback"></div>
+                    <div class="next-row">
+                        <span class="kbd-hint" id="qcm-kbd" style="display:none;">Appuie sur <strong>Entrée</strong> pour continuer</span>
+                        <button type="button" class="btn btn-primary" id="qcm-next" style="display:none;">Question suivante ➜</button>
+                    </div>
+                </div>
+            `;
+
+            const btns = container.querySelectorAll(".option-btn");
+            const fb = document.getElementById("qcm-feedback");
+            const nextBtn = document.getElementById("qcm-next");
+            const kbd = document.getElementById("qcm-kbd");
+
+            btns.forEach((btn, i) => {
+                btn.addEventListener("click", () => {
+                    if (qcmAnswered) return;
+                    qcmAnswered = true;
+                    const isOk = i === item.answer;
+                    btns.forEach((b, j) => {
+                        b.disabled = true;
+                        if (j === item.answer) b.classList.add("correct");
+                    });
+                    if (!isOk) btn.classList.add("wrong");
+
+                    recordResult(isOk);
+                    fb.className = `feedback-box visible ${isOk ? "ok" : "err"}`;
+                    fb.innerHTML = `
+                        <span class="gram-badge ${item.badgeClass}">${item.badgeText}</span>
+                        <div class="feedback-title">${isOk ? "✅ Optime&nbsp;! Bonne réponse." : "❌ Pas tout à fait..."}</div>
+                        <div>${item.explanation}</div>
+                    `;
+                    nextBtn.style.display = "inline-block";
+                    kbd.style.display = "inline";
+                });
+            });
+
+            nextBtn.addEventListener("click", renderNextQcm);
+        }
+
+        /* =====================================================================
+           6. MODE 2 : GYMNASTIQUE DES FORMES (SAISIE LIBRE, INFINI)
+           ===================================================================== */
+        function initSaisieControls() {
+            const btns = document.querySelectorAll("#saisie-filter-ctrl .seg-btn");
+            btns.forEach(btn => {
+                btn.addEventListener("click", () => {
+                    saisieMode = btn.dataset.filter;
+                    btns.forEach(b => b.classList.toggle("active", b === btn));
+                    renderNextSaisie();
+                });
+            });
+        }
+
+        function renderNextSaisie() {
+            saisieCount++;
+            saisieAnswered = false;
+            document.getElementById("saisie-counter").innerHTML = `Exercice n°&nbsp;${saisieCount}`;
+            const item = ProceduralEngine.nextSaisie(saisieMode);
+            const container = document.getElementById("saisie-container");
+
+            container.innerHTML = `
+                <div class="question-card">
+                    <span class="question-tag">${item.tag}</span>
+                    <div class="question-prompt">${item.prompt}</div>
+                    <div class="input-row">
+                        <input type="text" class="text-input" id="saisie-input" placeholder="Tape ta réponse en latin..." autocomplete="off" spellcheck="false">
+                        <button type="button" class="btn btn-primary" id="saisie-check">Valider</button>
+                    </div>
+                    <div class="helper-row">
+                        <button type="button" class="btn btn-gold" id="saisie-hint-btn">💡 Indice</button>
+                    </div>
+                    <div class="hint-box" id="saisie-hint-box">${item.hint}</div>
+                    <div class="feedback-box" id="saisie-feedback"></div>
+                    <div class="next-row">
+                        <span class="kbd-hint" id="saisie-kbd" style="display:none;">Appuie sur <strong>Entrée</strong> pour l'exercice suivant</span>
+                        <button type="button" class="btn btn-primary" id="saisie-next" style="display:none;">Suivant ➜</button>
+                    </div>
+                </div>
+            `;
+
+            const input = document.getElementById("saisie-input");
+            const checkBtn = document.getElementById("saisie-check");
+            const hintBtn = document.getElementById("saisie-hint-btn");
+            const hintBox = document.getElementById("saisie-hint-box");
+            const fb = document.getElementById("saisie-feedback");
+            const nextBtn = document.getElementById("saisie-next");
+            const kbd = document.getElementById("saisie-kbd");
+
+            hintBtn.addEventListener("click", () => {
+                hintBox.classList.add("visible");
+                hintBtn.disabled = true;
+                input.focus();
+            });
+
+            checkBtn.addEventListener("click", () => {
+                if (saisieAnswered) return;
+                const val = normalizeLatin(input.value);
+                if (!val) { input.focus(); return; }
+
+                saisieAnswered = true;
+                const isOk = item.accepted.some(acc => normalizeLatin(acc) === val);
+                input.disabled = true;
+                checkBtn.disabled = true;
+                hintBtn.disabled = true;
+
+                recordResult(isOk);
+                fb.className = `feedback-box visible ${isOk ? "ok" : "err"}`;
+                fb.innerHTML = `
+                    <div class="feedback-title">${isOk ? `✅ Bravo&nbsp;! C'est exact (<span class="latin">${item.expected}</span>).` : `❌ Réponse attendue&nbsp;: <span class="latin">${item.expected}</span>.`}</div>
+                    <div>${item.explanation}</div>
+                `;
+                nextBtn.style.display = "inline-block";
+                kbd.style.display = "inline";
+            });
+
+            nextBtn.addEventListener("click", renderNextSaisie);
+            if (activeTab === "saisie") input.focus();
+        }
+
+        /* =====================================================================
+           7. MODE 3 : ATELIER VERSION (SAISIE LIBRE INTELLIGENTE, INFINI)
+           ===================================================================== */
+        function initVersionControls() {
+            const btns = document.querySelectorAll("#version-level-ctrl .seg-btn");
+            btns.forEach(btn => {
+                btn.addEventListener("click", () => {
+                    versionLevel = Number(btn.dataset.level);
+                    btns.forEach(b => b.classList.toggle("active", b === btn));
+                    renderNextVersion();
+                });
+            });
+        }
+
+        function renderNextVersion() {
+            versionCount++;
+            versionAnswered = false;
+            document.getElementById("version-counter").innerHTML = `Phrase n°&nbsp;${versionCount}`;
+            const item = ProceduralEngine.nextVersion(versionLevel);
+            const container = document.getElementById("version-container");
+
+            container.innerHTML = `
+                <div class="question-card">
+                    <span class="question-tag">Version Niveau ${versionLevel}</span>
+                    <div class="question-prompt">Traduis cette phrase latine en français&nbsp;:</div>
+                    <div class="latin-display">${item.latin}</div>
+                    <div class="input-row">
+                        <input type="text" class="text-input" id="version-input" placeholder="Écris ta traduction française ici..." autocomplete="off">
+                        <button type="button" class="btn btn-primary" id="version-check">Valider</button>
+                    </div>
+                    <div class="helper-row">
+                        <button type="button" class="btn btn-gold" id="version-vocab-btn">💡 Indice vocabulaire</button>
+                    </div>
+                    <div class="hint-box" id="version-vocab-box"><strong>Vocabulaire&nbsp;:</strong> ${item.vocab.join(" &nbsp;•&nbsp; ")}</div>
+                    <div class="feedback-box" id="version-feedback"></div>
+                    <div class="next-row">
+                        <span class="kbd-hint" id="version-kbd" style="display:none;">Appuie sur <strong>Entrée</strong> pour la phrase suivante</span>
+                        <button type="button" class="btn btn-primary" id="version-next" style="display:none;">Suivant ➜</button>
+                    </div>
+                </div>
+            `;
+
+            const input = document.getElementById("version-input");
+            const checkBtn = document.getElementById("version-check");
+            const vocabBtn = document.getElementById("version-vocab-btn");
+            const vocabBox = document.getElementById("version-vocab-box");
+            const fb = document.getElementById("version-feedback");
+            const nextBtn = document.getElementById("version-next");
+            const kbd = document.getElementById("version-kbd");
+
+            vocabBtn.addEventListener("click", () => {
+                vocabBox.classList.add("visible");
+                vocabBtn.disabled = true;
+                input.focus();
+            });
+
+            checkBtn.addEventListener("click", () => {
+                if (versionAnswered) return;
+                const norm = normalizeFr(input.value);
+                if (!norm) { input.focus(); return; }
+
+                versionAnswered = true;
+                const status = item.check(norm);
+                input.disabled = true;
+                checkBtn.disabled = true;
+                vocabBtn.disabled = true;
+
+                recordResult(status === "ok");
+                const decodage = renderDecodageHTML(item.tokens);
+
+                if (status === "ok") {
+                    fb.className = "feedback-box visible ok";
+                    fb.innerHTML = `
+                        <div class="feedback-title">✅ Optime&nbsp;! Traduction correcte.</div>
+                        <div><strong>Traduction de référence&nbsp;:</strong> ${item.reference}</div>
+                        ${decodage}
+                    `;
+                } else if (status === "qui_que") {
+                    fb.className = "feedback-box visible warn";
+                    fb.innerHTML = `
+                        <div class="feedback-title">⚠️ Attention à la confusion entre «&nbsp;qui&nbsp;» (sujet) et «&nbsp;que&nbsp;» (COD)&nbsp;!</div>
+                        <div>Vérifie la fonction du pronom relatif dans la proposition subordonnée.</div>
+                        <div style="margin-top:4px;"><strong>Traduction de référence&nbsp;:</strong> ${item.reference}</div>
+                        ${decodage}
+                    `;
+                } else if (status === "no_rel") {
+                    fb.className = "feedback-box visible warn";
+                    fb.innerHTML = `
+                        <div class="feedback-title">⚠️ Tu as oublié de traduire la proposition relative («&nbsp;qui&nbsp;» ou «&nbsp;que&nbsp;»)&nbsp;!</div>
+                        <div><strong>Traduction de référence&nbsp;:</strong> ${item.reference}</div>
+                        ${decodage}
+                    `;
+                } else if (status === "sg_pl") {
+                    fb.className = "feedback-box visible warn";
+                    fb.innerHTML = `
+                        <div class="feedback-title">⚠️ Attention au nombre (singulier / pluriel)&nbsp;!</div>
+                        <div>Vérifie la terminaison de l'antécédent et des verbes.</div>
+                        <div style="margin-top:4px;"><strong>Traduction de référence&nbsp;:</strong> ${item.reference}</div>
+                        ${decodage}
+                    `;
+                } else if (status === "swapped") {
+                    fb.className = "feedback-box visible warn";
+                    fb.innerHTML = `
+                        <div class="feedback-title">⚠️ Tu as inversé le sujet et le complément&nbsp;!</div>
+                        <div>Repère bien le Nominatif (sujet) et l'Accusatif (COD).</div>
+                        <div style="margin-top:4px;"><strong>Traduction de référence&nbsp;:</strong> ${item.reference}</div>
+                        ${decodage}
+                    `;
+                } else {
+                    fb.className = "feedback-box visible err";
+                    fb.innerHTML = `
+                        <div class="feedback-title">❌ Ce n'est pas tout à fait cela.</div>
+                        <div><strong>Traduction de référence&nbsp;:</strong> ${item.reference}</div>
+                        ${decodage}
+                    `;
+                }
+
+                nextBtn.style.display = "inline-block";
+                kbd.style.display = "inline";
+            });
+
+            nextBtn.addEventListener("click", renderNextVersion);
+            if (activeTab === "version") input.focus();
+        }
+
+        /* =====================================================================
+           8. MODE 4 : DÉFI 10 QUESTIONS
+           ===================================================================== */
+        function startDefi() {
+            const list = [
+                { kind: "qcm", data: ProceduralEngine.nextQcm("accord") },
+                { kind: "qcm", data: ProceduralEngine.nextQcm("antecedent") },
+                { kind: "qcm", data: ProceduralEngine.nextQcm("pieges") },
+                { kind: "qcm", data: ProceduralEngine.nextQcm("lexique") },
+                { kind: "saisie", data: ProceduralEngine.nextSaisie("relatif") },
+                { kind: "saisie", data: ProceduralEngine.nextSaisie("theme") },
+                { kind: "saisie", data: ProceduralEngine.nextSaisie("relatif") },
+                { kind: "version", data: ProceduralEngine.nextVersion(1) },
+                { kind: "version", data: ProceduralEngine.nextVersion(2) },
+                { kind: "version", data: ProceduralEngine.nextVersion(pick([1, 2])) }
+            ];
+
+            defiState.questions = shuffle(list);
+            defiState.idx = 0;
+            defiState.score = 0;
+            defiState.log = [];
+            renderDefiQuestion();
+        }
+
+        function renderDefiQuestion() {
+            const total = defiState.questions.length;
+            const container = document.getElementById("defi-container");
+
+            if (defiState.idx >= total) {
+                renderDefiSummary();
+                return;
+            }
+
+            const num = defiState.idx + 1;
+            document.getElementById("defi-progress-label").textContent = `Question ${num} / ${total} • Score : ${defiState.score}`;
+            document.getElementById("defi-progress-fill").style.width = `${((num - 1) / total) * 100}%`;
+
+            const qObj = defiState.questions[defiState.idx];
+
+            if (qObj.kind === "qcm") {
+                const item = qObj.data;
+                container.innerHTML = `
+                    <div class="question-card">
+                        <span class="question-tag">Défi • QCM (${item.tag})</span>
+                        <div class="question-prompt">${item.question}</div>
+                        <div class="options-grid">
+                            ${item.options.map((opt, i) => `<button type="button" class="option-btn" data-idx="${i}">${opt}</button>`).join("")}
+                        </div>
+                    </div>
+                `;
+                container.querySelectorAll(".option-btn").forEach((btn, i) => {
+                    btn.addEventListener("click", () => {
+                        const isOk = i === item.answer;
+                        if (isOk) defiState.score++;
+                        defiState.log.push({
+                            isOk,
+                            type: "QCM",
+                            prompt: item.tag,
+                            userAnswer: item.options[i],
+                            solution: item.options[item.answer]
+                        });
+                        defiState.idx++;
+                        renderDefiQuestion();
+                    });
+                });
+            } else if (qObj.kind === "saisie") {
+                const item = qObj.data;
+                container.innerHTML = `
+                    <div class="question-card">
+                        <span class="question-tag">Défi • Gymnastique (${item.tag})</span>
+                        <div class="question-prompt">${item.prompt}</div>
+                        <div class="input-row">
+                            <input type="text" class="text-input" id="defi-input" placeholder="Tape ta réponse en latin..." autocomplete="off" spellcheck="false">
+                            <button type="button" class="btn btn-primary" id="defi-submit">Valider ➜</button>
+                        </div>
+                    </div>
+                `;
+                const input = document.getElementById("defi-input");
+                document.getElementById("defi-submit").addEventListener("click", () => {
+                    const raw = input.value.trim();
+                    if (!raw) { input.focus(); return; }
+                    const val = normalizeLatin(raw);
+                    const isOk = item.accepted.some(acc => normalizeLatin(acc) === val);
+                    if (isOk) defiState.score++;
+                    defiState.log.push({
+                        isOk,
+                        type: "Gymnastique",
+                        prompt: item.tag,
+                        userAnswer: raw,
+                        solution: item.expected
+                    });
+                    defiState.idx++;
+                    renderDefiQuestion();
+                });
+                if (activeTab === "defi") input.focus();
+            } else {
+                const item = qObj.data;
+                container.innerHTML = `
+                    <div class="question-card">
+                        <span class="question-tag">Défi • Version</span>
+                        <div class="question-prompt">Traduis cette phrase latine en français&nbsp;:</div>
+                        <div class="latin-display">${item.latin}</div>
+                        <div class="input-row">
+                            <input type="text" class="text-input" id="defi-input" placeholder="Écris ta traduction française..." autocomplete="off">
+                            <button type="button" class="btn btn-primary" id="defi-submit">Valider ➜</button>
+                        </div>
+                    </div>
+                `;
+                const input = document.getElementById("defi-input");
+                document.getElementById("defi-submit").addEventListener("click", () => {
+                    const raw = input.value.trim();
+                    if (!raw) { input.focus(); return; }
+                    const isOk = item.check(normalizeFr(raw)) === "ok";
+                    if (isOk) defiState.score++;
+                    defiState.log.push({
+                        isOk,
+                        type: "Version",
+                        prompt: item.latin,
+                        userAnswer: raw,
+                        solution: item.reference
+                    });
+                    defiState.idx++;
+                    renderDefiQuestion();
+                });
+                if (activeTab === "defi") input.focus();
+            }
+        }
+
+        function renderDefiSummary() {
+            const score = defiState.score;
+            document.getElementById("defi-progress-label").textContent = `Défi terminé ! (${score} / 10)`;
+            document.getElementById("defi-progress-fill").style.width = "100%";
+
+            let honor = "Tiro — Apprenti du Cirque 💪";
+            let msg = "Relis le tableau ci-dessous et le Mémo Express, puis relance un nouveau défi&nbsp;!";
+            if (score >= 9) {
+                honor = "Auriga Victor — Champion du Circus Maximus 🏆";
+                msg = "Triomphe absolu&nbsp;! Tu maîtrises parfaitement le pronom relatif latin.";
+            } else if (score >= 7) {
+                honor = "Gladiator Fortis — Très beau combat ⭐";
+                msg = "Très bon résultat&nbsp;! Encore un petit effort pour le sans-faute.";
+            } else if (score >= 5) {
+                honor = "Civis Studiosus — En bonne voie 📜";
+                msg = "Tu progresses bien&nbsp;! Surveille les pièges (auriga, neutre quod/quae).";
+            }
+
+            const rowsHTML = defiState.log.map((entry, idx) => `
+                <tr>
+                    <td><strong>${idx + 1}</strong> (${entry.type})</td>
+                    <td>${entry.prompt}</td>
+                    <td class="${entry.isOk ? "recap-ok" : "recap-err"}">${entry.isOk ? "✅" : "❌"} ${entry.userAnswer}</td>
+                    <td>${entry.solution}</td>
+                </tr>
+            `).join("");
+
+            document.getElementById("defi-container").innerHTML = `
+                <div class="question-card defi-summary">
+                    <div class="score-circle">
+                        <span class="score-num">${score}</span>
+                        <span class="score-den">sur 10</span>
+                    </div>
+                    <div class="honor-title">${honor}</div>
+                    <p style="color:var(--text-muted); max-width:520px; margin:0 auto 14px auto;">${msg}</p>
+                    <button type="button" class="btn btn-primary" id="defi-restart">🔄 Nouveau Défi</button>
+                    <div class="recap-table-wrap">
+                        <table class="recap-table">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Exercice</th>
+                                    <th>Ta réponse</th>
+                                    <th>Correction</th>
+                                </tr>
+                            </thead>
+                            <tbody>${rowsHTML}</tbody>
+                        </table>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById("defi-restart").addEventListener("click", startDefi);
+        }
+
+        /* =====================================================================
+           9. GESTION PROPRE DE LA TOUCHE ENTRÉE (ZÉRO SAUT INVOLONTAIRE)
+           ===================================================================== */
+        document.addEventListener("keydown", e => {
+            if (e.key !== "Enter" || e.repeat) return;
+
+            if (activeTab === "qcm") {
+                if (qcmAnswered) {
+                    const nextBtn = document.getElementById("qcm-next");
+                    if (nextBtn && nextBtn.style.display !== "none") {
+                        e.preventDefault();
+                        nextBtn.click();
+                    }
+                }
+            } else if (activeTab === "saisie") {
+                if (!saisieAnswered) {
+                    const checkBtn = document.getElementById("saisie-check");
+                    if (checkBtn && !checkBtn.disabled) {
+                        e.preventDefault();
+                        checkBtn.click();
+                    }
+                } else {
+                    const nextBtn = document.getElementById("saisie-next");
+                    if (nextBtn && nextBtn.style.display !== "none") {
+                        e.preventDefault();
+                        nextBtn.click();
+                    }
+                }
+            } else if (activeTab === "version") {
+                if (!versionAnswered) {
+                    const checkBtn = document.getElementById("version-check");
+                    if (checkBtn && !checkBtn.disabled) {
+                        e.preventDefault();
+                        checkBtn.click();
+                    }
+                } else {
+                    const nextBtn = document.getElementById("version-next");
+                    if (nextBtn && nextBtn.style.display !== "none") {
+                        e.preventDefault();
+                        nextBtn.click();
+                    }
+                }
+            } else if (activeTab === "defi") {
+                const submitBtn = document.getElementById("defi-submit");
+                if (submitBtn) {
+                    e.preventDefault();
+                    submitBtn.click();
+                }
+            }
+        });
+
+        /* =====================================================================
+           10. INITIALISATION SÉCURISÉE (COMPATIBLE IFRAME GOOGLE SITES)
+           ===================================================================== */
+        function bootApp() {
+            initMemo();
+            initTabs();
+            initQcmControls();
+            initSaisieControls();
+            initVersionControls();
+            renderNextQcm();
+            renderNextSaisie();
+            renderNextVersion();
+            startDefi();
+        }
+
+        if (document.readyState === "loading") {
+            document.addEventListener("DOMContentLoaded", bootApp);
+        } else {
+            bootApp();
+        }
+    </script>
+</body>
+</html>

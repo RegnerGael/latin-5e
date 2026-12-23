@@ -1,0 +1,1580 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latin 5e — Jalon 8 : Les pronoms personnels et réfléchis</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style id="control-bar-theme-pack">
+/* --- Habillage Control-Bar (extrait de votre style.css) --- */
+:root {
+    --primary: #8b2626;
+    --primary-dark: #6d1c1c;
+    --primary-light: #f4ece1;
+    --gold: #c69214;
+    --gold-dark: #b08010;
+    --gold-light: #fff8eb;
+    --bg-card: #faf8f5;
+    --bg-page: #f4f1ec;
+    --border: #d1c7b7;
+    --text: #2c2c2c;
+    --text-muted: #5e5850;
+
+    /* Code couleur grammatical officiel */
+    --cas-nom: #8b2626;
+    --cas-nom-bg: #fdf6f6;
+    --cas-acc: #2b5b84;
+    --cas-acc-bg: #f0f7fc;
+    --cas-gen: #2e7d32;
+    --cas-gen-bg: #f1f8f1;
+    --cas-dat: #be185d;
+    --cas-dat-bg: #fdf2f8;
+    --cas-abl: #7e22ce;
+    --cas-abl-bg: #faf5ff;
+    --cas-verbe: #7a5c12;
+    --cas-verbe-bg: #fff8eb;
+    --cas-inv: #5e5850;
+    --cas-inv-bg: #f4ece1;
+
+    /* Feedback */
+    --ok: #2e7d32;
+    --ok-bg: #edf7ed;
+    --err: #b71c1c;
+    --err-bg: #fdecea;
+    --warn: #b26a00;
+    --warn-bg: #fff4e5;
+
+    --radius: 10px;
+    --radius-sm: 6px;
+    --shadow: 0 4px 16px rgba(44, 44, 44, 0.08);
+}
+
+.control-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 8px 12px;
+    margin-bottom: 14px;
+    font-size: 0.84rem;
+}
+
+.segmented-control {
+    display: inline-flex;
+    background: var(--primary-light);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 2px;
+    gap: 2px;
+    flex-wrap: wrap;
+}
+
+.seg-btn {
+    background: transparent;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.14s ease;
+}
+
+.seg-btn.active {
+    background: #ffffff;
+    color: var(--primary);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.streak-badge {
+    background: var(--gold-light);
+    border: 1px solid var(--gold);
+    color: #7a5c12;
+    padding: 3px 10px;
+    border-radius: 16px;
+    font-weight: 700;
+    font-size: 0.8rem;
+}
+    </style>
+</head>
+<body>
+    <div class="app-shell">
+        <!-- EN-TÊTE -->
+        <header class="app-header">
+            <div class="header-top">
+                <div class="header-title">
+                    <a href="index.html" class="btn-home" id="btn-home">← Accueil</a>
+                    <h1>Jalon 8&nbsp;: <em>Le Théâtre romain</em></h1>
+                    <p>En scène ! Maîtrise <em>ego, tu, se, sibi, eum, eam, ei</em> sur la <em>scaena</em></p>
+                </div>
+                <div class="header-stats">
+                    <button type="button" class="btn-memo" id="btn-toggle-memo" aria-expanded="false" aria-controls="memo-panel">
+                        📖 Mémo Express
+                    </button>
+                    <span class="stat-pill" id="session-count-pill">✅ Réussis&nbsp;: 0</span>
+                    <span class="stat-pill" id="session-streak-pill">🔥 Série&nbsp;: 0</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- MÉMO EXPRESS DÉPLIABLE -->
+        <section class="memo-panel" id="memo-panel" aria-label="Mémo grammatical et vocabulaire">
+                    <!-- 1. Pronoms personnels 1re & 2e pers. -->
+                    <div>
+                      <h3>1. Pronoms personnels (1<sup>re</sup> &amp; 2<sup>e</sup> personnes)</h3>
+                      <table class="memo-table">
+                        <thead>
+                          <tr>
+                            <th>Personne</th>
+                            <th>Sujet (Nominatif)</th>
+                            <th>Complément (Accusatif / COD)</th>
+                            <th>Exemple en scène</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td><strong>1<sup>re</sup> sg.</strong></td>
+                            <td>ego (moi, je)</td>
+                            <td>me (me, moi)</td>
+                            <td>Tu <strong>me</strong> audis. (Tu m'écoutes.)</td>
+                          </tr>
+                          <tr>
+                            <td><strong>2<sup>e</sup> sg.</strong></td>
+                            <td>tu (toi, tu)</td>
+                            <td>te (te, toi)</td>
+                            <td>Ego <strong>te</strong> laudo. (Moi, je te loue.)</td>
+                          </tr>
+                          <tr>
+                            <td><strong>1<sup>re</sup> pl.</strong></td>
+                            <td>nos (nous)</td>
+                            <td>nos (nous)</td>
+                            <td>Spectator <strong>nos</strong> spectat. (Le spectateur nous regarde.)</td>
+                          </tr>
+                          <tr>
+                            <td><strong>2<sup>e</sup> pl.</strong></td>
+                            <td>vos (vous)</td>
+                            <td>vos (vous)</td>
+                            <td>Nos <strong>vos</strong> vocamus. (Nous vous appelons.)</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                      <div><strong>⚠️ Pas de pronom personnel sujet de 3<sup>e</sup> personne (il/elle) en latin !</strong> La terminaison du verbe (<strong>-t</strong> au singulier / <strong>-nt</strong> au pluriel) suffit. Ex. : Clamat = <em>Il/elle crie</em>.</div>
+                    </div>
+                    <!-- 2. Duel 3e personne : Réfléchi vs Non-Réfléchi -->
+                    <div>
+                      <div>
+                        <h3>🟢 Réfléchi (se, sui, sibi, se)</h3>
+                        <p>Renvoie <strong>AU SUJET</strong> de la phrase (le personnage agit sur lui-même).</p>
+                        <ul>
+                          <li>Acc. : <strong>se</strong> (se, soi) • Gén. : <strong>sui</strong> (de soi)</li>
+                          <li>Dat. : <strong>sibi</strong> (à soi) • Abl. : <strong>se / a se</strong> (par soi)</li>
+                        </ul>
+                        <p>Ex. : Dominus <strong>se</strong> laudat. ➜ Le maître <strong>se</strong> loue (lui-même).</p>
+                      </div>
+                      <div>
+                        <h3>🔵 Non-Réfléchi (eum, eam, ei)</h3>
+                        <p>Désigne <strong>UNE AUTRE PERSONNE</strong> que le sujet.</p>
+                        <ul>
+                          <li>Acc. masc. : <strong>eum</strong> (le) • Acc. fém. : <strong>eam</strong> (la)</li>
+                          <li>Dat. (m./f.) : <strong>ei</strong> (lui, à lui, à elle)</li>
+                        </ul>
+                        <p>Ex. : Dominus <strong>eum</strong> laudat. ➜ Le maître <strong>le</strong> loue (un autre personnage).</p>
+                      </div>
+                    </div>
+                    <!-- 3. Lexique officiel -->
+                    <div>
+                      <h3>3. Lexique officiel du Jalon 8 (Le Théâtre Romain)</h3>
+                      <div class="lexique-scroll"><div id="memo-lexique" class="lexique-list"></div></div>
+                    </div>
+                  <div class="memo-note" aria-label="Légende du code couleur grammatical">
+            <strong>Code couleur du décodage&nbsp;:</strong>
+            Nominatif (Sujet/Attr.) • Accusatif (COD/Lieu) • Génitif (CDN) • Datif (COI) • Ablatif / Locatif (CC) • Verbe • Mot outil
+            </div>
+        </section>
+
+        <!-- NAVIGATION PAR 4 ONGLETS -->
+        <nav class="tabs-nav" role="tablist" aria-label="Modes d'entraînement">
+            <button type="button" class="tab-btn active" id="tab-qcm" data-mode="qcm" role="tab" aria-selected="true" aria-controls="panel-qcm">
+                <span>1. QCM Guidé</span>
+            </button>
+            <button type="button" class="tab-btn" id="tab-saisie" data-mode="saisie" role="tab" aria-selected="false" aria-controls="panel-saisie">
+                <span>2. Gymnastique</span>
+            </button>
+            <button type="button" class="tab-btn" id="tab-version" data-mode="version" role="tab" aria-selected="false" aria-controls="panel-version">
+                <span>3. Atelier Version</span>
+            </button>
+            <button type="button" class="tab-btn" id="tab-defi" data-mode="defi" role="tab" aria-selected="false" aria-controls="panel-defi">
+                <span>4. Défi 10 Questions</span>
+            </button>
+        </nav>
+
+        <!-- ZONE PRINCIPALE -->
+        <main class="app-main">
+            <!-- 🎯 QCM GUIDÉ INFINI • 5 FILTRES -->
+
+            <section id="panel-qcm" class="mode-panel active" role="tabpanel" aria-labelledby="tab-qcm">
+
+                <div>
+                  <div class="control-bar">
+                    <strong>Filtre :</strong>
+                    <div id="qcm-filter-ctrl" class="segmented-control">
+                      <button type="button" data-filter="all" class="seg-btn">Tout mélanger</button>
+                      <button type="button" data-filter="subj" class="seg-btn">Pronoms sujets (ego/tu/nos/vos)</button>
+                      <button type="button" data-filter="duel" class="seg-btn">Réfléchi vs Non-Réfléchi</button>
+                      <button type="button" data-filter="refl_cases" class="seg-btn">Cas du réfléchi (se/sui/sibi)</button>
+                      <button type="button" data-filter="trap3" class="seg-btn">Piège 3e personne</button>
+                    </div>
+                  </div>
+                  <span id="qcm-counter">Question n° 1</span>
+                </div>
+                <div id="qcm-container"></div>
+
+            </section>
+
+            <!-- 🏋️ GYMNASTIQUE DES FORMES SAISIE LIBRE • PRONOMS -->
+
+            <section id="panel-saisie" class="mode-panel" role="tabpanel" aria-labelledby="tab-saisie">
+
+                <div>
+                  <div class="control-bar">
+                    <strong>Sous-mode :</strong>
+                    <div id="saisie-filter-ctrl" class="segmented-control">
+                      <button type="button" data-filter="all" class="seg-btn">Tout mélanger</button>
+                      <button type="button" data-filter="fill" class="seg-btn">Compléter par le bon pronom</button>
+                      <button type="button" data-filter="subjverb" class="seg-btn">Pronom sujet + Verbe</button>
+                    </div>
+                  </div>
+                  <span id="saisie-counter">Exercice n° 1</span>
+                </div>
+                <div id="saisie-container"></div>
+
+            </section>
+
+            <!-- 📜 ATELIER VERSION RÉPLIQUES & DIALOGUES -->
+
+            <section id="panel-version" class="mode-panel" role="tabpanel" aria-labelledby="tab-version">
+
+                <div>
+                  <div>
+                    <strong>Niveau :</strong>
+                    <div id="version-level-ctrl" class="control-bar">
+                      <div class="segmented-control"><button type="button" data-level="1" class="seg-btn">Niveau 1 (Répliques simples)</button>
+                      <button type="button" data-level="2" class="seg-btn">Niveau 2 (Dialogues &amp; répliques coordonnées)</button></div>
+                    </div>
+                  </div>
+                  <span id="version-counter">Phrase n° 1</span>
+                </div>
+                <div id="version-container"></div>
+
+            </section>
+
+            <!-- 🏆 DÉFI 10 QUESTIONS MIXTE • NOTÉ /10 -->
+
+            <section id="panel-defi" class="mode-panel" role="tabpanel" aria-labelledby="tab-defi">
+
+                <div class="control-bar"><strong>Défi 10 Questions :</strong> 4 QCM • 3 Gymnastique • 3 Versions <span id="defi-progress-label" class="streak-badge">Question 1 / 10</span></div>
+                <div>
+                  <div id="defi-progress-fill"></div>
+                </div>
+                <div id="defi-container"></div>
+
+            </section>
+        </main>
+    </div>
+
+    <script>
+        /* =====================================================================
+           ARCHITECTURE MODULAIRE : DONNÉES PÉDAGOGIQUES DU JALON 8
+           ===================================================================== */
+        const JALON_DATA = {
+            id: 8,
+            titre: "Jalon 8 : Le Théâtre Romain & Les Pronoms Personnels",
+
+            lexique: {
+                noms: [
+                    { mot: "persona, ae (f.)", sens: "masque, personnage, rôle" },
+                    { mot: "fabula, ae (f.)", sens: "pièce de théâtre, histoire" },
+                    { mot: "actor, actoris (m.)", sens: "acteur, comédien" },
+                    { mot: "scaena, ae (f.)", sens: "scène" },
+                    { mot: "spectator, oris (m.)", sens: "spectateur" }
+                ],
+                verbes: [
+                    { mot: "dicere", sens: "dire, parler" },
+                    { mot: "clamare", sens: "crier, s'exclamer" },
+                    { mot: "audire", sens: "entendre, écouter" },
+                    { mot: "ridere", sens: "rire, se moquer" },
+                    { mot: "respondere", sens: "répondre" },
+                    { mot: "laudare", sens: "louer, féliciter" },
+                    { mot: "spectare", sens: "regarder" },
+                    { mot: "vocare", sens: "appeler" },
+                    { mot: "celare", sens: "cacher" },
+                    { mot: "videre", sens: "voir" },
+                    { mot: "dare", sens: "donner" }
+                ],
+                adjectifs: [
+                    { mot: "stultus, a, um", sens: "sot, stupide" },
+                    { mot: "laetus, a, um", sens: "joyeux, content" }
+                ]
+            },
+
+            /* Personnages (Sujets Nom. sg. & COD Acc. sg.) */
+            characters: {
+                actor:     { nom: "actor", acc: "actorem", cite: "actor, actoris", sgFr: "l'acteur", alts: ["l'acteur", "un acteur", "le comédien", "le comedien", "un comédien"] },
+                spectator: { nom: "spectator", acc: "spectatorem", cite: "spectator, oris", sgFr: "le spectateur", alts: ["le spectateur", "un spectateur"] },
+                dominus:   { nom: "dominus", acc: "dominum", cite: "dominus, i", sgFr: "le maître", alts: ["le maître", "le maitre", "un maître", "un maitre"] },
+                servus:    { nom: "servus", acc: "servum", cite: "servus, i", sgFr: "l'esclave", alts: ["l'esclave", "un esclave", "le serviteur", "un serviteur"] },
+                puer:      { nom: "puer", acc: "puerum", cite: "puer, pueri", sgFr: "l'enfant", alts: ["l'enfant", "un enfant", "le garçon", "le garcon", "un garçon"] },
+                puella:    { nom: "puella", acc: "puellam", cite: "puella, ae", sgFr: "la jeune fille", alts: ["la jeune fille", "une jeune fille", "la fille", "une fille"] },
+                vir:       { nom: "vir", acc: "virum", cite: "vir, viri", sgFr: "l'homme", alts: ["l'homme", "un homme"] }
+            },
+
+            /* Objets de scène (Acc. sg.) */
+            objects: {
+                fabula:  { acc: "fabulam", cite: "fabula, ae", sgFr: "la pièce", alts: ["la pièce", "la piece", "une pièce", "une piece", "la pièce de théâtre", "la piece de theatre", "une pièce de théâtre", "l'histoire", "une histoire"] },
+                persona: { acc: "personam", cite: "persona, ae", sgFr: "le masque", alts: ["le masque", "un masque", "le rôle", "le role", "un rôle", "le personnage", "un personnage"] }
+            },
+
+            /* Verbes conjugués au présent (0:je, 1:tu, 2:il/elle, 3:nous, 4:vous, 5:ils/elles) */
+            verbs: {
+                laudare: {
+                    inf: "laudare", frInf: "louer, féliciter", transitif: true,
+                    lat: ["laudo", "laudas", "laudat", "laudamus", "laudatis", "laudant"],
+                    fr: [["loue", "félicite", "felicite"], ["loues", "félicites", "felicites"], ["loue", "félicite", "felicite"], ["louons", "félicitons", "felicitons"], ["louez", "félicitez", "felicitez"], ["louent", "félicitent", "felicitent"]]
+                },
+                spectare: {
+                    inf: "spectare", frInf: "regarder, observer", transitif: true,
+                    lat: ["specto", "spectas", "spectat", "spectamus", "spectatis", "spectant"],
+                    fr: [["regarde", "observe"], ["regardes", "observes"], ["regarde", "observe"], ["regardons", "observons"], ["regardez", "observez"], ["regardent", "observent"]]
+                },
+                vocare: {
+                    inf: "vocare", frInf: "appeler", transitif: true,
+                    lat: ["voco", "vocas", "vocat", "vocamus", "vocatis", "vocant"],
+                    fr: [["appelle"], ["appelles"], ["appelle"], ["appelons"], ["appelez"], ["appellent"]]
+                },
+                audire: {
+                    inf: "audire", frInf: "écouter, entendre", transitif: true,
+                    lat: ["audio", "audis", "audit", "audimus", "auditis", "audiunt"],
+                    fr: [["écoute", "ecoute", "entends"], ["écoutes", "ecoutes", "entends"], ["écoute", "ecoute", "entend"], ["écoutons", "ecoutons", "entendons"], ["écoutez", "ecoutez", "entendez"], ["écoutent", "ecoutent", "entendent"]]
+                },
+                videre: {
+                    inf: "videre", frInf: "voir", transitif: true,
+                    lat: ["video", "vides", "videt", "videmus", "videtis", "vident"],
+                    fr: [["vois"], ["vois"], ["voit"], ["voyons"], ["voyez"], ["voient"]]
+                },
+                celare: {
+                    inf: "celare", frInf: "cacher", transitif: true,
+                    lat: ["celo", "celas", "celat", "celamus", "celatis", "celant"],
+                    fr: [["cache"], ["caches"], ["cache"], ["cachons"], ["cachez"], ["cachent"]]
+                },
+                clamare: {
+                    inf: "clamare", frInf: "crier, s'exclamer", transitif: false,
+                    lat: ["clamo", "clamas", "clamat", "clamamus", "clamatis", "clamant"],
+                    fr: [["crie"], ["cries"], ["crie"], ["crions"], ["criez"], ["crient"]]
+                },
+                ridere: {
+                    inf: "ridere", frInf: "rire", transitif: false,
+                    lat: ["rideo", "rides", "ridet", "ridemus", "ridetis", "rident"],
+                    fr: [["ris"], ["ris"], ["rit"], ["rions"], ["riez"], ["rient"]]
+                },
+                respondere: {
+                    inf: "respondere", frInf: "répondre", transitif: false,
+                    lat: ["respondeo", "respondes", "respondet", "respondemus", "respondetis", "respondent"],
+                    fr: [["réponds", "reponds"], ["réponds", "reponds"], ["répond", "repond"], ["répondons", "repondons"], ["répondez", "repondez"], ["répondent", "repondent"]]
+                },
+                dicere: {
+                    inf: "dicere", frInf: "dire, parler", transitif: false,
+                    lat: ["dico", "dicis", "dicit", "dicimus", "dicitis", "dicunt"],
+                    fr: [["dis", "parle"], ["dis", "parles"], ["dit", "parle"], ["disons", "parlons"], ["dites", "parlez"], ["disent", "parlent"]]
+                },
+                dare: {
+                    inf: "dare", frInf: "donner", transitif: true,
+                    lat: ["do", "das", "dat", "damus", "datis", "dant"],
+                    fr: [["donne"], ["donnes"], ["donne"], ["donnons"], ["donnez"], ["donnent"]]
+                }
+            },
+
+            subjPronouns: [
+                { pIdx: 0, lat: "ego", fr: ["je", "moi je"], label: "1re pers. sg." },
+                { pIdx: 1, lat: "tu",  fr: ["tu", "toi tu"], label: "2e pers. sg." },
+                { pIdx: 3, lat: "nos", fr: ["nous"], label: "1re pers. pl." },
+                { pIdx: 4, lat: "vos", fr: ["vous"], label: "2e pers. pl." }
+            ],
+
+            reflCases: [
+                { form: "se", cas: "Accusatif (COD)", sens: "se, soi", ex: "Actor se laudat." },
+                { form: "sui", cas: "Génitif (CDN)", sens: "de soi", ex: "Amor sui (l'amour de soi)." },
+                { form: "sibi", cas: "Datif (COI)", sens: "à soi, pour soi", ex: "Actor sibi personam dat." },
+                { form: "se / a se", cas: "Ablatif", sens: "par soi, avec soi", ex: "A se (par soi-même)." }
+            ]
+        };
+
+        /* =====================================================================
+           UTILITAIRES
+           ===================================================================== */
+        function randInt(max) { return Math.floor(Math.random() * max); }
+        function pick(arr) { return arr[randInt(arr.length)]; }
+        function shuffle(arr) {
+            const copy = arr.slice();
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = randInt(i + 1);
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+        function capitalize(str) { return str ? str.charAt(0).toUpperCase() + str.slice(1) : ""; }
+        function startsVowel(str) { return /^[aeiouyhàâéèêëîïôùû]/i.test(str); }
+
+        function elide(pron, verb) {
+            if (pron === "je") return startsVowel(verb) ? `j'${verb}` : `je ${verb}`;
+            if (pron === "me") return startsVowel(verb) ? `m'${verb}` : `me ${verb}`;
+            if (pron === "te") return startsVowel(verb) ? `t'${verb}` : `te ${verb}`;
+            if (pron === "se") return startsVowel(verb) ? `s'${verb}` : `se ${verb}`;
+            if (pron === "le" || pron === "la") return startsVowel(verb) ? `l'${verb}` : `${pron} ${verb}`;
+            if (pron === "ne") return startsVowel(verb) ? `n'${verb}` : `ne ${verb}`;
+            return `${pron} ${verb}`;
+        }
+
+        function normalizeFr(str) {
+            return String(str || "")
+                .toLowerCase()
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .replace(/[’`]/g, "'")
+                .replace(/[-.,!?;:«»"()]/g, " ")
+                .replace(/\s+/g, " ")
+                .trim();
+        }
+
+        function normalizeLatin(str) {
+            return String(str || "")
+                .toLowerCase()
+                .replace(/[.,!?;:\s]+/g, " ")
+                .trim();
+        }
+
+        /* =====================================================================
+           MOTEUR PROCÉDURAL INFINI — JALON 8
+           File anti-répétition sur les 12 derniers tirages par mode.
+           ===================================================================== */
+        class ProceduralEngine {
+            constructor(data, historySize = 12) {
+                this.data = data;
+                this.historySize = historySize;
+                this.history = { qcm: [], saisie: [], version: [] };
+            }
+
+            remember(bucket, key) {
+                const list = this.history[bucket];
+                list.push(key);
+                if (list.length > this.historySize) list.shift();
+            }
+
+            generateUnique(bucket, fn, maxTries = 35) {
+                let candidate = null;
+                for (let i = 0; i < maxTries; i++) {
+                    candidate = fn();
+                    if (!this.history[bucket].includes(candidate.uid)) {
+                        this.remember(bucket, candidate.uid);
+                        return candidate;
+                    }
+                }
+                this.remember(bucket, candidate.uid);
+                return candidate;
+            }
+
+            /* -----------------------------------------------------------------
+               MODE 1 : 🎯 QCM GUIDÉ (INFINI — 5 FILTRES)
+               ----------------------------------------------------------------- */
+            nextQcm(filter = "all") {
+                return this.generateUnique("qcm", () => {
+                    let types = ["subj", "duel", "refl_cases", "trap3"];
+                    if (filter !== "all") types = [filter];
+                    const type = pick(types);
+
+                    /* A. Pronoms sujets (ego / tu / nos / vos) */
+                    if (type === "subj") {
+                        const sp = pick(this.data.subjPronouns);
+                        const vk = pick(Object.keys(this.data.verbs));
+                        const v = this.data.verbs[vk];
+                        const vLat = v.lat[sp.pIdx];
+                        const correct = sp.lat;
+                        const options = shuffle(["ego", "tu", "nos", "vos"]);
+
+                        return {
+                            uid: `qcm:subj:${vk}:${sp.pIdx}`,
+                            tag: "Pronoms sujets (ego/tu/nos/vos)",
+                            badgeClass: "sujet",
+                            badgeText: `Pronom sujet (${sp.label})`,
+                            question: `Quel pronom personnel sujet correspond au verbe <span class="latin u-word">${vLat}</span> (${v.inf})&nbsp;?`,
+                            options,
+                            answer: options.indexOf(correct),
+                            explanation: `<span class="latin">${vLat}</span> est à la <strong>${sp.label}</strong> ➜ le pronom sujet correspondant est <strong><span class="latin">${correct}</span></strong>.`
+                        };
+                    }
+
+                    /* B. Duel Réfléchi vs Non-Réfléchi en contexte */
+                    if (type === "duel") {
+                        const charKey = pick(["actor", "dominus", "spectator", "servus", "puella"]);
+                        const ch = this.data.characters[charKey];
+                        const vk = pick(["laudare", "spectare", "celare", "vocare"]);
+                        const v = this.data.verbs[vk];
+                        const isRefl = Math.random() < 0.5;
+                        const pron = isRefl ? "se" : pick(["eum", "eam"]);
+                        const sent = `${capitalize(ch.nom)} <span class="u-word">${pron}</span> ${v.lat[2]}.`;
+
+                        const correct = isRefl
+                            ? `${capitalize(ch.sgFr)} lui-même / elle-même (pronom réfléchi)`
+                            : `Une autre personne (${pron === "eum" ? "un personnage masculin" : "un personnage féminin"}, non-réfléchi)`;
+
+                        const other = !isRefl
+                            ? `${capitalize(ch.sgFr)} lui-même / elle-même (pronom réfléchi)`
+                            : `Une autre personne (pronom non-réfléchi)`;
+
+                        const options = shuffle([
+                            correct,
+                            other,
+                            "Les spectateurs (pluriel)",
+                            "Le narrateur (1re personne : moi)"
+                        ]);
+
+                        return {
+                            uid: `qcm:duel:${charKey}:${vk}:${pron}`,
+                            tag: "Réfléchi vs Non-Réfléchi",
+                            badgeClass: isRefl ? "refl" : "nonrefl",
+                            badgeText: isRefl ? "🟢 Pronom réfléchi (se)" : `🔵 Pronom non-réfléchi (${pron})`,
+                            question: `Dans la réplique <span class="latin">${sent}</span>, à qui renvoie le pronom souligné&nbsp;?`,
+                            options,
+                            answer: options.indexOf(correct),
+                            explanation: isRefl
+                                ? `<strong><span class="latin">se</span></strong> est le pronom <strong>réfléchi</strong>&nbsp;: il renvoie toujours au sujet (<span class="latin">${ch.nom}</span>).`
+                                : `<strong><span class="latin">${pron}</span></strong> est un pronom <strong>non-réfléchi</strong>&nbsp;: il désigne forcément <strong>une autre personne</strong> que le sujet.`
+                        };
+                    }
+
+                    /* C. Cas du réfléchi (se / sui / sibi / a se) */
+                    if (type === "refl_cases") {
+                        const rc = pick(this.data.reflCases);
+                        const askForm = Math.random() < 0.55;
+                        if (askForm) {
+                            const correct = rc.form;
+                            const options = shuffle(this.data.reflCases.map(x => x.form));
+                            return {
+                                uid: `qcm:rcf:${rc.form}`,
+                                tag: "Cas du réfléchi (se/sui/sibi)",
+                                badgeClass: "refl",
+                                badgeText: `🟢 Réfléchi — ${rc.cas}`,
+                                question: `Quelle forme du pronom réfléchi signifie «&nbsp;<strong>${rc.sens}</strong>&nbsp;» (${rc.cas})&nbsp;?`,
+                                options,
+                                answer: options.indexOf(correct),
+                                explanation: `Au <strong>${rc.cas}</strong>, le pronom réfléchi est <strong><span class="latin">${rc.form}</span></strong> («&nbsp;${rc.sens}&nbsp;»). Ex.&nbsp;: <span class="latin">${rc.ex}</span>`
+                            };
+                        } else {
+                            const correct = `${rc.cas} (« ${rc.sens} »)`;
+                            const options = shuffle(this.data.reflCases.map(x => `${x.cas} (« ${x.sens} »)`));
+                            return {
+                                uid: `qcm:rcc:${rc.form}`,
+                                tag: "Cas du réfléchi (se/sui/sibi)",
+                                badgeClass: "refl",
+                                badgeText: `🟢 Réfléchi — ${rc.cas}`,
+                                question: `À quel cas correspond la forme du pronom réfléchi <span class="latin u-word">${rc.form}</span>&nbsp;?`,
+                                options,
+                                answer: options.indexOf(correct),
+                                explanation: `<span class="latin">${rc.form}</span> est le <strong>${rc.cas}</strong> du pronom réfléchi («&nbsp;${rc.sens}&nbsp;»).`
+                            };
+                        }
+                    }
+
+                    /* D. Piège 3e personne (pas de pronom sujet il/elle en latin) */
+                    const vk = pick(["clamare", "ridere", "respondere", "dicere", "audire"]);
+                    const v = this.data.verbs[vk];
+                    const isPl = Math.random() < 0.45;
+                    const pIdx = isPl ? 5 : 2;
+                    const pronFr = isPl ? pick(["ils", "elles"]) : pick(["il", "elle"]);
+                    const frPhrase = `${pronFr} ${v.fr[pIdx][0]}`;
+                    const correct = `${capitalize(v.lat[pIdx])}. (sans pronom sujet)`;
+                    const options = shuffle([
+                        correct,
+                        `Se ${v.lat[pIdx]}.`,
+                        `Eum ${v.lat[pIdx]}.`,
+                        `Tu ${v.lat[pIdx]}.`
+                    ]);
+
+                    return {
+                        uid: `qcm:trap3:${vk}:${pIdx}`,
+                        tag: "⚠️ Piège 3e personne",
+                        badgeClass: "sujet",
+                        badgeText: "⚠️ Pas de pronom sujet de 3e pers.",
+                        question: `Comment traduit-on «&nbsp;<strong>${capitalize(frPhrase)}</strong>&nbsp;» en latin&nbsp;?`,
+                        options,
+                        answer: options.indexOf(correct),
+                        explanation: `En latin, il n'y a <strong>pas de pronom personnel sujet de 3<sup>e</sup> personne</strong> (il/elle/ils/elles)&nbsp;: la terminaison du verbe (<strong>-${isPl ? "nt" : "t"}</strong>) suffit ➜ <span class="latin">${capitalize(v.lat[pIdx])}.</span>`
+                    };
+                });
+            }
+
+            /* -----------------------------------------------------------------
+               MODE 2 : 🏋️ GYMNASTIQUE DES FORMES (SAISIE LIBRE, INFINI)
+               ----------------------------------------------------------------- */
+            nextSaisie(filter = "all") {
+                return this.generateUnique("saisie", () => {
+                    const sub = filter === "all" ? pick(["fill", "subjverb"]) : filter;
+
+                    if (sub === "fill") {
+                        const templates = [
+                            { fr: "Le maître se regarde (lui-même).", lat: "Dominus [____] spectat.", ans: "se", hint: "Action réfléchie (COD sur le sujet) ➜ Accusatif du réfléchi." },
+                            { fr: "L'acteur se loue (lui-même).", lat: "Actor [____] laudat.", ans: "se", hint: "L'acteur se félicite lui-même ➜ pronom réfléchi à l'Accusatif." },
+                            { fr: "L'esclave se cache (lui-même).", lat: "Servus [____] celat.", ans: "se", hint: "Pronom réfléchi COD (se, soi)." },
+                            { fr: "Le spectateur le regarde (l'acteur).", lat: "Spectator [____] spectat.", ans: "eum", hint: "Une autre personne (masculin, COD) ➜ Accusatif masculin non-réfléchi." },
+                            { fr: "Le spectateur la regarde (la jeune fille).", lat: "Spectator [____] spectat.", ans: "eam", hint: "Une autre personne (féminin, COD) ➜ Accusatif féminin non-réfléchi." },
+                            { fr: "Le maître l'écoute (l'acteur).", lat: "Dominus [____] audit.", ans: "eum", hint: "Une autre personne (masculin, COD) ➜ non-réfléchi." },
+                            { fr: "L'acteur l'appelle (la jeune fille).", lat: "Actor [____] vocat.", ans: "eam", hint: "Une autre personne (féminin, COD) ➜ non-réfléchi." },
+                            { fr: "L'acteur se donne un masque (à soi).", lat: "Actor [____] personam dat.", ans: "sibi", hint: "Destinataire = le sujet lui-même (à soi) ➜ Datif du réfléchi." },
+                            { fr: "Le maître lui donne une pièce (à un autre).", lat: "Dominus [____] fabulam dat.", ans: "ei", hint: "Destinataire = une autre personne (lui / à lui) ➜ Datif non-réfléchi." },
+                            { fr: "Tu m'appelles.", lat: "Tu [____] vocas.", ans: "me", hint: "Pronom personnel complément de 1re personne du singulier (me / moi)." },
+                            { fr: "Je te loue.", lat: "Ego [____] laudo.", ans: "te", hint: "Pronom personnel complément de 2e personne du singulier (te / toi)." },
+                            { fr: "Le spectateur nous regarde.", lat: "Spectator [____] spectat.", ans: "nos", hint: "Pronom personnel complément de 1re personne du pluriel (nous)." },
+                            { fr: "Nous vous écoutons.", lat: "Nos [____] audimus.", ans: "vos", hint: "Pronom personnel complément de 2e personne du pluriel (vous)." }
+                        ];
+                        const tpl = pick(templates);
+                        return {
+                            uid: `sai:fill:${tpl.lat}:${tpl.ans}`,
+                            tag: "Compléter par le bon pronom",
+                            prompt: `Complète la réplique latine avec le bon pronom&nbsp;: <div class="latin-display" style="margin-top:8px;">${tpl.lat}</div><div style="font-size:0.9rem; color:var(--text-muted);">Traduction&nbsp;: <em>«&nbsp;${tpl.fr}&nbsp;»</em></div>`,
+                            expected: tpl.ans,
+                            hint: tpl.hint,
+                            explanation: `La réplique complète est&nbsp;: <span class="latin">${tpl.lat.replace("[____]", `<strong>${tpl.ans}</strong>`)}</span> (<em>${tpl.fr}</em>).`
+                        };
+                    }
+
+                    /* Pronom sujet + Verbe */
+                    const sp = pick(this.data.subjPronouns);
+                    const vk = pick(Object.keys(this.data.verbs));
+                    const v = this.data.verbs[vk];
+                    const vLat = v.lat[sp.pIdx];
+                    return {
+                        uid: `sai:sv:${vk}:${sp.pIdx}`,
+                        tag: "Pronom sujet + Verbe",
+                        prompt: `Quel <strong>pronom personnel sujet</strong> latin correspond au verbe <span class="latin">${vLat}</span> (${v.inf}, ${v.frInf})&nbsp;?`,
+                        expected: sp.lat,
+                        hint: `Regarde la terminaison de <span class="latin">${vLat}</span>&nbsp;: c'est la <strong>${sp.label}</strong>.`,
+                        explanation: `<span class="latin">${vLat}</span> est à la <strong>${sp.label}</strong> ➜ pronom sujet <strong><span class="latin">${sp.lat}</span></strong>.`
+                    };
+                });
+            }
+
+            /* -----------------------------------------------------------------
+               MODE 3 : 📜 ATELIER VERSION (SAISIE LIBRE INTELLIGENTE)
+               ----------------------------------------------------------------- */
+            nextVersion(level = 1) {
+                return this.generateUnique("version", () => {
+                    return Number(level) === 2 ? this.generateLevel2Sentence() : this.generateLevel1Sentence();
+                });
+            }
+
+            /* Niveau 1 : Répliques simples */
+            generateLevel1Sentence() {
+                const pattern = pick(["refl_3", "nonrefl_3", "pers_12", "dat_3"]);
+                const tokens = [];
+                const validSet = new Set();
+                const reflMixSet = new Set();
+                const wrongPersSet = new Set();
+                const noNegSet = new Set();
+                const vocab = [];
+                let refFr = "";
+                let hasNeg = false;
+
+                if (pattern === "refl_3" || pattern === "nonrefl_3") {
+                    const isRefl = pattern === "refl_3";
+                    const chKey = pick(["actor", "dominus", "spectator", "servus", "puella"]);
+                    const ch = this.data.characters[chKey];
+                    const vk = pick(["laudare", "spectare", "vocare", "celare", "audire"]);
+                    const v = this.data.verbs[vk];
+                    const pronLat = isRefl ? "se" : pick(["eum", "eam"]);
+                    const useScaena = Math.random() < 0.35;
+                    hasNeg = Math.random() < 0.25;
+
+                    tokens.push({ word: ch.nom, role: "Nom. sg. (Sujet)", type: "sujet" });
+                    if (useScaena) tokens.push({ word: "in scaena", role: "Abl. sg. (CC Lieu)", type: "lieu" });
+                    tokens.push({ word: pronLat, role: isRefl ? "Réfléchi Acc. (COD)" : "Non-réfléchi Acc. (COD)", type: isRefl ? "refl" : "nonrefl" });
+                    if (hasNeg) tokens.push({ word: "non", role: "Négation", type: "verbe" });
+                    tokens.push({ word: v.lat[2], role: "Verbe (3e sg.)", type: "verbe" });
+
+                    const frPron = isRefl ? "se" : (pronLat === "eum" ? "le" : "la");
+                    const oppProns = isRefl ? ["le", "la"] : ["se"];
+                    const lieuAlts = useScaena ? ["sur la scène", "sur la scene", "en scène", "en scene"] : [""];
+
+                    const buildFr = (s, pr, vf, neg, l) => {
+                        const core = neg ? `${elide("ne", elide(pr, vf))} pas` : elide(pr, vf);
+                        return l ? [`${s} ${core} ${l}`, `${l} ${s} ${core}`] : [`${s} ${core}`];
+                    };
+
+                    refFr = capitalize(buildFr(ch.sgFr, frPron, v.fr[2][0], hasNeg, lieuAlts[0])[0]) + ".";
+                    for (const s of ch.alts) for (const vf of v.fr[2]) for (const l of lieuAlts) {
+                        for (const ph of buildFr(s, frPron, vf, hasNeg, l)) {
+                            validSet.add(normalizeFr(ph));
+                            if (isRefl) {
+                                validSet.add(normalizeFr(`${ph} lui meme`));
+                                validSet.add(normalizeFr(`${ph} elle meme`));
+                            }
+                        }
+                        if (hasNeg) {
+                            for (const ph of buildFr(s, frPron, vf, false, l)) noNegSet.add(normalizeFr(ph));
+                        }
+                        for (const op of oppProns) {
+                            for (const ph of buildFr(s, op, vf, hasNeg, l)) reflMixSet.add(normalizeFr(ph));
+                        }
+                    }
+
+                    vocab.push({ mot: ch.cite, sens: ch.sgFr }, { mot: v.inf, sens: v.frInf });
+                    if (useScaena) vocab.push({ mot: "in scaena", sens: "sur la scène" });
+                } else if (pattern === "pers_12") {
+                    const pair = pick([
+                        { sp: 0, op: "te", opFr: "te" },
+                        { sp: 1, op: "me", opFr: "me" },
+                        { sp: 3, op: "vos", opFr: "vous" },
+                        { sp: 4, op: "nos", opFr: "nous" }
+                    ]);
+                    const subj = this.data.subjPronouns.find(x => x.pIdx === pair.sp);
+                    const vk = pick(["laudare", "spectare", "vocare", "audire", "videre"]);
+                    const v = this.data.verbs[vk];
+                    hasNeg = Math.random() < 0.3;
+
+                    tokens.push({ word: subj.lat, role: `Pron. sujet (${subj.label})`, type: "sujet" });
+                    tokens.push({ word: pair.op, role: "Pron. pers. (COD)", type: "pers" });
+                    if (hasNeg) tokens.push({ word: "non", role: "Négation", type: "verbe" });
+                    tokens.push({ word: v.lat[pair.sp], role: `Verbe (${subj.label})`, type: "verbe" });
+
+                    const buildP = (sFr, opFr, vf, neg) => {
+                        const vp = neg ? `${elide("ne", elide(opFr, vf))} pas` : elide(opFr, vf);
+                        return `${sFr} ${vp}`;
+                    };
+
+                    refFr = capitalize(buildP(subj.fr[0], pair.opFr, v.fr[pair.sp][0], hasNeg)) + ".";
+                    for (const sFr of subj.fr) for (const vf of v.fr[pair.sp]) {
+                        validSet.add(normalizeFr(buildP(sFr, pair.opFr, vf, hasNeg)));
+                        if (hasNeg) noNegSet.add(normalizeFr(buildP(sFr, pair.opFr, vf, false)));
+                    }
+                    /* Erreur de personne */
+                    for (const otherS of this.data.subjPronouns.filter(x => x.pIdx !== pair.sp)) {
+                        for (const vf of v.fr[otherS.pIdx]) {
+                            wrongPersSet.add(normalizeFr(buildP(otherS.fr[0], pair.opFr, vf, hasNeg)));
+                        }
+                    }
+
+                    vocab.push({ mot: subj.lat, sens: subj.fr[0] }, { mot: pair.op, sens: pair.opFr }, { mot: v.inf, sens: v.frInf });
+                } else {
+                    /* Datif 3e pers. : sibi vs ei + dare */
+                    const chKey = pick(["actor", "dominus", "puer", "puella"]);
+                    const ch = this.data.characters[chKey];
+                    const objKey = pick(["persona", "fabula"]);
+                    const obj = this.data.objects[objKey];
+                    const isRefl = Math.random() < 0.5;
+                    const pronLat = isRefl ? "sibi" : "ei";
+
+                    tokens.push({ word: ch.nom, role: "Nom. sg. (Sujet)", type: "sujet" });
+                    tokens.push({ word: pronLat, role: isRefl ? "Réfléchi Dat. (COI)" : "Non-réfléchi Dat. (COI)", type: isRefl ? "refl" : "nonrefl" });
+                    tokens.push({ word: obj.acc, role: "Acc. sg. (COD)", type: "cod" });
+                    tokens.push({ word: "dat", role: "Verbe (3e sg.)", type: "verbe" });
+
+                    refFr = isRefl
+                        ? capitalize(`${ch.sgFr} se donne ${obj.sgFr}.`)
+                        : capitalize(`${ch.sgFr} lui donne ${obj.sgFr}.`);
+
+                    for (const s of ch.alts) for (const o of obj.alts) {
+                        if (isRefl) {
+                            validSet.add(normalizeFr(`${s} se donne ${o}`));
+                            validSet.add(normalizeFr(`${s} donne ${o} a soi`));
+                            validSet.add(normalizeFr(`${s} se donne ${o} a lui meme`));
+                            reflMixSet.add(normalizeFr(`${s} lui donne ${o}`));
+                        } else {
+                            validSet.add(normalizeFr(`${s} lui donne ${o}`));
+                            validSet.add(normalizeFr(`${s} donne ${o} a lui`));
+                            validSet.add(normalizeFr(`${s} donne ${o} a elle`));
+                            reflMixSet.add(normalizeFr(`${s} se donne ${o}`));
+                        }
+                    }
+
+                    vocab.push({ mot: ch.cite, sens: ch.sgFr }, { mot: obj.cite, sens: obj.sgFr }, { mot: "dare", sens: "donner" });
+                }
+
+                tokens[0].display = capitalize(tokens[0].word);
+                for (let i = 1; i < tokens.length; i++) tokens[i].display = tokens[i].word;
+                const latin = tokens.map(t => t.display).join(" ") + ".";
+
+                return {
+                    uid: `v1:${latin}`,
+                    level: 1,
+                    latin,
+                    reference: refFr,
+                    tokens,
+                    validSet,
+                    reflMixSet,
+                    wrongPersSet,
+                    noNegSet,
+                    hasNeg,
+                    vocab: shuffle(vocab)
+                };
+            }
+
+            /* Niveau 2 : Dialogues & répliques coordonnées (et / sed / semper / in scaena) */
+            generateLevel2Sentence() {
+                const templates = [
+                    {
+                        uid: "v2:ego_tu_non_audis",
+                        latin: "Ego clamo, sed tu me non audis.",
+                        reference: "Je crie, mais tu ne m'écoutes pas.",
+                        tokens: [
+                            { display: "Ego", role: "Pron. sujet (1re sg.)", type: "sujet" },
+                            { display: "clamo,", role: "Verbe (1re sg.)", type: "verbe" },
+                            { display: "sed", role: "Conjonction", type: "lieu" },
+                            { display: "tu", role: "Pron. sujet (2e sg.)", type: "sujet" },
+                            { display: "me", role: "Pron. pers. (COD)", type: "pers" },
+                            { display: "non audis.", role: "Nég. + Verbe (2e sg.)", type: "verbe" }
+                        ],
+                        build: () => {
+                            const valid = new Set();
+                            const noNeg = new Set();
+                            for (const s1 of ["je crie", "moi je crie"]) {
+                                for (const v2 of ["ecoutes", "entends"]) {
+                                    valid.add(normalizeFr(`${s1} mais tu ne m'${v2} pas`));
+                                    valid.add(normalizeFr(`${s1} mais toi tu ne m'${v2} pas`));
+                                    noNeg.add(normalizeFr(`${s1} mais tu m'${v2}`));
+                                }
+                            }
+                            return { validSet: valid, noNegSet: noNeg, reflMixSet: new Set() };
+                        },
+                        hasNeg: true,
+                        vocab: [{ mot: "clamare", sens: "crier" }, { mot: "sed", sens: "mais" }, { mot: "audire", sens: "écouter, entendre" }]
+                    },
+                    {
+                        uid: "v2:actor_se_spectator_eum",
+                        latin: "Actor se semper laudat, sed spectator eum non laudat.",
+                        reference: "L'acteur se loue toujours, mais le spectateur ne le loue pas.",
+                        tokens: [
+                            { display: "Actor", role: "Nom. sg. (Sujet)", type: "sujet" },
+                            { display: "se", role: "Réfléchi Acc. (COD)", type: "refl" },
+                            { display: "semper", role: "Adverbe", type: "lieu" },
+                            { display: "laudat,", role: "Verbe (3e sg.)", type: "verbe" },
+                            { display: "sed", role: "Conjonction", type: "lieu" },
+                            { display: "spectator", role: "Nom. sg. (Sujet)", type: "sujet" },
+                            { display: "eum", role: "Non-réfléchi Acc.", type: "nonrefl" },
+                            { display: "non laudat.", role: "Nég. + Verbe", type: "verbe" }
+                        ],
+                        build: () => {
+                            const valid = new Set();
+                            const reflMix = new Set();
+                            const noNeg = new Set();
+                            for (const a of this.data.characters.actor.alts) {
+                                for (const sp of this.data.characters.spectator.alts) {
+                                    for (const v of ["loue", "felicite"]) {
+                                        valid.add(normalizeFr(`${a} se ${v} toujours mais ${sp} ne le ${v} pas`));
+                                        valid.add(normalizeFr(`${a} se ${v} toujours lui meme mais ${sp} ne le ${v} pas`));
+                                        reflMix.add(normalizeFr(`${a} le ${v} toujours mais ${sp} ne se ${v} pas`));
+                                        reflMix.add(normalizeFr(`${a} se ${v} toujours mais ${sp} ne se ${v} pas`));
+                                        noNeg.add(normalizeFr(`${a} se ${v} toujours mais ${sp} le ${v}`));
+                                    }
+                                }
+                            }
+                            return { validSet: valid, reflMixSet: reflMix, noNegSet: noNeg };
+                        },
+                        hasNeg: true,
+                        vocab: [{ mot: "actor", sens: "l'acteur" }, { mot: "semper", sens: "toujours" }, { mot: "laudare", sens: "louer, féliciter" }, { mot: "spectator", sens: "le spectateur" }]
+                    },
+                    {
+                        uid: "v2:nos_vos_in_scaena",
+                        latin: "Nos vos in scaena spectamus et ridemus.",
+                        reference: "Nous vous regardons sur la scène et nous rions.",
+                        tokens: [
+                            { display: "Nos", role: "Pron. sujet (1re pl.)", type: "sujet" },
+                            { display: "vos", role: "Pron. pers. (COD)", type: "pers" },
+                            { display: "in scaena", role: "Abl. sg. (CC Lieu)", type: "lieu" },
+                            { display: "spectamus", role: "Verbe (1re pl.)", type: "verbe" },
+                            { display: "et", role: "Conjonction", type: "lieu" },
+                            { display: "ridemus.", role: "Verbe (1re pl.)", type: "verbe" }
+                        ],
+                        build: () => {
+                            const valid = new Set();
+                            for (const v1 of ["regardons", "observons"]) {
+                                for (const l of ["sur la scene", "en scene"]) {
+                                    valid.add(normalizeFr(`nous vous ${v1} ${l} et nous rions`));
+                                    valid.add(normalizeFr(`nous vous ${v1} ${l} et rions`));
+                                }
+                            }
+                            return { validSet: valid, reflMixSet: new Set(), noNegSet: new Set() };
+                        },
+                        hasNeg: false,
+                        vocab: [{ mot: "nos", sens: "nous" }, { mot: "vos", sens: "vous" }, { mot: "in scaena", sens: "sur la scène" }, { mot: "spectare", sens: "regarder" }, { mot: "ridere", sens: "rire" }]
+                    },
+                    {
+                        uid: "v2:dominus_vocat_servus_celat",
+                        latin: "Dominus eum vocat, sed servus se celat.",
+                        reference: "Le maître l'appelle, mais l'esclave se cache.",
+                        tokens: [
+                            { display: "Dominus", role: "Nom. sg. (Sujet)", type: "sujet" },
+                            { display: "eum", role: "Non-réfléchi Acc.", type: "nonrefl" },
+                            { display: "vocat,", role: "Verbe (3e sg.)", type: "verbe" },
+                            { display: "sed", role: "Conjonction", type: "lieu" },
+                            { display: "servus", role: "Nom. sg. (Sujet)", type: "sujet" },
+                            { display: "se", role: "Réfléchi Acc. (COD)", type: "refl" },
+                            { display: "celat.", role: "Verbe (3e sg.)", type: "verbe" }
+                        ],
+                        build: () => {
+                            const valid = new Set();
+                            const reflMix = new Set();
+                            for (const d of this.data.characters.dominus.alts) {
+                                for (const s of this.data.characters.servus.alts) {
+                                    valid.add(normalizeFr(`${d} l'appelle mais ${s} se cache`));
+                                    reflMix.add(normalizeFr(`${d} s'appelle mais ${s} le cache`));
+                                    reflMix.add(normalizeFr(`${d} l'appelle mais ${s} le cache`));
+                                }
+                            }
+                            return { validSet: valid, reflMixSet: reflMix, noNegSet: new Set() };
+                        },
+                        hasNeg: false,
+                        vocab: [{ mot: "dominus", sens: "le maître" }, { mot: "vocare", sens: "appeler" }, { mot: "servus", sens: "l'esclave" }, { mot: "celare", sens: "cacher" }]
+                    },
+                    {
+                        uid: "v2:tu_me_vocas_respondeo",
+                        latin: "Tu me vocas et ego respondeo.",
+                        reference: "Tu m'appelles et je réponds.",
+                        tokens: [
+                            { display: "Tu", role: "Pron. sujet (2e sg.)", type: "sujet" },
+                            { display: "me", role: "Pron. pers. (COD)", type: "pers" },
+                            { display: "vocas", role: "Verbe (2e sg.)", type: "verbe" },
+                            { display: "et", role: "Conjonction", type: "lieu" },
+                            { display: "ego", role: "Pron. sujet (1re sg.)", type: "sujet" },
+                            { display: "respondeo.", role: "Verbe (1re sg.)", type: "verbe" }
+                        ],
+                        build: () => {
+                            const valid = new Set();
+                            for (const s1 of ["tu m'appelles", "toi tu m'appelles"]) {
+                                for (const s2 of ["je reponds", "moi je reponds"]) {
+                                    valid.add(normalizeFr(`${s1} et ${s2}`));
+                                }
+                            }
+                            return { validSet: valid, reflMixSet: new Set(), noNegSet: new Set() };
+                        },
+                        hasNeg: false,
+                        vocab: [{ mot: "tu", sens: "tu" }, { mot: "me", sens: "me" }, { mot: "vocare", sens: "appeler" }, { mot: "ego", sens: "je" }, { mot: "respondere", sens: "répondre" }]
+                    }
+                ];
+
+                const tpl = pick(templates);
+                const built = tpl.build();
+                return {
+                    uid: tpl.uid,
+                    level: 2,
+                    latin: tpl.latin,
+                    reference: tpl.reference,
+                    tokens: tpl.tokens,
+                    validSet: built.validSet,
+                    reflMixSet: built.reflMixSet,
+                    wrongPersSet: new Set(),
+                    noNegSet: built.noNegSet,
+                    hasNeg: tpl.hasNeg,
+                    vocab: shuffle(tpl.vocab)
+                };
+            }
+
+            evaluateVersion(sentenceObj, raw) {
+                const norm = normalizeFr(raw);
+                if (sentenceObj.validSet.has(norm)) return { status: "ok" };
+                if (sentenceObj.reflMixSet && sentenceObj.reflMixSet.has(norm)) return { status: "refl_mix" };
+                if (sentenceObj.noNegSet && sentenceObj.noNegSet.has(norm)) return { status: "missing_neg" };
+                if (sentenceObj.hasNeg && !/\bpas\b/.test(norm)) return { status: "missing_neg" };
+                if (sentenceObj.wrongPersSet && sentenceObj.wrongPersSet.has(norm)) return { status: "wrong_pers" };
+                return { status: "err" };
+            }
+        }
+
+        /* =====================================================================
+           ÉTAT GLOBAL & INITIALISATION
+           ===================================================================== */
+        const engine = new ProceduralEngine(JALON_DATA, 12);
+        const sessionStats = { success: 0, streak: 0 };
+        let activeTab = "qcm";
+
+        function recordResult(isOk) {
+            if (isOk) {
+                sessionStats.success++;
+                sessionStats.streak++;
+            } else {
+                sessionStats.streak = 0;
+            }
+            document.getElementById("session-count-pill").innerHTML = `✅ Réussis&nbsp;: ${sessionStats.success}`;
+            document.getElementById("session-streak-pill").innerHTML = `🔥 Série&nbsp;: ${sessionStats.streak}`;
+        }
+
+        function renderDecodageHTML(tokens) {
+            const pills = tokens.map(t => `
+                <span class="gram-pill ${t.type}">
+                    <span class="gp-word">${t.display}</span>
+                    <span class="gp-role">${t.role}</span>
+                </span>
+            `).join("");
+            return `
+                <div class="decodage-wrap">
+                    <div class="decodage-label">Décodage grammatical mot par mot&nbsp;:</div>
+                    <div class="decodage-pills">${pills}</div>
+                </div>
+            `;
+        }
+
+        function initMemo() {
+            const { noms, verbes, adjectifs } = JALON_DATA.lexique;
+            document.getElementById("memo-lexique").innerHTML = `
+                <div>
+                    <div class="lex-cat-title">Noms du théâtre</div>
+                    <div class="lex-pills">
+                        ${noms.map(n => `<span class="lex-pill"><span class="latin">${n.mot}</span>&nbsp;: ${n.sens}</span>`).join("")}
+                    </div>
+                </div>
+                <div>
+                    <div class="lex-cat-title" style="color:var(--verbe);">Verbes de scène</div>
+                    <div class="lex-pills">
+                        ${verbes.map(v => `<span class="lex-pill verb"><span class="latin">${v.mot}</span>&nbsp;: ${v.sens}</span>`).join("")}
+                    </div>
+                </div>
+                <div>
+                    <div class="lex-cat-title">Adjectifs</div>
+                    <div class="lex-pills">
+                        ${adjectifs.map(a => `<span class="lex-pill"><span class="latin">${a.mot}</span>&nbsp;: ${a.sens}</span>`).join("")}
+                    </div>
+                </div>
+            `;
+
+            const btn = document.getElementById("btn-toggle-memo");
+            const panel = document.getElementById("memo-panel");
+            btn.addEventListener("click", () => {
+                const isOpen = panel.classList.toggle("open");
+                btn.setAttribute("aria-expanded", String(isOpen));
+            });
+        }
+
+        function initTabs() {
+            const btns = document.querySelectorAll(".tab-btn");
+            const panels = document.querySelectorAll(".mode-panel");
+            btns.forEach(btn => {
+                btn.addEventListener("click", () => {
+                    activeTab = btn.dataset.mode;
+                    btns.forEach(b => {
+                        b.classList.toggle("active", b === btn);
+                        b.setAttribute("aria-selected", String(b === btn));
+                    });
+                    panels.forEach(p => p.classList.toggle("active", p.id === "panel-" + activeTab));
+                });
+            });
+        }
+
+        /* =====================================================================
+           MODE 1 : 🎯 QCM GUIDÉ (INFINI)
+           ===================================================================== */
+        let qcmFilter = "all";
+        let qcmCount = 0;
+        let qcmAnswered = false;
+
+        function initQcmControls() {
+            const btns = document.querySelectorAll("#qcm-filter-ctrl .seg-btn");
+            btns.forEach(btn => {
+                btn.addEventListener("click", () => {
+                    qcmFilter = btn.dataset.filter;
+                    btns.forEach(b => b.classList.toggle("active", b === btn));
+                    renderNextQcm();
+                });
+            });
+        }
+
+        function renderNextQcm() {
+            qcmCount++;
+            qcmAnswered = false;
+            document.getElementById("qcm-counter").innerHTML = `Question n°&nbsp;${qcmCount}`;
+            const item = engine.nextQcm(qcmFilter);
+            const container = document.getElementById("qcm-container");
+
+            container.innerHTML = `
+                <div class="question-card">
+                    <span class="question-tag">${item.tag}</span>
+                    <div class="question-prompt">${item.question}</div>
+                    <div class="options-grid">
+                        ${item.options.map((opt, i) => `<button type="button" class="option-btn" data-idx="${i}">${opt}</button>`).join("")}
+                    </div>
+                    <div class="feedback-box" id="qcm-feedback"></div>
+                    <div class="next-row">
+                        <span class="kbd-hint" id="qcm-kbd" style="display:none;">Appuie sur <strong>Entrée</strong> pour continuer</span>
+                        <button type="button" class="btn btn-primary" id="qcm-next" style="display:none;">Question suivante ➜</button>
+                    </div>
+                </div>
+            `;
+
+            const btns = container.querySelectorAll(".option-btn");
+            const fb = document.getElementById("qcm-feedback");
+            const nextBtn = document.getElementById("qcm-next");
+            const kbd = document.getElementById("qcm-kbd");
+
+            btns.forEach((btn, i) => {
+                btn.addEventListener("click", () => {
+                    if (qcmAnswered) return;
+                    qcmAnswered = true;
+                    const isOk = i === item.answer;
+                    btns.forEach((b, j) => {
+                        b.disabled = true;
+                        if (j === item.answer) b.classList.add("correct");
+                    });
+                    if (!isOk) btn.classList.add("wrong");
+
+                    recordResult(isOk);
+                    fb.className = `feedback-box visible ${isOk ? "ok" : "err"}`;
+                    fb.innerHTML = `
+                        <span class="role-badge ${item.badgeClass}">${item.badgeText}</span>
+                        <div class="feedback-title">${isOk ? "✅ Optime&nbsp;! Bonne réponse." : "❌ Pas tout à fait..."}</div>
+                        <div>${item.explanation}</div>
+                    `;
+                    nextBtn.style.display = "inline-block";
+                    kbd.style.display = "inline";
+                });
+            });
+
+            nextBtn.addEventListener("click", renderNextQcm);
+        }
+
+        /* =====================================================================
+           MODE 2 : 🏋️ GYMNASTIQUE DES FORMES (SAISIE LIBRE, INFINI)
+           ===================================================================== */
+        let saisieFilter = "all";
+        let saisieCount = 0;
+        let saisieAnswered = false;
+
+        function initSaisieControls() {
+            const btns = document.querySelectorAll("#saisie-filter-ctrl .seg-btn");
+            btns.forEach(btn => {
+                btn.addEventListener("click", () => {
+                    saisieFilter = btn.dataset.filter;
+                    btns.forEach(b => b.classList.toggle("active", b === btn));
+                    renderNextSaisie();
+                });
+            });
+        }
+
+        function renderNextSaisie() {
+            saisieCount++;
+            saisieAnswered = false;
+            document.getElementById("saisie-counter").innerHTML = `Exercice n°&nbsp;${saisieCount}`;
+            const item = engine.nextSaisie(saisieFilter);
+            const container = document.getElementById("saisie-container");
+
+            container.innerHTML = `
+                <div class="question-card">
+                    <span class="question-tag">${item.tag}</span>
+                    <div class="question-prompt">${item.prompt}</div>
+                    <div class="input-row">
+                        <input type="text" class="text-input" id="saisie-input" placeholder="Tape le pronom latin (ex. se, eum, eam, sibi, ei, ego...)" autocomplete="off" spellcheck="false">
+                        <button type="button" class="btn btn-primary" id="saisie-check">Vérifier</button>
+                    </div>
+                    <div class="helper-row">
+                        <button type="button" class="btn btn-gold" id="saisie-hint-btn">💡 Indice</button>
+                    </div>
+                    <div class="hint-box" id="saisie-hint-box">${item.hint}</div>
+                    <div class="feedback-box" id="saisie-feedback"></div>
+                    <div class="next-row">
+                        <span class="kbd-hint" id="saisie-kbd" style="display:none;">Appuie sur <strong>Entrée</strong> pour l'exercice suivant</span>
+                        <button type="button" class="btn btn-primary" id="saisie-next" style="display:none;">Exercice suivant ➜</button>
+                    </div>
+                </div>
+            `;
+
+            const input = document.getElementById("saisie-input");
+            const checkBtn = document.getElementById("saisie-check");
+            const hintBtn = document.getElementById("saisie-hint-btn");
+            const hintBox = document.getElementById("saisie-hint-box");
+            const fb = document.getElementById("saisie-feedback");
+            const nextBtn = document.getElementById("saisie-next");
+            const kbd = document.getElementById("saisie-kbd");
+
+            hintBtn.addEventListener("click", () => {
+                hintBox.classList.add("visible");
+                hintBtn.disabled = true;
+                input.focus();
+            });
+
+            checkBtn.addEventListener("click", () => {
+                if (saisieAnswered) return;
+                const val = normalizeLatin(input.value);
+                if (!val) { input.focus(); return; }
+
+                saisieAnswered = true;
+                const isOk = val === normalizeLatin(item.expected);
+                input.disabled = true;
+                checkBtn.disabled = true;
+                hintBtn.disabled = true;
+
+                recordResult(isOk);
+                fb.className = `feedback-box visible ${isOk ? "ok" : "err"}`;
+                fb.innerHTML = `
+                    <div class="feedback-title">${isOk ? `✅ Bravo&nbsp;! C'est exact (<span class="latin">${item.expected}</span>).` : `❌ La réponse attendue était&nbsp;: <span class="latin">${item.expected}</span>.`}</div>
+                    <div>${item.explanation}</div>
+                `;
+                nextBtn.style.display = "inline-block";
+                kbd.style.display = "inline";
+            });
+
+            nextBtn.addEventListener("click", renderNextSaisie);
+            if (activeTab === "saisie") input.focus();
+        }
+
+        /* =====================================================================
+           MODE 3 : 📜 ATELIER VERSION (SAISIE LIBRE INTELLIGENTE)
+           ===================================================================== */
+        let versionLevel = 1;
+        let versionCount = 0;
+        let versionAnswered = false;
+
+        function initVersionControls() {
+            const btns = document.querySelectorAll("#version-level-ctrl .seg-btn");
+            btns.forEach(btn => {
+                btn.addEventListener("click", () => {
+                    versionLevel = Number(btn.dataset.level);
+                    btns.forEach(b => b.classList.toggle("active", b === btn));
+                    renderNextVersion();
+                });
+            });
+        }
+
+        function renderNextVersion() {
+            versionCount++;
+            versionAnswered = false;
+            document.getElementById("version-counter").innerHTML = `Phrase n°&nbsp;${versionCount}`;
+            const item = engine.nextVersion(versionLevel);
+            const container = document.getElementById("version-container");
+            const vocabHTML = item.vocab.map(v => `<span class="latin">${v.mot}</span>&nbsp;: ${v.sens}`).join(" &nbsp;•&nbsp; ");
+
+            container.innerHTML = `
+                <div class="question-card">
+                    <span class="question-tag">Version Niveau ${item.level}</span>
+                    <div class="question-prompt">Traduis cette réplique latine en français&nbsp;:</div>
+                    <div class="latin-display">${item.latin}</div>
+                    <div class="input-row">
+                        <input type="text" class="text-input" id="version-input" placeholder="Écris ta traduction française ici..." autocomplete="off">
+                        <button type="button" class="btn btn-primary" id="version-check">Vérifier</button>
+                    </div>
+                    <div class="helper-row">
+                        <button type="button" class="btn btn-gold" id="version-vocab-btn">🔍 Aide vocabulaire</button>
+                    </div>
+                    <div class="hint-box" id="version-vocab-box"><strong>Vocabulaire (dans le désordre)&nbsp;:</strong> ${vocabHTML}</div>
+                    <div class="feedback-box" id="version-feedback"></div>
+                    <div class="next-row">
+                        <span class="kbd-hint" id="version-kbd" style="display:none;">Appuie sur <strong>Entrée</strong> pour la phrase suivante</span>
+                        <button type="button" class="btn btn-primary" id="version-next" style="display:none;">Phrase suivante ➜</button>
+                    </div>
+                </div>
+            `;
+
+            const input = document.getElementById("version-input");
+            const checkBtn = document.getElementById("version-check");
+            const vocabBtn = document.getElementById("version-vocab-btn");
+            const vocabBox = document.getElementById("version-vocab-box");
+            const fb = document.getElementById("version-feedback");
+            const nextBtn = document.getElementById("version-next");
+            const kbd = document.getElementById("version-kbd");
+
+            vocabBtn.addEventListener("click", () => {
+                vocabBox.classList.add("visible");
+                vocabBtn.disabled = true;
+                input.focus();
+            });
+
+            checkBtn.addEventListener("click", () => {
+                if (versionAnswered) return;
+                if (!normalizeFr(input.value)) { input.focus(); return; }
+
+                versionAnswered = true;
+                const res = engine.evaluateVersion(item, input.value);
+                input.disabled = true;
+                checkBtn.disabled = true;
+                vocabBtn.disabled = true;
+
+                recordResult(res.status === "ok");
+                const decodageHTML = renderDecodageHTML(item.tokens);
+
+                if (res.status === "ok") {
+                    fb.className = "feedback-box visible ok";
+                    fb.innerHTML = `
+                        <div class="feedback-title">✅ Optime&nbsp;! Traduction correcte.</div>
+                        <div><strong>Traduction modèle&nbsp;:</strong> ${item.reference}</div>
+                        ${decodageHTML}
+                    `;
+                } else if (res.status === "refl_mix") {
+                    fb.className = "feedback-box visible warn";
+                    fb.innerHTML = `
+                        <div class="feedback-title">⚠️ Attention au duel Réfléchi vs Non-Réfléchi&nbsp;!</div>
+                        <div><span class="latin">se / sibi</span> renvoie au sujet (<em>se / à soi</em>), tandis que <span class="latin">eum / eam / ei</span> désigne une autre personne (<em>le / la / lui</em>).</div>
+                        <div style="margin-top:4px;"><strong>Traduction modèle&nbsp;:</strong> ${item.reference}</div>
+                        ${decodageHTML}
+                    `;
+                } else if (res.status === "missing_neg") {
+                    fb.className = "feedback-box visible warn";
+                    fb.innerHTML = `
+                        <div class="feedback-title">⚠️ Tu as oublié la négation <span class="latin">non</span> (ne... pas)&nbsp;!</div>
+                        <div><strong>Traduction modèle&nbsp;:</strong> ${item.reference}</div>
+                        ${decodageHTML}
+                    `;
+                } else if (res.status === "wrong_pers") {
+                    fb.className = "feedback-box visible warn";
+                    fb.innerHTML = `
+                        <div class="feedback-title">⚠️ Attention à la personne (<span class="latin">ego / tu / nos / vos</span>)&nbsp;!</div>
+                        <div><strong>Traduction modèle&nbsp;:</strong> ${item.reference}</div>
+                        ${decodageHTML}
+                    `;
+                } else {
+                    fb.className = "feedback-box visible err";
+                    fb.innerHTML = `
+                        <div class="feedback-title">❌ Ce n'est pas tout à fait cela.</div>
+                        <div><strong>Traduction modèle&nbsp;:</strong> ${item.reference}</div>
+                        ${decodageHTML}
+                    `;
+                }
+
+                nextBtn.style.display = "inline-block";
+                kbd.style.display = "inline";
+            });
+
+            nextBtn.addEventListener("click", renderNextVersion);
+            if (activeTab === "version") input.focus();
+        }
+
+        /* =====================================================================
+           MODE 4 : 🏆 DÉFI 10 QUESTIONS
+           ===================================================================== */
+        const defiState = { questions: [], idx: 0, score: 0, errors: [] };
+
+        function startDefi() {
+            const list = [
+                { kind: "qcm", data: engine.nextQcm("duel") },
+                { kind: "qcm", data: engine.nextQcm("subj") },
+                { kind: "qcm", data: engine.nextQcm("refl_cases") },
+                { kind: "qcm", data: engine.nextQcm("trap3") },
+                { kind: "saisie", data: engine.nextSaisie("fill") },
+                { kind: "saisie", data: engine.nextSaisie("subjverb") },
+                { kind: "saisie", data: engine.nextSaisie("fill") },
+                { kind: "version", data: engine.nextVersion(1) },
+                { kind: "version", data: engine.nextVersion(2) },
+                { kind: "version", data: engine.nextVersion(pick([1, 2])) }
+            ];
+
+            defiState.questions = shuffle(list);
+            defiState.idx = 0;
+            defiState.score = 0;
+            defiState.errors = [];
+            renderDefiQuestion();
+        }
+
+        function renderDefiQuestion() {
+            const total = defiState.questions.length;
+            const container = document.getElementById("defi-container");
+
+            if (defiState.idx >= total) {
+                renderDefiSummary();
+                return;
+            }
+
+            const num = defiState.idx + 1;
+            document.getElementById("defi-progress-label").textContent = `Question ${num} / ${total} • Score : ${defiState.score}`;
+            document.getElementById("defi-progress-fill").style.width = `${((num - 1) / total) * 100}%`;
+
+            const qObj = defiState.questions[defiState.idx];
+
+            if (qObj.kind === "qcm") {
+                const item = qObj.data;
+                container.innerHTML = `
+                    <div class="question-card">
+                        <span class="question-tag">Défi • QCM (${item.tag})</span>
+                        <div class="question-prompt">${item.question}</div>
+                        <div class="options-grid">
+                            ${item.options.map((opt, i) => `<button type="button" class="option-btn" data-idx="${i}">${opt}</button>`).join("")}
+                        </div>
+                    </div>
+                `;
+                container.querySelectorAll(".option-btn").forEach((btn, i) => {
+                    btn.addEventListener("click", () => {
+                        if (i === item.answer) defiState.score++;
+                        else defiState.errors.push({
+                            question: item.question,
+                            userAnswer: item.options[i],
+                            solution: item.options[item.answer],
+                            explanation: item.explanation
+                        });
+                        defiState.idx++;
+                        renderDefiQuestion();
+                    });
+                });
+            } else if (qObj.kind === "saisie") {
+                const item = qObj.data;
+                container.innerHTML = `
+                    <div class="question-card">
+                        <span class="question-tag">Défi • Gymnastique (${item.tag})</span>
+                        <div class="question-prompt">${item.prompt}</div>
+                        <div class="input-row">
+                            <input type="text" class="text-input" id="defi-input" placeholder="Tape le pronom latin..." autocomplete="off" spellcheck="false">
+                            <button type="button" class="btn btn-primary" id="defi-submit">Valider ➜</button>
+                        </div>
+                    </div>
+                `;
+                const input = document.getElementById("defi-input");
+                document.getElementById("defi-submit").addEventListener("click", () => {
+                    const raw = input.value.trim();
+                    if (!raw) { input.focus(); return; }
+                    if (normalizeLatin(raw) === normalizeLatin(item.expected)) defiState.score++;
+                    else defiState.errors.push({
+                        question: item.prompt,
+                        userAnswer: raw,
+                        solution: item.expected,
+                        explanation: item.explanation
+                    });
+                    defiState.idx++;
+                    renderDefiQuestion();
+                });
+                if (activeTab === "defi") input.focus();
+            } else {
+                const item = qObj.data;
+                container.innerHTML = `
+                    <div class="question-card">
+                        <span class="question-tag">Défi • Version (Niveau ${item.level})</span>
+                        <div class="question-prompt">Traduis cette réplique en français&nbsp;:</div>
+                        <div class="latin-display">${item.latin}</div>
+                        <div class="input-row">
+                            <input type="text" class="text-input" id="defi-input" placeholder="Écris ta traduction française..." autocomplete="off">
+                            <button type="button" class="btn btn-primary" id="defi-submit">Valider ➜</button>
+                        </div>
+                    </div>
+                `;
+                const input = document.getElementById("defi-input");
+                document.getElementById("defi-submit").addEventListener("click", () => {
+                    const raw = input.value.trim();
+                    if (!raw) { input.focus(); return; }
+                    const res = engine.evaluateVersion(item, raw);
+                    if (res.status === "ok") defiState.score++;
+                    else defiState.errors.push({
+                        question: `Traduis&nbsp;: <span class="latin">${item.latin}</span>`,
+                        userAnswer: raw,
+                        solution: item.reference,
+                        explanation: res.status === "refl_mix"
+                            ? "Attention au duel Réfléchi (se/sibi) vs Non-Réfléchi (eum/eam/ei)."
+                            : "Vérifie bien les pronoms personnels, la négation et la personne du verbe."
+                    });
+                    defiState.idx++;
+                    renderDefiQuestion();
+                });
+                if (activeTab === "defi") input.focus();
+            }
+        }
+
+        function renderDefiSummary() {
+            const score = defiState.score;
+            document.getElementById("defi-progress-label").textContent = `Défi terminé ! (${score} / 10)`;
+            document.getElementById("defi-progress-fill").style.width = "100%";
+
+            let honor = "Perge ! Continue tes efforts 💪";
+            let msg = "Relis tes erreurs ci-dessous, consulte le Mémo Express puis relance un nouveau défi&nbsp;!";
+            if (score >= 9) {
+                honor = "Optime ! Applaudissements sur la scaena 🎭🏆";
+                msg = "Bravo&nbsp;! Tu maîtrises parfaitement les pronoms personnels, le réfléchi et le non-réfléchi.";
+            } else if (score >= 7) {
+                honor = "Bene ! Très bon travail ⭐";
+                msg = "Très bon résultat, encore un petit effort pour atteindre le sans-faute&nbsp;!";
+            }
+
+            const errorsHTML = defiState.errors.length === 0
+                ? `<div class="feedback-box visible ok" style="text-align:center; margin-top:14px;"><strong>Aucune erreur&nbsp;!</strong> Sans-faute absolu sur ce défi.</div>`
+                : `
+                    <div class="errors-list">
+                        <h3 class="serif" style="color:var(--primary); font-size:1.02rem;">Récapitulatif des erreurs (${defiState.errors.length})&nbsp;:</h3>
+                        ${defiState.errors.map(err => `
+                            <div class="error-recap-card">
+                                <div class="er-q">${err.question}</div>
+                                <div class="er-user">Ta réponse&nbsp;: ${err.userAnswer}</div>
+                                <div class="er-sol">Bonne réponse&nbsp;: ${err.solution}</div>
+                                <div class="er-exp">💡 ${err.explanation}</div>
+                            </div>
+                        `).join("")}
+                    </div>
+                `;
+
+            document.getElementById("defi-container").innerHTML = `
+                <div class="question-card defi-summary">
+                    <div class="score-circle">
+                        <span class="score-num">${score}</span>
+                        <span class="score-den">sur 10</span>
+                    </div>
+                    <div class="honor-title">${honor}</div>
+                    <p style="color:var(--text-muted); max-width:520px; margin:0 auto 14px auto;">${msg}</p>
+                    <button type="button" class="btn btn-primary" id="defi-restart">🔄 Nouveau Défi</button>
+                    ${errorsHTML}
+                </div>
+            `;
+
+            document.getElementById("defi-restart").addEventListener("click", startDefi);
+        }
+
+        /* =====================================================================
+           NAVIGATION GLOBALE AU CLAVIER (TOUCHE ENTRÉE)
+           ===================================================================== */
+        document.addEventListener("keydown", e => {
+            if (e.key !== "Enter") return;
+
+            if (activeTab === "qcm") {
+                const nextBtn = document.getElementById("qcm-next");
+                if (nextBtn && nextBtn.style.display !== "none") {
+                    e.preventDefault();
+                    nextBtn.click();
+                }
+            } else if (activeTab === "saisie") {
+                const nextBtn = document.getElementById("saisie-next");
+                const checkBtn = document.getElementById("saisie-check");
+                if (nextBtn && nextBtn.style.display !== "none") {
+                    e.preventDefault();
+                    nextBtn.click();
+                } else if (checkBtn && !checkBtn.disabled) {
+                    e.preventDefault();
+                    checkBtn.click();
+                }
+            } else if (activeTab === "version") {
+                const nextBtn = document.getElementById("version-next");
+                const checkBtn = document.getElementById("version-check");
+                if (nextBtn && nextBtn.style.display !== "none") {
+                    e.preventDefault();
+                    nextBtn.click();
+                } else if (checkBtn && !checkBtn.disabled) {
+                    e.preventDefault();
+                    checkBtn.click();
+                }
+            } else if (activeTab === "defi") {
+                const submitBtn = document.getElementById("defi-submit");
+                if (submitBtn) {
+                    e.preventDefault();
+                    submitBtn.click();
+                }
+            }
+        });
+
+        /* =====================================================================
+           LANCEMENT
+           ===================================================================== */
+        window.addEventListener("DOMContentLoaded", () => {
+            initMemo();
+            initTabs();
+            initQcmControls();
+            initSaisieControls();
+            initVersionControls();
+            renderNextQcm();
+            renderNextSaisie();
+            renderNextVersion();
+            startDefi();
+        });
+    </script>
+</body>
+</html>
